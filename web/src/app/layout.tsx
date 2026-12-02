@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth-provider";
 import { LoadDebug } from "@/components/load-debug";
+import { TopNav } from "@/components/top-nav";
 import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <AuthProvider>
           <LoadDebug />
+          <TopNav />
           {children}
           <Toaster richColors position="bottom-left" />
         </AuthProvider>

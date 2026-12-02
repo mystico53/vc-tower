@@ -9,10 +9,9 @@ import {
   type ReactNode,
 } from "react";
 import {
-  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithCustomToken,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   signOut as fbSignOut,
   type User,
 } from "firebase/auth";
@@ -21,7 +20,7 @@ import { getClientAuth } from "@/lib/firebase/client";
 type AuthState = {
   user: User | null;
   loading: boolean;
-  signIn: () => Promise<void>;
+  signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -104,9 +103,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       loading,
-      signIn: async () => {
+      signIn: async (email, password) => {
         const auth = getClientAuth();
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        await signInWithEmailAndPassword(auth, email, password);
         setDevAutoLoginOff(false);
       },
       signOut: async () => {
