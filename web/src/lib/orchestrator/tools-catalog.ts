@@ -1,5 +1,8 @@
 import type OpenAI from "openai";
 import { env } from "@/lib/env";
+import type { ScrapePhase } from "@/lib/firestore/schema";
+import { TOOL_PHASE } from "./tool-phases";
+export { TOOL_PHASE, toolPhase } from "./tool-phases";
 
 // OpenAI tool-calling JSON schemas passed to Qwen. One entry per real tool
 // plus a sentinel "stop" tool so Qwen can signal stop through the same path.
@@ -104,7 +107,7 @@ export const ORCHESTRATOR_TOOLS: ToolDef[] = [
     function: {
       name: "vcsheet_lookup",
       description:
-        "Look up the firm on VCSheet (vcsheet.com/fund/<slug>), the public VC directory that exposes investment stages and typical check size as first-class fields. Last-resort source for `stages` and `check_range` when the firm's own website is dead or silent on those two fields. Takes firm_name and derives the slug. Use AT MOST ONCE per row.",
+        "Look up the firm on VCSheet (vcsheet.com/fund/<slug>), the public VC directory that exposes investment stages as a first-class field (with check size as a bonus extraction when present). Last-resort source for `stages` when the firm's own website is dead or silent. Takes firm_name and derives the slug. Use AT MOST ONCE per row.",
       parameters: {
         type: "object",
         properties: {
@@ -138,11 +141,19 @@ export const ORCHESTRATOR_TOOLS: ToolDef[] = [
 
 // Filtered catalog honoring kill-switch env vars. Call this from decide.ts
 // instead of using ORCHESTRATOR_TOOLS directly so tools can be turned off
-// without recompiling.
-export function enabledTools(): ToolDef[] {
+// without recompiling. When a phase is provided, non-stop tools outside that
+// phase are also dropped — the decider then can't even see them and won't
+// propose a Phase 2 tool during a Phase 1 run.
+export function enabledTools(phase?: ScrapePhase): ToolDef[] {
   return ORCHESTRATOR_TOOLS.filter((t) => {
     if (t.type !== "function") return true;
-    if (t.function.name === "grok_x_lookup" && !env.GROK_X_LOOKUP_ENABLED) return false;
+    const name = t.function.name;
+    if (name === "grok_x_lookup" && !env.GROK_X_LOOKUP_ENABLED) return false;
+    if (phase) {
+      const tp = TOOL_PHASE[name];
+      // "stop" has no tp and is always kept. Real tools must match the phase.
+      if (tp && tp !== phase) return false;
+    }
     return true;
   });
 }

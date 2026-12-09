@@ -25,6 +25,11 @@ const JS_BODY_THRESHOLD = 1000; // js_required only trips when content is short-
 const AUTH_BODY_THRESHOLD = 1500; // auth_wall likewise — a long article that happens to mention "sign in" is fine
 
 const AUTH_WALL_RE = /\b(?:sign[\s-]?in|log[\s-]?in|subscribe to read|create an account|members? only|please log in|please sign in|paywall|become a member)\b/i;
+// Footer/nav links to separate auth-gated portals (LP dashboards, member
+// areas, client portals) — these aren't paywalls on the page itself, they
+// just point elsewhere. Strip these tokens before the auth_wall check so a
+// VC firm's "Investor Login" link doesn't flag the homepage as paywalled.
+const PORTAL_LOGIN_RE = /\b(?:investors?|lps?|limited\s+partners?|members?|clients?|customers?|partners?|portfolios?|founders?|advisors?|portal|user|admin|employee|fund|account|fundpanel)[\s-]+(?:sign[\s-]?in|log[\s-]?in)\b/gi;
 const JS_REQUIRED_RE = /\b(?:enable javascript|javascript is (?:disabled|required)|please enable javascript|this (?:site|app|page) requires javascript|you need javascript|noscript)\b/i;
 
 // Strip markdown syntax + whitespace to get the "real" text the extractor
@@ -56,7 +61,11 @@ export function classifyContent(markdown: string | null | undefined): ToolErrorK
   // first because a page can have "sign in" + a JS-required banner + be
   // short; login is the most actionable signal for the orchestrator.
   // Test against visible text so "login" inside a URL doesn't count.
-  if (AUTH_WALL_RE.test(visible) && realLen < AUTH_BODY_THRESHOLD) {
+  // Strip portal-qualified login links first ("Investor Login", "LP Login",
+  // "Member Login") — those are nav pointers to separate auth-gated systems,
+  // not paywalls on this page.
+  const visibleForAuth = visible.replace(PORTAL_LOGIN_RE, " ");
+  if (AUTH_WALL_RE.test(visibleForAuth) && realLen < AUTH_BODY_THRESHOLD) {
     return "auth_wall";
   }
 

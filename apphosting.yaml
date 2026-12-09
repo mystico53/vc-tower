@@ -2,22 +2,15 @@
 # See https://firebase.google.com/docs/app-hosting/configure#cloud-run
 runConfig:
   minInstances: 0
-  # maxInstances: 100
-  # concurrency: 80
-  # cpu: 1
-  # memoryMiB: 512
 
-# Environment variables and secrets.
-# env:
-  # Configure environment variables.
-  # See https://firebase.google.com/docs/app-hosting/configure#user-defined-environment
-  # - variable: MESSAGE
-  #   value: Hello world!
-  #   availability:
-  #     - BUILD
-  #     - RUNTIME
-
-  # Grant access to secrets in Cloud Secret Manager.
-  # See https://firebase.google.com/docs/app-hosting/configure#secret-parameters
-  # - variable: MY_SECRET
-  #   secret: mySecretRef
+# Secrets are stored in Google Secret Manager; this file only references them.
+# Set/rotate values with: firebase apphosting:secrets:set <NAME>
+env:
+  - variable: GEMINI_API_KEY
+    secret: GEMINI_API_KEY
+  - variable: XAI_API_KEY
+    secret: XAI_API_KEY
+  # Code reads process.env.APIFY_TOKEN; Secret Manager stores it under
+  # APIFY_API_KEY. `variable:` controls the runtime env var name.
+  - variable: APIFY_TOKEN
+    secret: APIFY_API_KEY

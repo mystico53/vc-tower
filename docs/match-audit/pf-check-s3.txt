@@ -1,0 +1,2 @@
+{"rows":120,"page_scraped":44,"gained":35,"names_only":9,"no_page":70,"errors":6,"blocked":0,"shrunk":2,"lost":0,"desc_changed":0,"cents":54}
+errors: {"extract failed: Request timed out.":2,"firecrawl empty_content":2,"firecrawl origin 404":2}

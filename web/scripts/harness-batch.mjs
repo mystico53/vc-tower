@@ -8,6 +8,21 @@
 //   node --env-file=.env.local scripts/harness-batch.mjs --n 10 --steps 5
 //   node --env-file=.env.local scripts/harness-batch.mjs --n 10 --baseline
 //
+//   # Phase-aware runs (see "Phases" below)
+//   node --env-file=.env.local scripts/harness-batch.mjs --n 10 --phase phase_1
+//   node --env-file=.env.local scripts/harness-batch.mjs --n 10 --phase phase_2
+//
+// Phases:
+//   --phase phase_1 (default) — resets each row and runs Phase 1 (firecrawl +
+//                               web_search) for --steps steps. Mirrors the
+//                               batch Play button.
+//   --phase phase_2           — resets each row, runs --steps Phase 1 steps to
+//                               establish the prerequisite state, THEN runs
+//                               --steps Phase 2 steps (LinkedIn + Grok +
+//                               VCSheet). Profile JSON captures steps from
+//                               both passes; aggregation treats them as a
+//                               single run.
+//
 // Env vars required (usually in .env.local):
 //   HARNESS_DEV_KEY            — auth for /api/step/harness
 //   FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY
@@ -30,20 +45,34 @@ const WEB_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const DEFAULT_PROJECT_ID = "default";
 
 function parseArgs(argv) {
-  const out = { n: 10, steps: 5, baseline: false, url: process.env.HARNESS_URL ?? "http://localhost:3000" };
+  const out = {
+    n: 10,
+    steps: 5,
+    baseline: false,
+    phase: "phase_1",
+    url: process.env.HARNESS_URL ?? "http://localhost:3000",
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--n") out.n = Number.parseInt(argv[++i], 10);
     else if (a === "--steps") out.steps = Number.parseInt(argv[++i], 10);
     else if (a === "--baseline") out.baseline = true;
+    else if (a === "--phase") out.phase = argv[++i];
     else if (a === "--url") out.url = argv[++i];
     else if (a === "--help" || a === "-h") {
-      console.log("node --env-file=.env.local scripts/harness-batch.mjs [--n 10] [--steps 5] [--baseline] [--url http://localhost:3000]");
+      console.log(
+        "node --env-file=.env.local scripts/harness-batch.mjs " +
+          "[--n 10] [--steps 5] [--phase phase_1|phase_2] [--baseline] " +
+          "[--url http://localhost:3000]",
+      );
       process.exit(0);
     }
   }
   if (!Number.isFinite(out.n) || out.n <= 0) throw new Error(`--n must be positive, got ${out.n}`);
   if (!Number.isFinite(out.steps) || out.steps <= 0) throw new Error(`--steps must be positive, got ${out.steps}`);
+  if (out.phase !== "phase_1" && out.phase !== "phase_2") {
+    throw new Error(`--phase must be "phase_1" or "phase_2", got ${out.phase}`);
+  }
   return out;
 }
 
@@ -93,19 +122,25 @@ function describeFetchError(e) {
   return parts.join(" · ");
 }
 
-async function callHarness(url, devKey, steps) {
+async function callHarness(url, devKey, { steps, phase, rowId, random, reset }) {
+  const body = {
+    filter: rowId ? undefined : {},
+    random: rowId ? undefined : random,
+    rowId,
+    reset,
+    steps,
+    phase,
+    continue_on_error: true,
+  };
+  // Strip undefined keys so the harness's parseBody doesn't complain about
+  // the mix of filter+rowId (it requires exactly one).
+  for (const k of Object.keys(body)) if (body[k] === undefined) delete body[k];
   let res;
   try {
     res = await fetch(`${url}/api/step/harness`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-dev-key": devKey },
-      body: JSON.stringify({
-        filter: {},
-        random: true,
-        reset: true,
-        steps,
-        continue_on_error: true,
-      }),
+      body: JSON.stringify(body),
     });
   } catch (e) {
     // Annotate with the underlying cause so the batch output explains *why*
@@ -115,11 +150,54 @@ async function callHarness(url, devKey, steps) {
     err.cause = e;
     throw err;
   }
-  const body = await res.json().catch(() => ({}));
+  const resBody = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(`harness ${res.status}: ${JSON.stringify(body).slice(0, 300)}`);
+    throw new Error(`harness ${res.status}: ${JSON.stringify(resBody).slice(0, 300)}`);
   }
-  return body;
+  return resBody;
+}
+
+// Phase 2 requires the row to already have a usable Phase 1 result, so the
+// script drives two harness calls: first a reset + Phase 1 pass to establish
+// the prerequisite state, then a no-reset Phase 2 pass against the same row.
+// The returned shape matches a single-pass harness response so downstream
+// aggregation is unchanged — steps from both passes are concatenated and the
+// final_row is the Phase 2 row snapshot.
+async function runTwoPhase(url, devKey, steps) {
+  const p1 = await callHarness(url, devKey, {
+    steps,
+    phase: "phase_1",
+    random: true,
+    reset: true,
+  });
+  if (!p1.rowId) return p1;
+  // If Phase 1 didn't produce a Phase-2-ready state, skip the Phase 2 pass
+  // and return Phase 1 alone — the aggregator surfaces phase_2_status in the
+  // final_row so the skip is visible in the summary.
+  const phase1Final = p1.final_row ?? {};
+  const p1Ready =
+    phase1Final.phase_1_status === "complete" ||
+    phase1Final.phase_1_status === "partial" ||
+    phase1Final.scrape_status === "complete" ||
+    phase1Final.scrape_status === "partial";
+  if (!p1Ready) return p1;
+  const p2 = await callHarness(url, devKey, {
+    steps,
+    phase: "phase_2",
+    rowId: p1.rowId,
+    reset: false,
+  });
+  return {
+    rowId: p1.rowId,
+    picked_by: p1.picked_by,
+    candidates_count: p1.candidates_count,
+    reset: p1.reset,
+    initial_row: p1.initial_row,
+    steps: [...(p1.steps ?? []), ...(p2.steps ?? [])],
+    final_row: p2.final_row ?? p1.final_row,
+    phase_1_steps_count: (p1.steps ?? []).length,
+    phase_2_steps_count: (p2.steps ?? []).length,
+  };
 }
 
 // The harness response omits the per-step decision_reasoning and truncates
@@ -156,6 +234,8 @@ function bump(map, key) {
 
 function aggregate(runs) {
   const scrapeStatus = new Map();
+  const phase1Status = new Map();
+  const phase2Status = new Map();
   const errorKind = new Map();
   const skipReasons = new Map();
   const ruleVsLlm = { rule: 0, llm: 0, unknown: 0 };
@@ -165,6 +245,8 @@ function aggregate(runs) {
   for (const run of runs) {
     if (!run.result) continue;
     bump(scrapeStatus, run.result.final_row?.scrape_status ?? "null");
+    bump(phase1Status, run.result.final_row?.phase_1_status ?? "null");
+    bump(phase2Status, run.result.final_row?.phase_2_status ?? "not_started");
     for (const step of run.result.steps ?? []) {
       totalSteps += 1;
       totalCostCents += step.tool_cost_cents ?? 0;
@@ -187,6 +269,8 @@ function aggregate(runs) {
       ? Math.round((ruleVsLlm.rule / (ruleVsLlm.rule + ruleVsLlm.llm)) * 100)
       : 0,
     scrape_status: Object.fromEntries([...scrapeStatus.entries()].sort()),
+    phase_1_status: Object.fromEntries([...phase1Status.entries()].sort()),
+    phase_2_status: Object.fromEntries([...phase2Status.entries()].sort()),
     error_kind: Object.fromEntries([...errorKind.entries()].sort()),
     merge_skip_reasons: Object.fromEntries([...skipReasons.entries()].sort()),
   };
@@ -223,9 +307,13 @@ async function main() {
   const db = getFirestore();
 
   const iso = new Date().toISOString().replace(/[:.]/g, "-");
-  const outDir = path.join(WEB_ROOT, ".harness", args.baseline ? `${iso}-baseline` : iso);
+  // Tag the output directory with the phase so a phase_1 baseline and a
+  // phase_2 baseline captured back-to-back don't collide in .harness/.
+  const phaseTag = args.phase === "phase_2" ? "-phase2" : "-phase1";
+  const baselineTag = args.baseline ? "-baseline" : "";
+  const outDir = path.join(WEB_ROOT, ".harness", `${iso}${phaseTag}${baselineTag}`);
   await fs.mkdir(outDir, { recursive: true });
-  console.log(`[batch] writing to ${outDir}`);
+  console.log(`[batch] writing to ${outDir} (phase=${args.phase})`);
 
   const runs = [];
   // Check system state at the top so a pre-existing pause doesn't eat a
@@ -248,12 +336,28 @@ async function main() {
   for (let i = 0; i < args.n; i++) {
     process.stdout.write(`[batch] run ${i + 1}/${args.n}... `);
     try {
-      const result = await callHarness(args.url, devKey, args.steps);
+      const result =
+        args.phase === "phase_2"
+          ? await runTwoPhase(args.url, devKey, args.steps)
+          : await callHarness(args.url, devKey, {
+              steps: args.steps,
+              phase: "phase_1",
+              random: true,
+              reset: true,
+            });
       result.steps = await enrichWithStepDocs(db, result.rowId, result.steps ?? []);
       const file = path.join(outDir, `profile_${String(i).padStart(2, "0")}_${result.rowId}.json`);
       await fs.writeFile(file, JSON.stringify(result, null, 2));
       runs.push({ idx: i, result });
-      console.log(`ok (${result.rowId}, ${result.steps.length} steps, status=${result.final_row?.scrape_status ?? "null"})`);
+      const p1Count = result.phase_1_steps_count ?? result.steps.length;
+      const p2Count = result.phase_2_steps_count ?? 0;
+      const stepSummary =
+        args.phase === "phase_2" ? `${p1Count} p1 + ${p2Count} p2` : `${result.steps.length} steps`;
+      console.log(
+        `ok (${result.rowId}, ${stepSummary}, p1=${result.final_row?.phase_1_status ?? "—"} p2=${
+          result.final_row?.phase_2_status ?? "—"
+        })`,
+      );
 
       // If the harness silently returned zero steps on a reset-true call,
       // the most likely cause is that the last run's tool error tripped the
@@ -283,6 +387,8 @@ async function main() {
   console.log(fmtTable(runs));
   console.log();
   console.log(`scrape_status histogram: ${JSON.stringify(summary.scrape_status)}`);
+  console.log(`phase_1_status:          ${JSON.stringify(summary.phase_1_status)}`);
+  console.log(`phase_2_status:          ${JSON.stringify(summary.phase_2_status)}`);
   console.log(`error_kind histogram:    ${JSON.stringify(summary.error_kind)}`);
   console.log(`merge_skip_reasons:      ${JSON.stringify(summary.merge_skip_reasons)}`);
   console.log(`rule vs llm:             ${JSON.stringify(summary.rule_vs_llm)} (${summary.rule_ratio}% rule)`);

@@ -1,0 +1,2 @@
+{"rows":130,"page_scraped":68,"gained":45,"names_only":23,"no_page":56,"errors":6,"blocked":0,"shrunk":11,"lost":0,"desc_changed":0,"cents":76}
+errors: {"extract failed: Request timed out.":2,"firecrawl empty_content":2,"firecrawl origin 404":1,"extract failed: extract dashscope 429: 4":1}

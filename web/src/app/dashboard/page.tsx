@@ -1,19 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Row } from "@/lib/firestore/schema";
 import { useAuth } from "@/components/auth-provider";
 import { useAllRows } from "@/lib/firestore/useAllRows";
 import { useLiveSteps } from "@/lib/firestore/useLiveSteps";
+import { ActivityPane } from "@/components/dashboard/activity-pane";
 import { ScrapeGrid } from "@/components/dashboard/scrape-grid";
 import { IndicatorTiles } from "@/components/dashboard/indicator-tiles";
 import { LiveLog } from "@/components/dashboard/live-log";
 import { PlayScrapeButton } from "@/components/dashboard/play-scrape-button";
+import { QueueScrapeButton } from "@/components/dashboard/queue-scrape-button";
 import { SystemPauseBanner } from "@/components/dashboard/system-pause-banner";
 import { RowDetailDrawer } from "@/components/row-detail-drawer";
-import { Button } from "@/components/ui/button";
+import { useRunningActivityCount } from "@/lib/firestore/useScrapeActivity";
 
 function FirestoreError({ message }: { message: string }) {
   const urlMatch = message.match(/https?:\/\/[^\s)]+/);
@@ -41,7 +42,7 @@ function FirestoreError({ message }: { message: string }) {
 }
 
 export default function DashboardPage() {
-  const { user, loading: authLoading, signOut } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -52,6 +53,33 @@ export default function DashboardPage() {
   const { steps, runningRowIds, completionsLast60s, error: stepsError } = useLiveSteps();
 
   const [selectedRow, setSelectedRow] = useState<Row | null>(null);
+  const [tab, setTab] = useState<"logs" | "activity">("activity");
+  const activityRunning = useRunningActivityCount();
+
+  // Match ScrapeGrid's display order (ascending by numeric id) so drawer
+  // prev/next walks the visible cells left-to-right, top-to-bottom.
+  const sortedRows = useMemo(() => {
+    return [...rows].sort((a, b) => {
+      const ai = Number(a.id);
+      const bi = Number(b.id);
+      if (Number.isFinite(ai) && Number.isFinite(bi)) return ai - bi;
+      return a.id.localeCompare(b.id);
+    });
+  }, [rows]);
+
+  const selectedIndex = useMemo(
+    () =>
+      selectedRow ? sortedRows.findIndex((r) => r.id === selectedRow.id) : -1,
+    [selectedRow, sortedRows],
+  );
+  const hasPrev = selectedIndex > 0;
+  const hasNext = selectedIndex >= 0 && selectedIndex < sortedRows.length - 1;
+  const navigateDrawer = (direction: "prev" | "next") => {
+    if (selectedIndex < 0) return;
+    const next = direction === "prev" ? selectedIndex - 1 : selectedIndex + 1;
+    if (next < 0 || next >= sortedRows.length) return;
+    setSelectedRow(sortedRows[next]);
+  };
 
   if (authLoading || !user) {
     return (
@@ -64,22 +92,7 @@ export default function DashboardPage() {
   const combinedError = rowsError ?? stepsError;
 
   return (
-    <main className="fixed inset-0 flex flex-col gap-2 overflow-hidden p-3">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <h1 className="text-base font-semibold">vc-tower · live scrape</h1>
-          <Link href="/" className="text-xs text-muted-foreground underline-offset-2 hover:underline">
-            ← browse rows
-          </Link>
-        </div>
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span>{user.email}</span>
-          <Button variant="outline" size="sm" onClick={signOut}>
-            Sign out
-          </Button>
-        </div>
-      </header>
-
+    <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3">
       {combinedError && <FirestoreError message={combinedError} />}
       <SystemPauseBanner />
 
@@ -94,7 +107,12 @@ export default function DashboardPage() {
               rows={rows}
               runningRowIds={runningRowIds}
               onSelect={(r) => setSelectedRow(r)}
-              headerActions={<PlayScrapeButton rows={rows} />}
+              headerActions={
+                <div className="flex items-center gap-2">
+                  <PlayScrapeButton rows={rows} />
+                  <QueueScrapeButton rows={rows} />
+                </div>
+              }
             />
           )}
         </section>
@@ -106,8 +124,41 @@ export default function DashboardPage() {
               completionsLast60s={completionsLast60s}
             />
           </div>
+          <div className="flex shrink-0 items-center gap-1 border-b text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+            <button
+              type="button"
+              onClick={() => setTab("activity")}
+              className={`-mb-px inline-flex items-center gap-1 border-b-2 px-2 py-1.5 transition-colors ${
+                tab === "activity"
+                  ? "border-foreground text-foreground"
+                  : "border-transparent hover:text-foreground"
+              }`}
+            >
+              Activity
+              {activityRunning > 0 && (
+                <span className="inline-flex size-4 items-center justify-center rounded-full bg-orange-500/15 text-[9px] font-semibold text-orange-600 dark:text-orange-400">
+                  {activityRunning}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("logs")}
+              className={`-mb-px border-b-2 px-2 py-1.5 transition-colors ${
+                tab === "logs"
+                  ? "border-foreground text-foreground"
+                  : "border-transparent hover:text-foreground"
+              }`}
+            >
+              Logs
+            </button>
+          </div>
           <div className="relative min-h-0 flex-1">
-            <LiveLog steps={steps} rows={rows} onSelectRow={setSelectedRow} />
+            {tab === "logs" ? (
+              <LiveLog steps={steps} rows={rows} onSelectRow={setSelectedRow} />
+            ) : (
+              <ActivityPane rows={rows} onSelectRow={setSelectedRow} />
+            )}
           </div>
         </aside>
       </div>
@@ -119,6 +170,9 @@ export default function DashboardPage() {
           if (!o) setSelectedRow(null);
         }}
         devMode={process.env.NODE_ENV !== "production"}
+        onNavigate={navigateDrawer}
+        hasPrev={hasPrev}
+        hasNext={hasNext}
       />
     </main>
   );

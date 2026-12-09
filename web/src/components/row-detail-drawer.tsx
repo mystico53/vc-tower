@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import {
   CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CopyIcon,
   DollarSignIcon,
   GlobeIcon,
@@ -15,14 +17,18 @@ import {
   PanelRightOpenIcon,
   PlayIcon,
   RotateCcwIcon,
+  SparklesIcon,
+  StarIcon,
   StepForwardIcon,
   TagIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { Row, Step } from "@/lib/firestore/schema";
+import type { Row, ScrapePhase, Step } from "@/lib/firestore/schema";
+import { PhaseStatusChip } from "@/components/phase-status-chip";
 import { useRow } from "@/lib/firestore/useRow";
 import { useSteps } from "@/lib/firestore/useSteps";
+import { toggleFavorite } from "@/lib/firestore/favorite";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,8 +42,15 @@ import { StepLog } from "@/components/step-log";
 import { useAuth } from "@/components/auth-provider";
 import {
   DISPLAY_STEP_BUDGET_CENTS_PER_ROW,
+  DISPLAY_STEP_BUDGET_CENTS_PHASE_1,
+  DISPLAY_STEP_BUDGET_CENTS_PHASE_2,
   DISPLAY_STEP_MAX_PER_ROW,
 } from "@/lib/limits";
+import {
+  newActivityId,
+  startActivity,
+  updateActivity,
+} from "@/lib/activity/store";
 import { cn } from "@/lib/utils";
 
 function formatCheck(min: number | null, max: number | null): string {
@@ -259,12 +272,17 @@ type StepResponse =
   | { error: string };
 
 type OrchestratorActions = {
-  runStep: () => Promise<void>;
-  runAll: () => Promise<void>;
+  runStep: (phase?: ScrapePhase) => Promise<void>;
+  runAll: (phase?: ScrapePhase) => Promise<void>;
+  runDeepEnrich: () => Promise<void>;
   runReset: () => Promise<void>;
   resetting: boolean;
   inFlight: boolean;
   capped: boolean;
+  phase1Capped: boolean;
+  phase2Capped: boolean;
+  canDeepEnrich: boolean;
+  deepEnrichDisabledReason: string | null;
 };
 
 function useOrchestrator(row: Row): OrchestratorActions {
@@ -274,29 +292,74 @@ function useOrchestrator(row: Row): OrchestratorActions {
 
   const stepsUsed = row.total_steps ?? 0;
   const centsUsed = row.tool_budget_cents_used ?? 0;
+  const phase1Used = row.phase_1_budget_cents_used ?? 0;
+  const phase2Used = row.phase_2_budget_cents_used ?? 0;
   const capped =
     stepsUsed >= DISPLAY_STEP_MAX_PER_ROW ||
     centsUsed >= DISPLAY_STEP_BUDGET_CENTS_PER_ROW;
+  const phase1Capped = phase1Used >= DISPLAY_STEP_BUDGET_CENTS_PHASE_1;
+  const phase2Capped = phase2Used >= DISPLAY_STEP_BUDGET_CENTS_PHASE_2;
+
+  // Phase 2 gate. User must have produced a usable Phase 1 result first
+  // ("complete" or "partial") and must not already be Phase 2-capped. For
+  // rows written before Phase 1 tracking existed, fall back to the legacy
+  // scrape_status so operators aren't blocked until the backfill runs.
+  const p1 = row.phase_1_status ?? null;
+  const legacyReady =
+    p1 === null &&
+    (row.scrape_status === "complete" || row.scrape_status === "partial");
+  const deepReady = p1 === "complete" || p1 === "partial" || legacyReady;
+  const canDeepEnrich = deepReady && !phase2Capped && stepsUsed < DISPLAY_STEP_MAX_PER_ROW;
+  const deepEnrichDisabledReason = !deepReady
+    ? "Run Phase 1 first."
+    : phase2Capped
+    ? "Phase 2 budget reached."
+    : stepsUsed >= DISPLAY_STEP_MAX_PER_ROW
+    ? "Step cap reached. Reset to re-run."
+    : null;
 
   // Loop safety — server caps at DISPLAY_STEP_MAX_PER_ROW but we bound client iterations too.
   const RUN_ALL_MAX_ITERATIONS = 12;
 
-  async function runStep() {
-    if (!user) return;
-    setInFlight(true);
+  async function stepOnce(
+    phase: ScrapePhase,
+    token: string,
+  ): Promise<{ body: StepResponse; httpOk: boolean; status: number }> {
+    const res = await fetch(`/api/step?phase=${phase}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ rowId: row.id }),
+    });
+    const body = (await res.json()) as StepResponse;
+    return { body, httpOk: res.ok, status: res.status };
+  }
+
+  async function bumpBatch(phase: ScrapePhase, mergedThisRun: boolean, token: string) {
     try {
-      const token = await user.getIdToken();
-      const res = await fetch("/api/step", {
+      await fetch("/api/step/bump-batch", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ rowId: row.id }),
+        body: JSON.stringify({ rowId: row.id, merged_this_run: mergedThisRun, phase }),
       });
-      const body = (await res.json()) as StepResponse;
-      if (!res.ok) {
-        const msg = "error" in body ? body.error : `HTTP ${res.status}`;
+    } catch {
+      // non-fatal
+    }
+  }
+
+  async function runStep(phase: ScrapePhase = "phase_1") {
+    if (!user) return;
+    setInFlight(true);
+    try {
+      const token = await user.getIdToken();
+      const { body, httpOk, status } = await stepOnce(phase, token);
+      if (!httpOk) {
+        const msg = "error" in body ? body.error : `HTTP ${status}`;
         toast.error(`Step failed: ${msg}`);
         return;
       }
@@ -323,52 +386,89 @@ function useOrchestrator(row: Row): OrchestratorActions {
     }
   }
 
-  async function runAll() {
+  async function runAll(phase: ScrapePhase = "phase_1") {
     if (!user || inFlight) return;
-    const label = row.name ?? row.id;
+    const label = row.name ?? row.firm_name ?? row.id;
     setInFlight(true);
+    let mergedThisRun = false;
+    const activityId = newActivityId(row.id);
+    startActivity({
+      id: activityId,
+      rowId: row.id,
+      rowName: label,
+      source: "drawer",
+      triggeredBy: user.uid,
+      total: RUN_ALL_MAX_ITERATIONS,
+      phase,
+    });
     try {
       for (let i = 0; i < RUN_ALL_MAX_ITERATIONS; i++) {
         let body: StepResponse;
+        let httpOk: boolean;
+        let status: number;
         try {
           const token = await user.getIdToken();
-          const res = await fetch("/api/step", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ rowId: row.id }),
-          });
-          body = (await res.json()) as StepResponse;
-          if (!res.ok && !("status" in body)) {
-            const msg = "error" in body ? body.error : `HTTP ${res.status}`;
+          const result = await stepOnce(phase, token);
+          body = result.body;
+          httpOk = result.httpOk;
+          status = result.status;
+          if (!httpOk && !("status" in body)) {
+            const msg = "error" in body ? body.error : `HTTP ${status}`;
+            updateActivity(activityId, { status: "error", detail: msg });
             toast.error(`${label}: ${msg}`);
             return;
           }
         } catch (e) {
+          updateActivity(activityId, { status: "error", detail: (e as Error).message });
           toast.error(`${label}: ${(e as Error).message}`);
           return;
         }
         if ("status" in body) {
+          updateActivity(activityId, { step: i + 1 });
           if (body.status === "error") {
+            updateActivity(activityId, { status: "error", detail: body.error ?? "error" });
             toast.error(`${label}: ${body.error ?? "error"}`);
             return;
           }
           if (body.status === "skipped") {
+            updateActivity(activityId, {
+              status: "skipped",
+              detail: body.skipped_reason ?? "budget",
+            });
             toast.warning(`${label}: ${body.skipped_reason ?? "budget"}`);
             return;
           }
+          const merged = "merged" in body ? body.merged ?? [] : [];
+          if (merged.length > 0) mergedThisRun = true;
           if ("stop_reason" in body && body.stop_reason) {
+            updateActivity(activityId, { status: "done", detail: body.stop_reason });
             toast.success(`${label}: done · ${body.stop_reason}`);
             return;
           }
         }
       }
+      updateActivity(activityId, { status: "cap", detail: "reached step cap" });
       toast.message(`${label}: reached step cap`);
     } finally {
+      // Let the batch bump record the attempt so the UI reflects dead-letter
+      // state consistently with the batch Play flow. Phase 2 doesn't affect
+      // the streak (server-side); it only updates last_batch_attempt_at.
+      try {
+        const token = await user.getIdToken();
+        await bumpBatch(phase, mergedThisRun, token);
+      } catch {
+        // ignore
+      }
       setInFlight(false);
     }
+  }
+
+  async function runDeepEnrich() {
+    if (!canDeepEnrich) {
+      if (deepEnrichDisabledReason) toast.warning(deepEnrichDisabledReason);
+      return;
+    }
+    await runAll("phase_2");
   }
 
   async function runReset() {
@@ -397,10 +497,15 @@ function useOrchestrator(row: Row): OrchestratorActions {
   return {
     runStep,
     runAll,
+    runDeepEnrich,
     runReset,
     resetting,
     inFlight,
     capped,
+    phase1Capped,
+    phase2Capped,
+    canDeepEnrich,
+    deepEnrichDisabledReason,
   };
 }
 
@@ -411,7 +516,15 @@ function OrchestratorHeaderActions({
   orch: OrchestratorActions;
   devMode: boolean;
 }) {
-  const { runStep, runAll, runReset, resetting, inFlight, capped } = orch;
+  const {
+    runStep,
+    runAll,
+    runReset,
+    resetting,
+    inFlight,
+    capped,
+    phase1Capped,
+  } = orch;
   const busy = inFlight || capped;
   return (
     <div className="flex items-center gap-0.5">
@@ -430,24 +543,32 @@ function OrchestratorHeaderActions({
       <Button
         variant="ghost"
         size="icon-sm"
-        onClick={runStep}
-        disabled={busy}
-        title={capped ? "Budget reached. Reset to re-run." : "Run next step"}
-        aria-label="Step"
+        onClick={() => runStep("phase_1")}
+        disabled={busy || phase1Capped}
+        title={
+          phase1Capped
+            ? "Phase 1 budget reached. Use Deep enrich to continue."
+            : capped
+            ? "Budget reached. Reset to re-run."
+            : "Run next Phase 1 step"
+        }
+        aria-label="Step Phase 1"
       >
         <StepForwardIcon className="size-4" />
       </Button>
       <Button
         variant="ghost"
         size="icon-sm"
-        onClick={runAll}
-        disabled={busy}
+        onClick={() => runAll("phase_1")}
+        disabled={busy || phase1Capped}
         title={
-          capped
+          phase1Capped
+            ? "Phase 1 budget reached. Use Deep enrich to continue."
+            : capped
             ? "Budget reached. Reset to re-run."
-            : "Run all: loop steps until done or budget is reached"
+            : "Run Phase 1: loop until complete or budget reached"
         }
-        aria-label="Run all"
+        aria-label="Run Phase 1"
       >
         <PlayIcon className="size-4" />
       </Button>
@@ -470,7 +591,45 @@ function OrchestratorBlock({
 }) {
   const stepsUsed = row.total_steps ?? 0;
   const centsUsed = row.tool_budget_cents_used ?? 0;
-  const { capped, runStep } = orch;
+  const phase1Used = row.phase_1_budget_cents_used ?? 0;
+  const phase2Used = row.phase_2_budget_cents_used ?? 0;
+  const phase1Status = row.phase_1_status ?? null;
+  const phase2Status = row.phase_2_status ?? "not_started";
+  const {
+    capped,
+    runStep,
+    runDeepEnrich,
+    canDeepEnrich,
+    deepEnrichDisabledReason,
+    inFlight,
+    phase2Capped,
+  } = orch;
+  const hasRunningStep = steps.some((s) => s.status === "running");
+  const anyRunning = inFlight || hasRunningStep;
+
+  // Show "Running" on whichever phase is likely firing right now. We infer
+  // from the most recent running step's chosen_tool; fall back to the
+  // already-captured status if nothing is in flight.
+  const runningTool = hasRunningStep
+    ? steps.find((s) => s.status === "running")?.chosen_tool ?? null
+    : null;
+  const runningIsPhase2 =
+    runningTool !== null &&
+    (runningTool === "linkedin_profile" ||
+      runningTool === "linkedin_company" ||
+      runningTool === "grok_x_lookup" ||
+      runningTool === "vcsheet_lookup");
+  // vcsheet-only rows (bulk-imported, no orchestrator step on top): surface
+  // Phase 1 as "Imported" instead of "Complete" so the chip honestly reflects
+  // provenance. Once any real step has run, fall back to the actual status.
+  const importedOnly =
+    row.from_vcsheet === true && (row.total_steps ?? 0) === 0 && !anyRunning;
+  const phase1Display = anyRunning && !runningIsPhase2
+    ? "running"
+    : importedOnly
+    ? "imported"
+    : phase1Status;
+  const phase2Display = anyRunning && runningIsPhase2 ? "running" : phase2Status;
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 rounded-md border bg-muted/30 p-3">
@@ -487,6 +646,45 @@ function OrchestratorBlock({
           </Badge>
         </div>
       </div>
+      <div className="flex flex-col gap-2 rounded-md border bg-background/60 p-2.5">
+        <div className="flex items-center justify-between gap-3">
+          <PhaseStatusChip
+            phase="Phase 1"
+            status={phase1Display}
+            reason={
+              phase1Display === phase1Status ? row.scrape_status_reason ?? null : null
+            }
+          />
+          <span className="text-[10px] tabular-nums text-muted-foreground">
+            {phase1Used}¢ / {DISPLAY_STEP_BUDGET_CENTS_PHASE_1}¢
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <PhaseStatusChip phase="Phase 2" status={phase2Display} />
+          <span className="text-[10px] tabular-nums text-muted-foreground">
+            {phase2Used}¢ / {DISPLAY_STEP_BUDGET_CENTS_PHASE_2}¢
+          </span>
+        </div>
+        <Button
+          variant={canDeepEnrich ? "secondary" : "outline"}
+          size="sm"
+          onClick={runDeepEnrich}
+          disabled={!canDeepEnrich || inFlight}
+          title={deepEnrichDisabledReason ?? `Run Phase 2 deep enrichment · est ${DISPLAY_STEP_BUDGET_CENTS_PHASE_2}¢`}
+          className="mt-1 w-full justify-center"
+        >
+          {inFlight && phase2Display === "running" ? (
+            <Loader2Icon className="size-3.5 animate-spin" />
+          ) : (
+            <SparklesIcon className="size-3.5" />
+          )}
+          {phase2Status === "complete"
+            ? "Re-run deep enrich"
+            : phase2Capped
+            ? "Deep enrich · budget reached"
+            : `Deep enrich · est ${DISPLAY_STEP_BUDGET_CENTS_PHASE_2}¢`}
+        </Button>
+      </div>
       <div className="text-xs text-muted-foreground">
         {row.last_enriched_at
           ? `Last enriched ${new Date(row.last_enriched_at).toLocaleString()}`
@@ -498,7 +696,7 @@ function OrchestratorBlock({
           steps={steps}
           loading={stepsLoading}
           error={stepsError}
-          onRerun={runStep}
+          onRerun={() => runStep("phase_1")}
         />
       </div>
     </section>
@@ -564,6 +762,21 @@ function deriveScrapeStatusPill(
   }
   const status = row.scrape_status ?? null;
   const reason = humanizeScrapeReason(row.scrape_status_reason ?? null);
+  // vcsheet-sourced rows that were never further scraped land here with
+  // status=null and total_steps=0; show the bulk-import provenance instead
+  // of "Not started", which falsely implies the row is empty.
+  if (
+    row.from_vcsheet === true &&
+    status === null &&
+    (row.total_steps ?? 0) === 0
+  ) {
+    return {
+      label: "Imported",
+      className:
+        "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30",
+      description: "Populated from vcsheet bulk import — not scraped.",
+    };
+  }
   if (status === null) {
     if ((row.total_steps ?? 0) === 0) {
       return {
@@ -600,6 +813,15 @@ function deriveScrapeStatusPill(
       description: reason
         ? `Multiple scrapes returned nothing usable — ${reason}.`
         : "Multiple scrapes returned nothing usable.",
+    };
+  }
+  if (status === "exhausted") {
+    return {
+      label: "Exhausted",
+      className:
+        "bg-lime-500/15 text-lime-700 dark:text-lime-300 border-lime-500/30",
+      description:
+        "VCSheet was the last structured source to try and it's been tried. Some fields may still be missing, but retrying won't help.",
     };
   }
   // error_only
@@ -947,6 +1169,200 @@ function PartnersCard({ row }: { row: Row }) {
   );
 }
 
+function formatPositionDates(
+  start: number | null,
+  end: number | null,
+  isCurrent: boolean,
+): string {
+  const left = start ? String(start) : "";
+  const right = isCurrent ? "Present" : end ? String(end) : "";
+  if (!left && !right) return "";
+  if (!left) return right;
+  if (!right) return left;
+  if (left === right) return left;
+  return `${left} – ${right}`;
+}
+
+function LinkedinProfileCard({
+  data,
+}: {
+  data: NonNullable<Row["linkedin_profile_data"]>;
+}) {
+  const positions = data.positions ?? [];
+  const currentPositions = positions.filter((p) => p.is_current);
+  const pastPositions = positions.filter((p) => !p.is_current);
+  const skills = data.skills ?? [];
+  const educations = data.educations ?? [];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <BrandIcon kind="linkedin" size={16} />
+          LinkedIn profile
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {data.headline && (
+          <p className="text-sm font-medium text-foreground/90">
+            {data.headline}
+          </p>
+        )}
+        {(data.geo_location || data.followers != null) && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {data.geo_location && (
+              <span className="inline-flex items-center gap-1">
+                <MapPinIcon className="size-3" />
+                {data.geo_location}
+              </span>
+            )}
+            {data.followers != null && (
+              <span>{data.followers.toLocaleString()} followers</span>
+            )}
+          </div>
+        )}
+        {data.current_company_description && (
+          <div className="flex flex-col gap-1 rounded-md border bg-muted/30 p-3">
+            {data.current_company_name && (
+              <a
+                href={data.current_company_linkedin ?? undefined}
+                target={data.current_company_linkedin ? "_blank" : undefined}
+                rel="noreferrer noopener"
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+                  data.current_company_linkedin && "hover:underline",
+                )}
+              >
+                {data.current_company_name}
+              </a>
+            )}
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/85">
+              {data.current_company_description}
+            </p>
+          </div>
+        )}
+        {(currentPositions.length > 0 || pastPositions.length > 0) && (
+          <div className="flex flex-col gap-2">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              Experience
+            </div>
+            <ul className="flex flex-col">
+              {[...currentPositions, ...pastPositions].map((p, i) => (
+                <li
+                  key={`${p.title}-${i}`}
+                  className={cn(
+                    "flex flex-col gap-1 py-2",
+                    i > 0 && "border-t border-border/60",
+                  )}
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <span className="text-sm font-medium text-foreground">
+                        {p.title}
+                      </span>
+                      {p.company_name && (
+                        <span className="text-sm text-muted-foreground">
+                          {" · "}
+                          {p.company_name}
+                        </span>
+                      )}
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {formatPositionDates(p.start_year, p.end_year, p.is_current)}
+                    </span>
+                  </div>
+                  {p.description && (
+                    <p className="whitespace-pre-wrap text-xs leading-relaxed text-foreground/75">
+                      {p.description}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {educations.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              Education
+            </div>
+            <ul className="flex flex-col gap-1 text-sm text-foreground/85">
+              {educations.map((e, i) => {
+                const detail = [e.degree, e.field].filter(Boolean).join(", ");
+                return (
+                  <li key={`${e.school}-${i}`} className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="font-medium">{e.school}</span>
+                      {detail && (
+                        <span className="text-muted-foreground"> · {detail}</span>
+                      )}
+                    </span>
+                    {e.end_year != null && (
+                      <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                        {e.end_year}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+        {skills.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              Skills
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {skills.map((s) => (
+                <Badge key={s} variant="secondary" className="font-normal">
+                  {s}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="text-[10px] tabular-nums text-muted-foreground">
+          Fetched {new Date(data.fetched_at).toLocaleString()}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function FavoriteButton({ row }: { row: Row }) {
+  const { user } = useAuth();
+  const [pending, setPending] = useState(false);
+  const isFav = row.favorite ?? false;
+
+  async function onClick() {
+    if (!user || pending) return;
+    setPending(true);
+    await toggleFavorite(user, row.id, !isFav);
+    setPending(false);
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      onClick={onClick}
+      disabled={pending}
+      title={isFav ? "Remove from favorites" : "Add to favorites"}
+      aria-label={isFav ? "Remove from favorites" : "Add to favorites"}
+      aria-pressed={isFav}
+    >
+      <StarIcon
+        className={cn(
+          "size-4",
+          isFav
+            ? "fill-amber-400 text-amber-500"
+            : "text-muted-foreground",
+        )}
+      />
+    </Button>
+  );
+}
+
 function CopyIdButton({ row, steps }: { row: Row; steps: Step[] }) {
   const [copied, setCopied] = useState(false);
 
@@ -988,22 +1404,54 @@ function twitterHref(twitter: string | null): string | null {
     : `https://twitter.com/${twitter.replace(/^@/, "")}`;
 }
 
+function normalizeRowArrays(row: Row | null): Row | null {
+  if (!row) return row;
+  return {
+    ...row,
+    countries_invest: row.countries_invest ?? [],
+    sectors_l1: row.sectors_l1 ?? [],
+    sectors_l2: row.sectors_l2 ?? [],
+    stages: row.stages ?? [],
+    stages_openvc: row.stages_openvc ?? [],
+    check_bands: row.check_bands ?? [],
+    thesis_points: row.thesis_points ?? [],
+    x_recent_posts: row.x_recent_posts ?? [],
+    partners: row.partners ?? [],
+    portfolio_companies: row.portfolio_companies ?? [],
+    missing_fields: row.missing_fields ?? [],
+    quality_flags: row.quality_flags ?? [],
+  };
+}
+
 export function RowDetailDrawer({
   row: rowProp,
   open,
   onOpenChange,
   devMode = false,
+  onNavigate,
+  hasPrev = false,
+  hasNext = false,
 }: {
   row: Row | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   devMode?: boolean;
+  // Optional: when provided, the header renders prev/next buttons that call
+  // back with the navigation direction. The caller swaps `row` to the
+  // neighboring row in its own ordered list.
+  onNavigate?: (direction: "prev" | "next") => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
 }) {
   // Subscribe live to the selected row so merged fields (partners, portfolio,
   // thesis, ...) refresh as soon as a step finishes. Fall back to the prop
   // snapshot for the initial open frame or if the subscription hasn't landed.
   const { row: liveRow } = useRow(rowProp?.id ?? null);
-  const row = liveRow ?? rowProp;
+  // The match page passes a trimmed MatchRow cast to Row, so array fields the
+  // summary omits arrive as undefined. Default them before any downstream
+  // component reads .length / .map / spread on them.
+  const safeRowProp = useMemo(() => normalizeRowArrays(rowProp), [rowProp]);
+  const row = liveRow ?? safeRowProp;
 
   // One shared step subscription — reused by StepLog and by the header pill.
   const { steps, loading: stepsLoading, error: stepsError } = useSteps(
@@ -1029,6 +1477,9 @@ export function RowDetailDrawer({
               stepsLoading={stepsLoading}
               stepsError={stepsError}
               devMode={devMode}
+              onNavigate={onNavigate}
+              hasPrev={hasPrev}
+              hasNext={hasNext}
             />
           )}
         </DialogPrimitive.Popup>
@@ -1043,12 +1494,18 @@ function RowDrawerContent({
   stepsLoading,
   stepsError,
   devMode,
+  onNavigate,
+  hasPrev,
+  hasNext,
 }: {
   row: Row;
   steps: Step[];
   stepsLoading: boolean;
   stepsError: string | null;
   devMode: boolean;
+  onNavigate?: (direction: "prev" | "next") => void;
+  hasPrev: boolean;
+  hasNext: boolean;
 }) {
   const orch = useOrchestrator(row);
   const [orchestratorOpen, setOrchestratorOpen] = useState(true);
@@ -1063,11 +1520,33 @@ function RowDrawerContent({
   const personName =
     [row.person_first, row.person_last].filter(Boolean).join(" ") || null;
 
+  // Linked firm — populated by the orchestrator when a person row's
+  // web_search reveals they founded/run a VC firm we hadn't seen yet
+  // (extract-search-hits → linkOrCreateDiscoveredFirm). Live subscription
+  // so the card updates as soon as the spawned firm row gets enriched in
+  // a later batch.
+  const linkedFirmId =
+    row.linked_firm_id != null ? String(row.linked_firm_id) : null;
+  const { row: linkedFirm } = useRow(linkedFirmId);
+
   return (
     <>
               <header className="flex flex-col gap-3 border-b bg-muted/30 px-6 py-5">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-start gap-4">
+                    {onNavigate && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        onClick={() => onNavigate("prev")}
+                        disabled={!hasPrev}
+                        title="Previous row"
+                        aria-label="Previous row"
+                        className="mt-2"
+                      >
+                        <ChevronLeftIcon className="size-4" />
+                      </Button>
+                    )}
                     <Logo
                       imageUrl={row.logo_url ?? null}
                       domain={firmDomain}
@@ -1080,6 +1559,18 @@ function RowDrawerContent({
                         <DialogPrimitive.Title className="truncate font-heading text-xl font-semibold leading-tight">
                           {row.name ?? "(unnamed)"}
                         </DialogPrimitive.Title>
+                        {onNavigate && (
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            onClick={() => onNavigate("next")}
+                            disabled={!hasNext}
+                            title="Next row"
+                            aria-label="Next row"
+                          >
+                            <ChevronRightIcon className="size-4" />
+                          </Button>
+                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <Badge variant="outline" className="font-medium">
@@ -1139,23 +1630,83 @@ function RowDrawerContent({
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
+                    <FavoriteButton row={row} />
                     <OrchestratorHeaderActions orch={orch} devMode={devMode} />
                     <div className="flex flex-col items-end gap-0.5">
                       <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                         Completeness
                       </span>
-                      <Badge
-                        variant={
-                          row.completeness_score >= 70
-                            ? "default"
-                            : row.completeness_score >= 40
-                            ? "secondary"
-                            : "outline"
-                        }
-                        className="tabular-nums"
-                      >
-                        {row.completeness_score}
-                      </Badge>
+                      {(() => {
+                        // vcsheet-sourced rows are populated via bulk import,
+                        // not by the orchestrator's scrape pipeline — label
+                        // them honestly and recolor the dot violet so the UI
+                        // doesn't claim "scraped" for data that was just merged in.
+                        const realSteps = (row.total_steps ?? 0) > 0;
+                        const scraped =
+                          ((row.phase_1_status ?? null) !== null && !(row.from_vcsheet === true && !realSteps)) ||
+                          realSteps;
+                        const importedOnly =
+                          row.from_vcsheet === true && !realSteps;
+                        const label = importedOnly
+                          ? "Imported from vcsheet"
+                          : scraped
+                          ? "Scraped"
+                          : "Not scraped";
+                        const dotColor = scraped
+                          ? "bg-emerald-500"
+                          : importedOnly
+                          ? "bg-violet-500"
+                          : "border-2 border-muted-foreground/40 bg-transparent";
+                        return (
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={cn("size-3 rounded-full", dotColor)}
+                              title={label}
+                              aria-label={label}
+                            />
+                            <Badge
+                              variant={
+                                row.completeness_score >= 70
+                                  ? "default"
+                                  : row.completeness_score >= 40
+                                  ? "secondary"
+                                  : "outline"
+                              }
+                              className="tabular-nums"
+                            >
+                              {row.completeness_score}
+                            </Badge>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                    <div className="flex flex-col items-end gap-0.5">
+                      <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                        Info
+                      </span>
+                      {(() => {
+                        const pct = Math.max(
+                          0,
+                          Math.min(100, row.richness_score ?? 0),
+                        );
+                        const fillClass =
+                          pct >= 70
+                            ? "bg-foreground"
+                            : pct >= 40
+                            ? "bg-foreground/60"
+                            : "bg-foreground/30";
+                        return (
+                          <div
+                            className="h-1.5 w-20 overflow-hidden rounded bg-muted"
+                            title={`Richness ${pct}/100`}
+                          >
+                            <div
+                              className={`h-full rounded ${fillClass}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        );
+                      })()}
                     </div>
                     <Button
                       variant="ghost"
@@ -1217,6 +1768,37 @@ function RowDrawerContent({
                       </Card>
                     )}
 
+                    {row.background && (
+                      <Card>
+                        <CardHeader>
+                          <CardTitle>Background</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/85">
+                            {row.background}
+                          </p>
+                        </CardContent>
+                      </Card>
+                    )}
+
+                    {row.thesis_points && row.thesis_points.length > 0 && (
+                      <Card>
+                        <CardHeader>
+                          <CardTitle>Thesis points</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <ul className="flex flex-col gap-1.5 text-sm text-foreground/90">
+                            {row.thesis_points.map((p, i) => (
+                              <li key={i} className="flex gap-2">
+                                <span className="text-muted-foreground">·</span>
+                                <span>{p}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </CardContent>
+                      </Card>
+                    )}
+
                     {personName && (
                       <Card size="sm">
                         <CardHeader>
@@ -1231,6 +1813,57 @@ function RowDrawerContent({
                           <span className="text-sm font-medium">
                             {personName}
                           </span>
+                          {row.linkedin && (
+                            <QuickLink
+                              href={row.linkedin}
+                              label="LinkedIn"
+                            >
+                              <BrandIcon kind="linkedin" size={16} />
+                            </QuickLink>
+                          )}
+                        </CardContent>
+                      </Card>
+                    )}
+
+                    {linkedFirm && (
+                      <Card size="sm">
+                        <CardHeader>
+                          <CardTitle>Linked firm</CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex items-center gap-3">
+                          <Logo
+                            imageUrl={linkedFirm.logo_url ?? null}
+                            domain={getDomain(linkedFirm.website)}
+                            name={linkedFirm.firm_name ?? linkedFirm.name}
+                            size={36}
+                          />
+                          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <span className="truncate text-sm font-medium">
+                              {linkedFirm.firm_name ??
+                                getDomain(linkedFirm.website) ??
+                                `Firm ${linkedFirm.id}`}
+                            </span>
+                            {linkedFirm.scrape_status && (
+                              <span className="text-xs text-muted-foreground">
+                                {linkedFirm.scrape_status === "complete"
+                                  ? "Enriched"
+                                  : linkedFirm.scrape_status === "partial"
+                                    ? "Partial enrichment"
+                                    : `Status: ${linkedFirm.scrape_status}`}
+                              </span>
+                            )}
+                            {!linkedFirm.scrape_status && (
+                              <span className="text-xs text-muted-foreground">
+                                Awaiting enrichment
+                              </span>
+                            )}
+                          </div>
+                          <QuickLink
+                            href={linkedFirm.website}
+                            label="Open firm website"
+                          >
+                            <GlobeIcon className="size-4" />
+                          </QuickLink>
                         </CardContent>
                       </Card>
                     )}
@@ -1243,6 +1876,10 @@ function RowDrawerContent({
                       row.portfolio_companies.length > 0 && (
                         <PortfolioBlock companies={row.portfolio_companies} />
                       )}
+
+                    {row.linkedin_profile_data && (
+                      <LinkedinProfileCard data={row.linkedin_profile_data} />
+                    )}
 
                     {row.x_voice_summary && (
                       <Card>
@@ -1303,22 +1940,32 @@ function RowDrawerContent({
 
                     <Separator className="mt-2" />
                     <footer className="flex flex-col gap-1 text-xs text-muted-foreground">
-                      {row.missing_fields.length > 0 && (
+                      {(row.missing_fields ?? []).length > 0 && (
                         <div className="flex items-baseline gap-2">
                           <span className="font-medium text-muted-foreground/80">
                             Missing:
                           </span>
                           <span className="flex-1 break-words">
-                            {row.missing_fields.join(", ")}
+                            {(row.missing_fields ?? []).join(", ")}
                           </span>
                         </div>
                       )}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span>
+                        <span className="inline-flex items-center gap-1.5">
                           <span className="text-muted-foreground/70">
                             Source
-                          </span>{" "}
-                          {row.source}
+                          </span>
+                          <Badge variant="outline" className="font-normal">
+                            {row.source}
+                          </Badge>
+                          {row.from_vcsheet && (
+                            <Badge
+                              variant="secondary"
+                              className="font-normal"
+                            >
+                              vcsheet
+                            </Badge>
+                          )}
                         </span>
                         <span className="text-muted-foreground/40">·</span>
                         <span className="font-mono">

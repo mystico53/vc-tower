@@ -1,0 +1,58 @@
+{
+ "limit": 60,
+ "pitches": {
+  "full": "Qurio (qurio.work), by Qurio Labs, Inc. (Delaware C-corp). Solo founder Konstantin Kaiser, based in Los Angeles. Pre-seed, pre-revenue, raising $150K to $500K on a post-money SAFE (about $10M cap). Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal. Categories: AI agents, productivity and the future of work, developer tools for non-developers, prosumer to B2B SaaS. Traction: in beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid. Comparable companies: Nimo, Novastart, Manifold.",
+  "short": "AI workspace where non-engineers steer coding agents like Claude Code; pre-seed; LA"
+ },
+ "lookups": {
+  "super{set}": [
+   "superset",
+   "super{set}",
+   "super set"
+  ],
+  "Drive Momentum": [
+   "drive momentum",
+   "drivemomentum",
+   "momentum"
+  ],
+  "Precursor Ventures": [
+   "precursor"
+  ],
+  "Hustle Fund": [
+   "hustle"
+  ],
+  "Pear VC": [
+   "pear"
+  ],
+  "Afore Capital": [
+   "afore"
+  ],
+  "South Park Commons": [
+   "south park",
+   "southparkcommons"
+  ],
+  "Weekend Fund": [
+   "weekend"
+  ],
+  "Conviction": [
+   "conviction"
+  ],
+  "Abstract Ventures": [
+   "abstract"
+  ],
+  "Village Global": [
+   "village global",
+   "villageglobal"
+  ],
+  "Boost VC": [
+   "boost"
+  ],
+  "Wischoff Ventures": [
+   "wischoff"
+  ],
+  "Bloomberg Beta": [
+   "bloomberg"
+  ]
+ },
+ "rerank_top": 150
+}

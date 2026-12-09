@@ -41,6 +41,7 @@ export type RowFilters = {
   minScore?: number;
   maxScore?: number;
   search?: string;
+  favorite?: boolean;
   max?: number;
 };
 
@@ -59,7 +60,8 @@ function isFilterActive(f: RowFilters): boolean {
       (f.sector && f.sector.trim()) ||
       typeof f.minScore === "number" ||
       typeof f.maxScore === "number" ||
-      (f.search && f.search.trim()),
+      (f.search && f.search.trim()) ||
+      f.favorite,
   );
 }
 
@@ -83,6 +85,7 @@ export function useRows(
         typeof filters.minScore === "number" ? filters.minScore : null,
         typeof filters.maxScore === "number" ? filters.maxScore : null,
         filters.search?.trim() || null,
+        filters.favorite ?? null,
         filters.max ?? 200,
       ]),
     [
@@ -93,6 +96,7 @@ export function useRows(
       filters.minScore,
       filters.maxScore,
       filters.search,
+      filters.favorite,
       filters.max,
     ],
   );
@@ -119,6 +123,9 @@ export function useRows(
     }
     if (filters.country && filters.country.trim()) {
       constraints.push(where("hq_country", "==", filters.country.trim()));
+    }
+    if (filters.favorite) {
+      constraints.push(where("favorite", "==", true));
     }
 
     // Firestore allows at most one array-contains* per query.
@@ -147,7 +154,8 @@ export function useRows(
       !!filters.stage ||
       !!filters.sector?.trim() ||
       typeof filters.minScore === "number" ||
-      typeof filters.maxScore === "number";
+      typeof filters.maxScore === "number" ||
+      !!filters.favorite;
     const searchOnly = !!filters.search?.trim() && !otherFiltersActive;
 
     constraints.push(orderBy("completeness_score", "asc"));

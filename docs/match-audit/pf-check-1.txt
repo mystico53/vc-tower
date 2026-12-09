@@ -1,0 +1,2 @@
+{"rows":130,"page_scraped":59,"gained":26,"names_only":33,"no_page":68,"errors":3,"blocked":1,"shrunk":4,"lost":0,"desc_changed":0,"cents":63}
+errors: {"extract failed: Request timed out.":2,"firecrawl 500 + jina failed: jina 401":1}

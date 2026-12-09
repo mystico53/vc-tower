@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
+import { RowDrawerById } from "@/components/row-drawer-by-id";
 import { RowTable } from "@/components/row-table";
 import { useRows, type RowFilters } from "@/lib/firestore/useRows";
-import { Button } from "@/components/ui/button";
 
 function FirestoreError({ message }: { message: string }) {
   const urlMatch = message.match(/https?:\/\/[^\s)]+/);
@@ -35,12 +34,19 @@ function FirestoreError({ message }: { message: string }) {
 }
 
 export default function Home() {
-  const { user, loading: authLoading, signOut } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!authLoading && !user) router.replace("/login");
   }, [user, authLoading, router]);
+
+  // Deep link from the Match shortlist: /?row=<id> opens that firm's drawer.
+  const [linkedRowId, setLinkedRowId] = useState<string | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("row");
+    if (id) queueMicrotask(() => setLinkedRowId(id));
+  }, []);
 
   const [filters, setFilters] = useState<RowFilters>({ max: 200 });
   const { rows, loading, error, hasQuery, refresh } = useRows(filters);
@@ -55,26 +61,6 @@ export default function Home() {
 
   return (
     <main className="flex flex-1 flex-col gap-4 p-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-semibold">vc-tower</h1>
-          <p className="text-xs text-muted-foreground">
-            {user.email} · investor enrichment debug
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/dashboard"
-            className="text-xs font-medium text-foreground underline-offset-2 hover:underline"
-          >
-            Live dashboard →
-          </Link>
-          <Button variant="outline" size="sm" onClick={signOut}>
-            Sign out
-          </Button>
-        </div>
-      </header>
-
       {error && <FirestoreError message={error} />}
 
       <RowTable
@@ -84,6 +70,13 @@ export default function Home() {
         hasQuery={hasQuery}
         loading={loading}
         onRefresh={refresh}
+      />
+      <RowDrawerById
+        rowId={linkedRowId}
+        onClose={() => {
+          setLinkedRowId(null);
+          window.history.replaceState(null, "", "/");
+        }}
       />
     </main>
   );

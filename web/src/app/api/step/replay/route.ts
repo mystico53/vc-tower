@@ -4,12 +4,17 @@ import { verifyDevHarnessAuth } from "@/lib/firebase/dev-auth";
 import { DEFAULT_PROJECT_ID, paths, type Row, type Step } from "@/lib/firestore/schema";
 import {
   applyMergeToRow,
-  detectRebrandRedirect,
+  mergeHintsForStep,
   simulateMerge,
   type MergeOutcome,
 } from "@/lib/firestore/step-writer";
 import { extract, type ExtractedDelta } from "@/lib/orchestrator/extract";
-import { computeCompletenessScore, computeMissingFields } from "@/lib/firestore/missing-fields";
+import { extractWebSearchLinkedIn } from "@/lib/orchestrator/extract-search-hits";
+import {
+  computeCompletenessScore,
+  computeMissingFields,
+  computeRichnessScore,
+} from "@/lib/firestore/missing-fields";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -169,6 +174,7 @@ function clearedRow(row: Row): Row {
     ...next,
     missing_fields: recomputed,
     completeness_score: computeCompletenessScore(recomputed),
+    richness_score: computeRichnessScore(next),
   };
 }
 
@@ -276,6 +282,11 @@ export async function POST(req: Request) {
       // object; we cast back to ExtractedDelta — it was produced by the same
       // Zod schema so the shape is already clean.
       extracted = (step.extracted_fields ?? {}) as ExtractedDelta;
+    } else if (step.chosen_tool === "web_search") {
+      // web_search steps bypass the LLM extractor (same as live runner — see
+      // step-runner.ts). Deterministic LinkedIn-URL promotion is the only
+      // extraction; everything else from a search payload is noise.
+      extracted = extractWebSearchLinkedIn(step.tool_raw_output, cumulative);
     } else {
       try {
         extracted = await extract({
@@ -307,9 +318,11 @@ export async function POST(req: Request) {
       }
       after = before;
     } else {
-      outcome = simulateMerge(before, extracted, {
-        rebrand_redirect: detectRebrandRedirect(step.tool_raw_output, before.website),
-      });
+      outcome = simulateMerge(
+        before,
+        extracted,
+        mergeHintsForStep(step.chosen_tool_args, step.tool_raw_output, before.website),
+      );
       after = applyMergeToRow(before, outcome);
       cumulative = after;
     }

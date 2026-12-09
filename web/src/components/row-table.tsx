@@ -11,14 +11,19 @@ import {
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useMemo, useRef, useState } from "react";
+import { StarIcon } from "lucide-react";
 import type { Row } from "@/lib/firestore/schema";
 import { InvestorType, CanonicalStage } from "@/lib/firestore/schema";
 import type { RowFilters } from "@/lib/firestore/useRows";
+import { toggleFavorite } from "@/lib/firestore/favorite";
+import { useAuth } from "@/components/auth-provider";
 import { MissingFieldsRow } from "@/components/field-status-pill";
+import { PhaseStatusPip } from "@/components/phase-status-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RowDetailDrawer } from "@/components/row-detail-drawer";
+import { cn } from "@/lib/utils";
 
 const ROW_HEIGHT = 52;
 
@@ -32,30 +37,25 @@ function joinList(xs: readonly string[] | undefined, max = 3): string {
   return xs.slice(0, max).join(", ") + (xs.length > max ? `, +${xs.length - max}` : "");
 }
 
-function scrapeStatusBadge(row: Row) {
-  const status = row.scrape_status ?? null;
-  if (!status) return <span className="text-xs text-muted-foreground">—</span>;
-  const label =
-    status === "complete" ? "complete" :
-    status === "dead_site" ? "dead site" :
-    status === "error_only" ? "error" :
-    "partial";
-  const className =
-    status === "complete"
-      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
-      : status === "dead_site"
-      ? "bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30"
-      : status === "error_only"
-      ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
-      : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30";
+function phaseStatusCell(row: Row) {
+  const p1Raw = row.phase_1_status ?? null;
+  const p2 = row.phase_2_status ?? "not_started";
   const reason = row.scrape_status_reason ?? null;
+  const realSteps = (row.total_steps ?? 0) > 0;
+  const untouched = p1Raw === null && !realSteps;
+  if (untouched) {
+    return <span className="text-xs text-muted-foreground">—</span>;
+  }
+  // vcsheet-only rows (bulk-imported, no orchestrator step on top) render as
+  // "P1 ↓ Imported" instead of "P1 ✓ Complete" so the dashboard scan doesn't
+  // misread them as actually scraped.
+  const p1 = row.from_vcsheet === true && !realSteps ? "imported" : p1Raw;
   return (
     <div className="flex flex-col gap-0.5">
-      <span
-        className={`inline-flex w-fit items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-medium ${className}`}
-      >
-        {label}
-      </span>
+      <div className="flex items-center gap-1">
+        <PhaseStatusPip phase="P1" status={p1} />
+        <PhaseStatusPip phase="P2" status={p2} />
+      </div>
       {reason && (
         <span className="text-[10px] text-muted-foreground" title={reason}>
           {reason}
@@ -65,7 +65,63 @@ function scrapeStatusBadge(row: Row) {
   );
 }
 
+function RichnessBar({ score }: { score: number }) {
+  const pct = Math.max(0, Math.min(100, score));
+  // Tone follows the same tiers as the completeness Badge for visual
+  // consistency: ≥70 primary, ≥40 muted, else outline-ish.
+  const fillClass =
+    pct >= 70
+      ? "bg-foreground"
+      : pct >= 40
+      ? "bg-foreground/60"
+      : "bg-foreground/30";
+  return (
+    <div
+      className="h-1.5 w-16 overflow-hidden rounded bg-muted"
+      title={`Richness ${pct}/100`}
+    >
+      <div className={`h-full rounded ${fillClass}`} style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+function FavoriteCell({ row }: { row: Row }) {
+  const { user } = useAuth();
+  const [pending, setPending] = useState(false);
+  const isFav = row.favorite ?? false;
+  return (
+    <button
+      type="button"
+      onClick={async (e) => {
+        e.stopPropagation();
+        if (!user || pending) return;
+        setPending(true);
+        await toggleFavorite(user, row.id, !isFav);
+        setPending(false);
+      }}
+      disabled={pending}
+      title={isFav ? "Remove from favorites" : "Add to favorites"}
+      aria-label={isFav ? "Remove from favorites" : "Add to favorites"}
+      aria-pressed={isFav}
+      className="inline-flex size-6 items-center justify-center rounded hover:bg-muted disabled:opacity-50"
+    >
+      <StarIcon
+        className={cn(
+          "size-4",
+          isFav ? "fill-amber-400 text-amber-500" : "text-muted-foreground/60",
+        )}
+      />
+    </button>
+  );
+}
+
 const columns: ColumnDef<Row>[] = [
+  {
+    id: "favorite",
+    header: () => <StarIcon className="size-3.5 text-muted-foreground" />,
+    size: 36,
+    cell: (c) => <FavoriteCell row={c.row.original} />,
+  },
   {
     accessorKey: "completeness_score",
     header: "Score",
@@ -80,10 +136,16 @@ const columns: ColumnDef<Row>[] = [
     },
   },
   {
+    accessorKey: "richness_score",
+    header: "Info",
+    size: 90,
+    cell: (c) => <RichnessBar score={c.getValue<number>() ?? 0} />,
+  },
+  {
     accessorKey: "scrape_status",
-    header: "Status",
-    size: 110,
-    cell: (c) => scrapeStatusBadge(c.row.original),
+    header: "Phase",
+    size: 130,
+    cell: (c) => phaseStatusCell(c.row.original),
   },
   {
     accessorKey: "name",
@@ -180,7 +242,8 @@ export function RowTable({
     !!(draft.sector && draft.sector.trim()) ||
     typeof draft.minScore === "number" ||
     typeof draft.maxScore === "number" ||
-    !!(draft.search && draft.search.trim());
+    !!(draft.search && draft.search.trim()) ||
+    !!draft.favorite;
   const searchValue = draft.search ?? "";
 
   const data = useMemo(() => rows, [rows]);
@@ -335,6 +398,28 @@ export function RowTable({
           <option value={200}>200</option>
           <option value={500}>500</option>
         </select>
+
+        <button
+          type="button"
+          aria-label="Favorites only"
+          aria-pressed={!!draft.favorite}
+          title={draft.favorite ? "Showing favorites only" : "Favorites only"}
+          onClick={() => patch({ favorite: draft.favorite ? undefined : true })}
+          className={cn(
+            "inline-flex h-8 items-center gap-1 rounded-md border px-2 text-sm",
+            draft.favorite
+              ? "border-amber-400 bg-amber-100/60 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+              : "border-input bg-background text-muted-foreground hover:bg-muted",
+          )}
+        >
+          <StarIcon
+            className={cn(
+              "size-3.5",
+              draft.favorite && "fill-amber-400 text-amber-500",
+            )}
+          />
+          Favorites
+        </button>
 
         <Button
           size="sm"

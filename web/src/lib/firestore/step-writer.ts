@@ -1,7 +1,13 @@
+import { mergePortfolio, type PortfolioCompany } from "@/lib/firestore/portfolio-merge";
+import { hasPortfolioSection, isPortfolioPageUrl } from "@/lib/orchestrator/portfolio-link";
 import type { Firestore } from "firebase-admin/firestore";
 import { env } from "@/lib/env";
-import { computeCompletenessScore, computeMissingFields } from "./missing-fields";
-import { paths, type Row, type StepStatus } from "./schema";
+import {
+  computeCompletenessScore,
+  computeMissingFields,
+  computeRichnessScore,
+} from "./missing-fields";
+import { paths, type Row, type ScrapePhase, type StepStatus } from "./schema";
 import type { ExtractedDelta } from "@/lib/orchestrator/extract";
 
 // Per-field confidence floor. Identity fields (email/linkedin/website/twitter)
@@ -146,6 +152,14 @@ type FinishInput = {
   toolCostCents: number;
   extracted: ExtractedDelta;
   timings?: StepTimings;
+  // Phase the step ran under. Drives which of phase_1_budget_cents_used /
+  // phase_2_budget_cents_used gets incremented and which cap the budget
+  // check is measured against.
+  phase: ScrapePhase;
+  // Raw structured payload to write directly to row.linkedin_profile_data,
+  // bypassing the merge layer. Set by step-runner only when the tool was
+  // linkedin_profile and deterministic extraction succeeded.
+  linkedinProfileData?: Row["linkedin_profile_data"];
 };
 
 // Pure outcome of applying an ExtractedDelta to a row. Produced by
@@ -168,7 +182,68 @@ export type MergeHints = {
   // URL matched the row's current website. Means `row.website` is a dead
   // redirect (usually rebrand) and should be overwritable this once.
   rebrand_redirect?: boolean;
+  // The step read the firm's own portfolio page (/portfolio, /companies, ...)
+  // or a one-page site with a portfolio section (/#portfolio).
+  // Companies listed there are added to the row even when the extractor gave
+  // no evidence quote: it returns none for plain lists and logo walls, and
+  // that used to drop every new company on rows that already had one.
+  portfolio_page?: boolean;
+  // Text of that page. When present, an unsourced company is only added if
+  // its name or website host really appears in it.
+  portfolio_page_text?: string | null;
 };
+
+// Text of a scraped page from the stored tool output (Firecrawl: data.markdown;
+// fallback readers: body).
+function pageTextOf(rawOutput: unknown): string | null {
+  if (!rawOutput || typeof rawOutput !== "object") return null;
+  const r = rawOutput as { data?: { markdown?: unknown }; body?: unknown };
+  if (typeof r.data?.markdown === "string") return r.data.markdown;
+  if (typeof r.body === "string") return r.body;
+  return null;
+}
+
+// The merge hints for one step. Shared by the live transaction and the replay
+// endpoint so both always merge the same way.
+export function mergeHintsForStep(
+  toolInput: Record<string, unknown> | null | undefined,
+  rawOutput: unknown,
+  currentWebsite: string | null | undefined,
+): MergeHints {
+  const text = pageTextOf(rawOutput);
+  const links = (rawOutput as { data?: { links?: unknown } } | null)?.data?.links;
+  // The firm's portfolio page, or a one-page site with a portfolio section.
+  const portfolioPage =
+    isPortfolioPageUrl(toolInput?.url) ||
+    (typeof toolInput?.url === "string" && hasPortfolioSection(text, links));
+  return {
+    rebrand_redirect: detectRebrandRedirect(rawOutput, currentWebsite),
+    portfolio_page: portfolioPage,
+    portfolio_page_text: portfolioPage ? text : null,
+  };
+}
+
+// Of an unsourced portfolio list, the companies that really appear on the page.
+function companiesOnPage(incoming: unknown[], pageText: string | null | undefined): unknown[] {
+  if (typeof pageText !== "string" || pageText.length === 0) return incoming;
+  const squash = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const text = squash(pageText);
+  return incoming.filter((raw) => {
+    const c = raw as { name?: unknown; url?: unknown } | null;
+    if (!c || typeof c.name !== "string") return false;
+    const name = squash(c.name.replace(/\.(com|ai|io|co|dev|app|xyz|so|sh|net|org)$/i, ""));
+    if (name.length >= 2 && text.includes(name)) return true;
+    if (typeof c.url === "string") {
+      try {
+        const host = squash(new URL(c.url).hostname.replace(/^www\./, ""));
+        if (host.length >= 4 && text.includes(host)) return true;
+      } catch {
+        // not a URL
+      }
+    }
+    return false;
+  });
+}
 
 function hostOf(url: string): string | null {
   try {
@@ -200,6 +275,25 @@ export function detectRebrandRedirect(
   const currentHost = hostOf(currentWebsite);
   if (!sourceHost || !finalHost || !currentHost) return false;
   return sourceHost === currentHost && finalHost !== sourceHost;
+}
+
+// An existing narrative at least this long is treated as worth keeping.
+const KEEP_NARRATIVE_MIN_CHARS = 300;
+const COMBINED_NARRATIVE_MAX_CHARS = 4000;
+
+// Join a kept narrative with newly scraped text. The extractor sometimes
+// echoes the start of the existing text (often cut mid-sentence) before its
+// own additions; that shared lead-in is dropped so the full original stays
+// intact and only the new part is appended.
+function combineNarratives(existing: string, incoming: string): string {
+  const a = existing.trim();
+  const b = incoming.trim();
+  if (b.includes(a)) return b;
+  let shared = 0;
+  while (shared < a.length && shared < b.length && a[shared] === b[shared]) shared += 1;
+  const addition = (shared >= 80 ? b.slice(shared) : b).replace(/^[\s·•\-–—,.;:]+/, "").trim();
+  if (addition.length < 40) return a;
+  return `${a}\n\n${addition}`.slice(0, COMBINED_NARRATIVE_MAX_CHARS);
 }
 
 // Pure merge logic. Given a row + extractor delta, returns what *would* be
@@ -275,90 +369,79 @@ export function simulateMerge(
     // Later scrapes (different portfolio pages, /investments, team bios) often
     // list overlapping + additional companies. Overwriting would lose data;
     // blocking unsourced merges misses legitimate extras. Rules:
-    //  - For matched names, fill null url/fund with non-null incoming values
-    //    even without evidence — these are safe hints to existing data.
-    //  - Only ADD new names when the incoming extraction has an evidence_quote.
-    //    Unsourced incoming lists can hallucinate entries from bio prose
-    //    (e.g. Tim O'Reilly's board seats) and must not sneak new rows in.
+    //  - Companies match by name or by website domain.
+    //  - For matched names, fill null url/fund/logo_url/description with
+    //    non-null incoming values even without evidence — these are safe
+    //    hints to existing data.
+    //  - ADD new names when the incoming extraction has an evidence_quote, or
+    //    when the step read the firm's own portfolio page and the company
+    //    appears on it. Other unsourced lists can hallucinate entries from bio
+    //    prose (e.g. Tim O'Reilly's board seats) and must not sneak new rows in.
     if (
       field === "portfolio_companies" &&
       Array.isArray(existing) &&
       existing.length > 0 &&
       Array.isArray(delta.value)
     ) {
-      type PC = {
-        name: string;
-        url?: string | null;
-        fund?: string | null;
-        logo_url?: string | null;
-      };
-      const existingArr = existing as PC[];
-      const cleanUrl = (u: unknown): string | null =>
-        typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : null;
-      const cleanFund = (f: unknown): string | null =>
-        typeof f === "string" && f.trim().length > 0 ? f.trim() : null;
-
-      const incoming = delta.value as Array<{
-        name?: unknown;
-        url?: unknown;
-        fund?: unknown;
-        logo_url?: unknown;
-      }>;
-      const byKey = new Map<
-        string,
-        { url: string | null; fund: string | null; logo_url: string | null; name: string }
-      >();
-      for (const p of incoming) {
-        if (typeof p?.name !== "string" || p.name.trim().length === 0) continue;
-        byKey.set(p.name.trim().toLowerCase(), {
-          name: p.name.trim(),
-          url: cleanUrl(p.url),
-          fund: cleanFund(p.fund),
-          logo_url: cleanUrl(p.logo_url),
-        });
-      }
-
-      const existingKeys = new Set<string>();
-      const upgraded: PC[] = existingArr.map((p) => {
-        const key = p.name.trim().toLowerCase();
-        existingKeys.add(key);
-        const hit = byKey.get(key);
-        if (!hit) return p;
-        const nextUrl = p.url ?? hit.url ?? null;
-        const nextFund = p.fund ?? hit.fund ?? null;
-        const nextLogo = p.logo_url ?? hit.logo_url ?? null;
-        return { ...p, url: nextUrl, fund: nextFund, logo_url: nextLogo };
+      // Matching (by name or website domain), fill-only upgrades and the
+      // folding of earlier duplicates live in portfolio-merge.ts.
+      let outcome = mergePortfolio(existing as PortfolioCompany[], delta.value as unknown[], {
+        allowAdditions: hasEvidence,
       });
+      if (!hasEvidence && hints.portfolio_page === true) {
+        const onPage = companiesOnPage(delta.value as unknown[], hints.portfolio_page_text);
+        const added = mergePortfolio(outcome.list, onPage, { allowAdditions: true });
+        outcome = {
+          list: added.list,
+          changed: outcome.changed || added.changed,
+          added: outcome.added + added.added,
+        };
+      }
+      if (outcome.changed) {
+        patch[field] = outcome.list;
+        merged.push(field);
+      } else {
+        skipReasons[field] = hasEvidence || hints.portfolio_page === true
+          ? "portfolio_no_new_names"
+          : "portfolio_upgrade_only_noop";
+      }
+      continue;
+    }
 
-      const additions: PC[] = [];
+    // thesis_points: union with dedup. Preserve the firm's own language and
+    // let later scrapes extend the list rather than overwrite. Unsourced
+    // arrays can only top up empty slots, not append new entries — same
+    // contract as portfolio_companies additions.
+    if (
+      field === "thesis_points" &&
+      Array.isArray(existing) &&
+      Array.isArray(delta.value)
+    ) {
+      const existingArr = existing as string[];
+      const existingKeys = new Set(existingArr.map((p) => p.trim().toLowerCase()));
+      const incoming = (delta.value as unknown[])
+        .map((x) => (typeof x === "string" ? x.trim() : ""))
+        .filter((x) => x.length > 0);
+      const additions: string[] = [];
       if (hasEvidence) {
         for (const p of incoming) {
-          if (typeof p?.name !== "string") continue;
-          const key = p.name.trim().toLowerCase();
+          const key = p.toLowerCase();
           if (existingKeys.has(key)) continue;
-          additions.push({
-            name: p.name.trim(),
-            url: cleanUrl(p.url),
-            fund: cleanFund(p.fund),
-            logo_url: cleanUrl(p.logo_url),
-          });
+          additions.push(p);
           existingKeys.add(key);
         }
       }
-
-      const upgradedSomething = upgraded.some(
-        (u, i) =>
-          u.url !== existingArr[i]?.url ||
-          u.fund !== existingArr[i]?.fund ||
-          u.logo_url !== existingArr[i]?.logo_url,
-      );
-      if (upgradedSomething || additions.length > 0) {
-        patch[field] = [...upgraded, ...additions];
+      if (additions.length > 0) {
+        patch[field] = [...existingArr, ...additions].slice(0, 15);
+        merged.push(field);
+      } else if (existingArr.length === 0 && !hasEvidence && incoming.length > 0) {
+        // Allow filling an empty list from an unsourced array — same rule
+        // sectors_l2 uses (fill-empty is safe, overwrite-non-empty is not).
+        patch[field] = incoming.slice(0, 15);
         merged.push(field);
       } else {
-        skipReasons[field] = hasEvidence
-          ? "portfolio_no_new_names"
-          : "portfolio_upgrade_only_noop";
+        skipReasons[field] =
+          incoming.length === 0 ? "empty_list" : "thesis_points_no_new_entries";
       }
       continue;
     }
@@ -430,12 +513,52 @@ export function simulateMerge(
       continue;
     }
 
-    // Evidence-less merges can only fill empty slots. A field without a
-    // source-quote is either (a) coerced from a bare value the model emitted
-    // without the FieldDelta wrapper, or (b) the model copied the row
-    // summary verbatim and passed it off as an extraction. Either way, it's
-    // not safe to overwrite a non-empty field with an unsourced value.
-    if (!hasEvidence && !isEmptyExisting(existing)) {
+    // Narrative free-text fields where length is a reasonable proxy for
+    // depth: we want monotonic improvement and a carve-out that lets a clearly
+    // richer scrape replace a thin seed (e.g. ingest-imported "we invest in
+    // the midwest" → a 400-char thesis from /about).
+    const NARRATIVE_FIELDS = new Set(["thesis", "notes", "background"]);
+    const THIN_NARRATIVE_CHARS = 80;
+    const QUALITY_UPGRADE_RATIO = 2;
+    const QUALITY_UPGRADE_MIN_CHARS = 200;
+    const isNarrative = NARRATIVE_FIELDS.has(field);
+    const existingIsString = typeof existing === "string";
+    const newIsString = typeof delta.value === "string";
+
+    if (isNarrative && existingIsString && newIsString) {
+      const existingLen = (existing as string).length;
+      const newLen = (delta.value as string).length;
+
+      // Quality upgrade: existing is thin AND new is much longer. Lifts the
+      // unsourced_overwrite block specifically for the "replace a sentence
+      // with a paragraph" case the user picks option-2 for. With evidence we
+      // already overwrite; this branch is the one that lets unsourced
+      // extractions through when they're clearly an upgrade.
+      const isQualityUpgrade =
+        existingLen > 0 &&
+        existingLen < THIN_NARRATIVE_CHARS &&
+        newLen >= Math.max(existingLen * QUALITY_UPGRADE_RATIO, QUALITY_UPGRADE_MIN_CHARS);
+
+      if (!hasEvidence && !isEmptyExisting(existing) && !isQualityUpgrade) {
+        skipReasons[field] = "unsourced_overwrite";
+        continue;
+      }
+
+      // Longer-is-better: a later scrape that produces a shorter version of
+      // the same field usually means a thinner source page. Skip the
+      // overwrite so the row only ever ratchets toward more detail. This
+      // subsumes the prior background-only rule under unified narrative
+      // logic and extends it to thesis + notes.
+      if (existingLen >= newLen) {
+        skipReasons[field] = "narrative_shorter_than_existing";
+        continue;
+      }
+    } else if (!hasEvidence && !isEmptyExisting(existing)) {
+      // Non-narrative fields keep the strict rule: unsourced extractions
+      // can only fill empty slots. A field without a source-quote is either
+      // (a) coerced from a bare value the model emitted without the
+      // FieldDelta wrapper, or (b) the model copied the row summary verbatim
+      // and passed it off as an extraction.
       skipReasons[field] = "unsourced_overwrite";
       continue;
     }
@@ -450,6 +573,21 @@ export function simulateMerge(
         skipReasons[field] = "anti_truncation";
         continue;
       }
+    }
+
+    // A substantial narrative already on the row (typically a curated import)
+    // is kept and the scraped text is added after it, instead of being
+    // replaced. "Longer wins" alone let a longer block of homepage marketing
+    // copy overwrite a shorter but more informative description.
+    if (
+      isNarrative &&
+      existingIsString &&
+      newIsString &&
+      (existing as string).trim().length >= KEEP_NARRATIVE_MIN_CHARS
+    ) {
+      patch[field] = combineNarratives(existing as string, delta.value as string);
+      merged.push(field);
+      continue;
     }
 
     patch[field] = delta.value;
@@ -472,17 +610,14 @@ export function applyMergeToRow(row: Row, outcome: MergeOutcome): Row {
   const mergedCheckMax =
     (patch.check_max_usd as number | null | undefined) ?? row.check_max_usd ?? null;
   const recomputed = computeMissingFields({
-    stages: (patch.stages as Row["stages"]) ?? row.stages ?? [],
-    sectors_l1: (patch.sectors_l1 as Row["sectors_l1"]) ?? row.sectors_l1 ?? [],
-    check_min_usd: mergedCheckMin,
-    check_max_usd: mergedCheckMax,
     thesis: mergedThesis,
+    background:
+      (patch.background as string | null | undefined) ?? row.background ?? null,
+    thesis_points:
+      (patch.thesis_points as Row["thesis_points"]) ?? row.thesis_points ?? [],
     email: (patch.email as string | null | undefined) ?? row.email ?? null,
     linkedin: (patch.linkedin as string | null | undefined) ?? row.linkedin ?? null,
     website: (patch.website as string | null | undefined) ?? row.website ?? null,
-    countries_invest:
-      (patch.countries_invest as Row["countries_invest"]) ?? row.countries_invest ?? [],
-    hq_country: (patch.hq_country as string | null | undefined) ?? row.hq_country ?? null,
   });
   const derivedFlags = deriveQualityFlags({
     thesis: mergedThesis,
@@ -491,13 +626,14 @@ export function applyMergeToRow(row: Row, outcome: MergeOutcome): Row {
     check_max_usd: mergedCheckMax,
     quality_flags: row.quality_flags ?? [],
   });
-  return {
+  const merged = {
     ...row,
     ...patch,
     missing_fields: recomputed,
     completeness_score: computeCompletenessScore(recomputed),
     quality_flags: derivedFlags,
   } as Row;
+  return { ...merged, richness_score: computeRichnessScore(merged) } as Row;
 }
 
 // Apply a tool's result: merge high-confidence fields into the row, recompute
@@ -517,8 +653,26 @@ export async function finishStepAndMergeRow(
     if (!rowSnap.exists) throw new Error(`row ${rowId} not found`);
     const row = rowSnap.data() as Row;
 
-    const budgetUsed = row.tool_budget_cents_used ?? 0;
-    if (budgetUsed + input.toolCostCents > env.STEP_BUDGET_CENTS_PER_ROW) {
+    const phaseBudgetUsed =
+      input.phase === "phase_1"
+        ? row.phase_1_budget_cents_used ?? 0
+        : row.phase_2_budget_cents_used ?? 0;
+    // Mirror runOneStep: per-row override (boost-budget) wins over env cap.
+    const phaseBudgetOverride =
+      input.phase === "phase_1"
+        ? row.phase_1_budget_cents_override ?? null
+        : row.phase_2_budget_cents_override ?? null;
+    const phaseBudgetCap =
+      phaseBudgetOverride !== null
+        ? phaseBudgetOverride
+        : input.phase === "phase_1"
+          ? env.STEP_BUDGET_CENTS_PHASE_1
+          : env.STEP_BUDGET_CENTS_PHASE_2;
+    const legacyBudgetUsed = row.tool_budget_cents_used ?? 0;
+    if (
+      phaseBudgetUsed + input.toolCostCents > phaseBudgetCap ||
+      legacyBudgetUsed + input.toolCostCents > env.STEP_BUDGET_CENTS_PER_ROW
+    ) {
       const budgetSkipReasons: Record<string, string> = {};
       for (const field of Object.keys(input.extracted)) budgetSkipReasons[field] = "budget";
       tx.update(stepRef, {
@@ -535,19 +689,26 @@ export async function finishStepAndMergeRow(
       return { merged: [], skipped: true, reason: "budget", skip_reasons: budgetSkipReasons };
     }
 
-    const hints: MergeHints = {
-      rebrand_redirect: detectRebrandRedirect(input.toolRawOutput, row.website),
-    };
+    const hints = mergeHintsForStep(input.toolInput, input.toolRawOutput, row.website);
     const outcome = simulateMerge(row, input.extracted, hints);
     const { patch, merged, skip_reasons: skipReasons, confidence } = outcome;
     const nextRow = applyMergeToRow(row, outcome);
 
+    const phaseBudgetKey =
+      input.phase === "phase_1"
+        ? "phase_1_budget_cents_used"
+        : "phase_2_budget_cents_used";
     tx.update(rowRef, {
       ...patch,
+      ...(input.linkedinProfileData !== undefined
+        ? { linkedin_profile_data: input.linkedinProfileData }
+        : {}),
       missing_fields: nextRow.missing_fields,
       completeness_score: nextRow.completeness_score,
+      richness_score: nextRow.richness_score,
       quality_flags: nextRow.quality_flags,
-      tool_budget_cents_used: budgetUsed + input.toolCostCents,
+      tool_budget_cents_used: legacyBudgetUsed + input.toolCostCents,
+      [phaseBudgetKey]: phaseBudgetUsed + input.toolCostCents,
       last_enriched_at: new Date().toISOString(),
     });
 

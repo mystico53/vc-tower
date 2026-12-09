@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import Database from "better-sqlite3";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { DEFAULT_PROJECT_ID, paths } from "@/lib/firestore/schema";
+import type { Row } from "@/lib/firestore/schema";
+import { computeRichnessScore } from "@/lib/firestore/missing-fields";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,6 +55,9 @@ function parseJsonArray(s: string | null): string[] {
 }
 
 function rowDoc(r: SqliteRow) {
+  const sectors_l2 = parseJsonArray(r.sectors_l2_json);
+  const stages = parseJsonArray(r.stages_json);
+  const countries_invest = parseJsonArray(r.countries_invest_json);
   return {
     source: r.source,
     source_row: r.source_row,
@@ -68,11 +73,11 @@ function rowDoc(r: SqliteRow) {
     twitter: r.twitter,
     hq_address: r.hq_address,
     hq_country: r.hq_country,
-    countries_invest: parseJsonArray(r.countries_invest_json),
+    countries_invest,
     sectors_l1: parseJsonArray(r.sectors_l1_json),
-    sectors_l2: parseJsonArray(r.sectors_l2_json),
+    sectors_l2,
     sectors_raw: r.sectors_raw,
-    stages: parseJsonArray(r.stages_json),
+    stages,
     stages_openvc: parseJsonArray(r.stages_openvc_json),
     stages_raw: r.stages_raw,
     check_min_usd: r.check_min_usd,
@@ -84,6 +89,19 @@ function rowDoc(r: SqliteRow) {
     notes: r.notes,
     linked_firm_id: r.linked_firm_id,
     completeness_score: r.completeness_score ?? 0,
+    // Phase 1 hasn't run yet at ingest, so background / thesis_points are
+    // empty; richness reflects only the metadata the CSV brought with it.
+    // stages is parsed loosely (string[]) here; computeRichnessScore only
+    // reads .length, so the canonical-stage typing isn't load-bearing.
+    richness_score: computeRichnessScore({
+      background: null,
+      thesis_points: [],
+      sectors_l2,
+      stages: stages as Row["stages"],
+      check_min_usd: r.check_min_usd,
+      check_max_usd: r.check_max_usd,
+      countries_invest,
+    }),
     missing_fields: parseJsonArray(r.missing_fields_json),
     quality_flags: parseJsonArray(r.quality_flags_json),
     last_enriched_at: null,

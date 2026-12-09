@@ -1,0 +1,282 @@
+[vc-tower-mcp] ready
+
+=== full — mode=deck
+stats: {"rows_scanned":4378,"rows_scored":2415,"rows_missing_embedding":1184,"rows_wrong_model":0,"rows_filtered":779}
+profile: {"stage":"pre_seed","country":"US","ask_min_usd":150000,"ask_max_usd":500000,"sectors":["ai","devtools","saas","futureofwork","productivity"]}
+excluded: {"geo_mismatch":631,"missing_embedding":1184,"check_too_large":68,"stage_mismatch":79,"duplicate":1}
+graded: 155 {"strong":19,"good":51,"plausible":51,"weak":20,"misfit":14}
+extracted: {"stage":"pre_seed","ask_usd":500000,"ask_min_usd":150000,"comparables":["Nimo","Novastart","Manifold"],"hq_country":"US","geo_target":[],"sectors_l1":["AI_ML","DevTools","SaaS"],"sectors_l2":["AI agents","productivity and the future of work","developer tools for non-developers","prosumer to B2B SaaS"],"product_summary":"Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.","team_summary":"Solo founder Konstantin Kaiser, based in Los Angeles.","traction_summary":"In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.","startup_theses":[],"ideal_investor":"Pre-seed fund leading $150K-$500K rounds on a post-money SAFE. Backs solo founders with a product in beta and early design partners or LOIs. Takes a board seat and reserves capital for the seed round."}
+(signals = stage/geo/check/sector)
+#1 90 strong [vcsheet_outset-capital] Outset Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS,Devtools,Robotics,Future of Work | cos 0.7022 kw 21 rank 5.39 match/match/unknown/match
+     why: Pre-seed, US, explicit AI/devtools/future-of-work thesis; portfolio browserbase, reflex.dev
+#2 85 strong [170] Abstraction Capital | vc_firm | HQ US → US | pre_seed,seed | $50K–$400K | AI,Devtools,Data,SaaS,Fintech | cos 0.7372 kw 27.2 rank 7.33 match/match/match/match
+     why: Pre-seed/seed, $50-400k check fits, Devtools + AI thesis, technical founders, portfolio includes Modal, Axiom.
+#3 85 strong [vcsheet_essence-vc] Essence VC | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.7089 kw 16.6 rank 5.94 match/match/match/match
+     why: Pre-seed/seed, $10k-10M check fits, AI + Devtools + AI Infra, engineer-first, repo/demo stage.
+#4 85 strong [vcsheet_array-ventures] Array Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS | cos 0.7047 kw 21.6 rank 5.45 match/match/unknown/match
+     why: Pre-seed stage, US, AI/SaaS thesis; portfolio has blaze.ai, answersai.com, wabi.ai
+#5 85 strong [vcsheet_operator-partners] Operator Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$300K | Devtools,Enterprise,Cybersecurity,Future of Work,Health | cos 0.6688 kw 19.4 rank 4.74 match/match/match/match
+     why: pre_seed/seed, $250k-$300k checks, US, Devtools/Future of Work, operator support
+#6 85 strong [2998] Gradient Ventures | contact | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,SaaS,Fintech,Devtools,Data | cos 0.6845 kw 20.3 rank 4.69 match/match/match/match
+     why: pre_seed/seed, $100k-$10M checks, US, AI/Devtools/SaaS, Google AI expertise
+#7 85 strong [vcsheet_karman-ventures] Karman Ventures | vc_firm | HQ ? → ? | pre_seed,seed | $100K–$500K | AI,Devtools,Robotics,Defense,SaaS | cos 0.7036 kw 7 rank 4.38 match/unknown/match/match
+     why: Pre-seed/seed stage, $100-500k check fits, AI/devtools thesis, US HQ, comparable AI workspace focus.
+#8 85 strong [vcsheet_abstract-ventures] Abstract Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$1M | AI,Devtools,Web3 / Crypto,Fintech,Deeptech / Hardware | cos 0.6814 kw 8.3 rank 4.11 match/match/match/match
+     why: pre_seed/seed stage, $100k-$1M checks, AI+Devtools sectors, 11x.ai and useadrenaline.com in portfolio
+#9 80 strong [vcsheet_remote-first-capital] Remote First Capital | vc_firm | HQ Europe → Europe,US,CA,LatAm,IN | pre_seed | $100K–$200K | Future of Work,SaaS,HR Tech,Education,Enterprise | cos 0.7355 kw 26.4 rank 7.9 match/match/match/match
+     why: Pre-seed stage, $100-200k check fits, Future of Work + SaaS + no-code thesis, remote-work portfolio (qatalog, poised).
+#10 80 strong [vcsheet_43] 43 | vc_firm | HQ US → US,CA | pre_seed | $100K–$500K | AI,SaaS,Enterprise,Consumer,Generalist | cos 0.6961 kw 14.8 rank 5.98 match/match/match/match
+     why: Pre-seed only, $100-500k check fits, AI + SaaS, Day-0 pre-product lead, high-touch support.
+#11 80 strong [vcsheet_aix-ventures] AIX Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Biotech,Health,Devtools,Enterprise | cos 0.723 kw 17.4 rank 5.86 match/match/match/match
+     why: Pre-seed/seed, $100k-1M check fits, AI + Devtools, AI practitioners, early AI applications.
+#12 80 strong [1260] Bloomberg Beta | cvc | HQ US → US | pre_seed,seed,series_a | $25K–$1M | AI,Future of Work,Enterprise,Data,Devtools | cos 0.6909 kw 20.8 rank 5.53 match/match/match/match
+     why: Pre-seed/seed, $25k-1M check fits, AI + Future of Work + Devtools, Bloomberg data/tools.
+#13 80 strong [vcsheet_np-hard-ventures] NP-Hard Ventures | vc_firm | HQ Europe → Europe,US | pre_seed,seed | $100K–$500K | AI,Deeptech / Hardware,Robotics,Devtools,Enterprise | cos 0.6936 kw 16.3 rank 5.27 match/match/match/match
+     why: Pre-seed, US/Europe, devtools/infrastructure focus; technical founders
+#14 80 strong [vcsheet_8-bit-capital] 8-Bit Capital | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Enterprise,Cybersecurity,Fintech,Social | cos 0.6925 kw 12.4 rank 4.79 match/match/match/match
+     why: pre_seed/seed, $100k-$1M checks, US, AI/SaaS, portfolio includes barndoor.ai, glue.ai
+#15 80 strong [vcsheet_scale-vc] Redbud.vc | vc_firm | HQ US → US,CA | pre_seed | $50K–$150K | SaaS,AI,Proptech,Fintech,Health | cos 0.6959 kw 4 rank 4.69 match/match/match/match
+     why: pre_seed only, $50k-$150k checks, US, AI/SaaS, operator-led, fast decisions
+#16 80 strong [vcsheet_glasswing-ventures] Glasswing Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$5M | AI,Cybersecurity,Enterprise,Data,Devtools | cos 0.6984 kw 10.6 rank 4.48 match/match/match/match
+     why: pre_seed/seed, $100k-$5M checks, US, AI/Devtools/SaaS, AI-native firm with ML tools
+#17 80 strong [447] OVO Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$500K | SaaS,Fintech,AI,Enterprise,Health | cos 0.6989 kw 3.3 rank 4.26 match/match/match/match
+     why: Pre-seed/seed, $250-500k check, US (Bay Area/LA), AI/SaaS, LA founder proximity.
+#18 80 strong [2510] Charge Ventures | vc_firm | HQ US → US | pre_seed,seed | ?–? | AI,SaaS,Marketplaces,Future of Work,Health | cos 0.6642 kw 14.1 rank 3.92 match/match/unknown/match
+     why: pre_seed/seed stage, AI/SaaS/futureofwork sectors, explicit future of work focus
+#19 80 strong [vcsheet_recursive-ventures] Recursive Ventures | vc_firm | HQ US → US,IL | pre_seed,seed | ?–? | AI,Data,Fintech,SaaS,Proptech | cos 0.6784 kw 5.2 rank 3.82 match/match/unknown/match
+     why: Pre-seed stage, US, AI/SaaS thesis, portfolio AI companies.
+#20 75 good [vcsheet_twentytwo-vc] TwentyTwo VC | vc_firm | HQ US → US,LatAm,Asia-Pacific | seed | $50K–$250K | SaaS,Fintech,Devtools,AI,Marketplaces | cos 0.7342 kw 22.5 rank 7.45 adjacent/match/match/match
+     why: Seed stage, $50-250k check fits, Devtools + SaaS + pre-launch thesis, portfolio includes PostHog, Airbyte.
+#21 75 good [vcsheet_pebblebed] Pebblebed | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$500K | AI,SaaS,Enterprise,Devtools,Robotics | cos 0.7166 kw 23.1 rank 6.73 match/match/match/match
+     why: Pre-seed/seed, $10-500k check fits, AI + Devtools + AI systems thesis, technical founders.
+#22 75 good [vcsheet_kearny-jackson] Kearny Jackson | vc_firm | HQ US → US | pre_seed,seed | $200K–$400K | SaaS,Fintech,Enterprise,AI,Data | cos 0.7059 kw 19.8 rank 5.62 match/match/match/match
+     why: Pre-seed/seed, $200-400k check fits, SaaS + Devtools + AI, day-zero to growth.
+#23 75 good [vcsheet_dropbox-ventures] Dropbox Ventures | vc_firm | HQ US → US,Europe | seed,series_a | $100K–$1M | AI,Future of Work,Devtools,Cybersecurity,Data | cos 0.7076 kw 18.2 rank 5.59 adjacent/match/match/match
+     why: Seed stage, $100k-1M check fits, AI + Future of Work + Devtools, Dropbox integration. — concern: Stage listed as seed, not pre-seed.
+#24 75 good [vcsheet_shl-capital] SHL Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$250K | no sectors | cos 0.6923 kw 28.4 rank 5.31 match/match/match/unknown
+     why: Pre-seed/seed, US, explicit B2B SaaS/future-of-work/developer-tools thesis
+#25 75 good [vcsheet_todd-and-rahul-s-angel-fund] Todd and Rahul&#39;s Angel Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$750K | SaaS,AI_ML,FinTech,HealthTech,Crypto_Web3 | cos 0.6896 kw 13.6 rank 5.25 match/match/match/match
+     why: Pre-seed/seed, US, SaaS/AI thesis; portfolio hex.tech, ashbyhq.com
+#26 75 good [2473] Unusual Ventures | vc_firm | HQ US → US,Europe,Asia-Pacific | pre_seed,seed,series_a | $100K–$15M | AI,Devtools,Cybersecurity,Fintech,Data | cos 0.7025 kw 15.3 rank 4.84 match/match/match/match
+     why: Pre-seed/seed, US, AI/devtools; portfolio airops, chalk.ai
+#27 75 good [vcsheet_aurelia-ventures] Aurelia Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | SaaS,AI,Enterprise,Web3 / Crypto,Data | cos 0.6871 kw 15 rank 4.81 match/match/match/match
+     why: pre_seed/seed stage, $100k-$1M checks, US, SaaS/AI sectors, B2B software thesis
+#28 75 good [821] AltaIR Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | SaaS,Fintech,AI,Future of Work,HR Tech | cos 0.7071 kw 11.8 rank 4.72 match/match/unknown/match
+     why: pre_seed/seed, US, AI/SaaS/Future of Work, portfolio includes miro.com, verbit.ai
+#29 75 good [vcsheet_allen-institute-for-ai-ai2-incubator] Allen Institute for AI (AI2) Incubator | vc_firm | HQ US → US,CA,Europe | pre_seed | $25K–$300K | AI_ML | cos 0.6998 kw 12.2 rank 4.66 match/match/match/match
+     why: pre_seed only, $25k-$300k checks, US, AI_ML, Allen Institute research access
+#30 75 good [670] Lombardstreet Ventures | vc_firm | HQ US → US | seed,series_a,pre_seed,series_b | ?–? | AI,SaaS,Devtools,Deeptech / Hardware,Space | cos 0.6963 kw 11.7 rank 4.61 match/match/unknown/match
+     why: pre_seed/seed, US, AI/Devtools/SaaS, portfolio includes browser-use.com, mastra.ai
+#31 75 good [1616] K9 Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$750K | AI,SaaS,Enterprise,Deeptech / Hardware,Transportation | cos 0.7001 kw 2.4 rank 4.37 match/match/match/match
+     why: Pre-seed specialist, $250-750k check, US, AI/SaaS thesis, portfolio (lucidchart, carta) shows productivity-tool pattern.
+#32 75 good [135] Hustle Fund | vc_firm | HQ US → Asia-Pacific,US | pre_seed | $25K–$25K | SaaS,Enterprise | cos 0.6796 kw 9.3 rank 4.23 match/match/match/match
+     why: Pre-seed specialist, $25k checks, US, SaaS, week-over-week execution focus suits solo founder. — concern: Check size small; may need many angels.
+#33 75 good [vcsheet_ten-vc] Ten VC | vc_firm | HQ US → US,Europe,CA,IL | pre_seed,seed | $250K–$1.5M | AI,SaaS | cos 0.6903 kw 6.1 rank 3.95 match/match/match/match
+     why: pre_seed/seed stage, $250k-$1.5M checks, AI/SaaS sectors, quil.com in portfolio — concern: check size exceeds round
+#34 75 good [2481] Resolute Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Fintech,SaaS,Consumer,Web3 / Crypto | cos 0.6584 kw 6 rank 3.15 match/match/unknown/match
+     why: Pre-seed stage, US, AI/SaaS thesis, portfolio AI companies.
+#35 75 good [1925] Pear VC | vc_firm | HQ US → US | seed,series_a | $250K–$3M | Enterprise,SaaS,Fintech,AI,Deeptech / Hardware | cos 0.6434 kw 9.1 rank 1.83 adjacent/match/match/match
+     why: Stage fits (seed), US-based, check range covers round, AI/SaaS thesis, student-founder focus aligns with solo founder.
+#36 70 good [vcsheet_worklife] Worklife | vc_firm | HQ US → US | pre_seed,seed,series_a | $50K–$150K | Future of Work,SaaS,Devtools,Fintech,CPG / D2C | cos 0.716 kw 38.2 rank 6.77 match/match/match/match
+     why: Pre-seed/seed, $50-150k check fits, Future of Work + Devtools + Collaboration Tools, portfolio includes Webflow, Daily.
+#37 70 good [vcsheet_surface-ventures] Surface Ventures | vc_firm | HQ US → US,CA,Europe,IL | pre_seed,seed | $500K–$3M | AI,SaaS,Fintech,Health,Devtools | cos 0.7041 kw 25.5 rank 6.6 match/match/match/match
+     why: Pre-seed/seed, $500k-3M check fits, AI + Devtools + Future of Work, B2B infrastructure focus. — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#38 70 good [1378] Boldstart Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | Enterprise,AI,Cybersecurity,Devtools,SaaS | cos 0.7041 kw 15.1 rank 6.02 match/match/match/match
+     why: Pre-seed/seed, $500k-5M check fits, Devtools + Enterprise + AI, inception-stage focus. — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#39 70 good [1693] Act One Ventures | vc_firm | HQ US → US | pre_seed,seed | $300K–$1M | AI,SaaS,Fintech,Health,Under-represented founders | cos 0.7022 kw 18.8 rank 5.68 match/match/match/match
+     why: Pre-seed/seed, $300k-1M check fits, AI + SaaS, AI-native business software.
+#40 70 good [vcsheet_mango-capital] Mango Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $0K–$1.5M | Devtools,Cybersecurity,Data,AI,Enterprise | cos 0.6972 kw 11.3 rank 5.29 match/match/match/match
+     why: Pre-seed, US, AI/devtools/enterprise; portfolio clerk.dev, checklyhq.com — concern: Typical check $2-3M exceeds round
+#41 70 good [vcsheet_heavybit] Heavybit | vc_firm | HQ US → US,CA,Asia-Pacific,IN,Europe | pre_seed,seed,series_a | $500K–$5M | Devtools,Enterprise,AI,Cybersecurity,Data | cos 0.6797 kw 23.9 rank 5 match/match/match/match
+     why: Pre-seed/seed, US, devtools/AI code gen; portfolio netlify, tailscale, sanity — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#42 70 good [vcsheet_ardent-venture-partners] Ardent Venture Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$3M | AI,SaaS,Fintech,Enterprise,Data | cos 0.6913 kw 32.1 rank 4.9 match/match/match/match
+     why: Pre-seed/seed, US, AI/SaaS, productivity tools for distributed work
+#43 70 good [2502] Amplify Partners | vc_firm | HQ US → US | seed,series_a | $500K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.6942 kw 16.9 rank 4.84 adjacent/match/match/match
+     why: Seed stage, US, AI/devtools/enterprise; portfolio anyscale, authzed — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#44 70 good [vcsheet_scribble-ventures] Scribble Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $750K–$1.5M | AI,Fintech,SaaS,Devtools,HR Tech | cos 0.7145 kw 8 rank 4.83 match/match/stretch/match
+     why: Pre-seed/seed, US, AI-native/devtools; portfolio blaze.ai, abridge.com — concern: Minimum check $750,000 is above the $500,000 round.
+#45 70 good [vcsheet_visible-hands] Visible Hands | vc_firm | HQ US → US | pre_seed,seed | $25K–$175K | Under-represented founders,SaaS,Health,AI,Consumer | cos 0.6864 kw 5.2 rank 4.67 match/match/match/match
+     why: pre_seed/seed, $25k-$175k checks, US, AI/SaaS, pre-company fellowship model
+#46 70 good [2802] Rei Tran | angel | HQ ? → ? | pre_seed,seed | $25K–? | SaaS,AI_ML,Logistics | cos 0.6835 kw 15.1 rank 4.54 match/unknown/match/match
+     why: pre_seed/seed, $25k+ checks, SaaS/AI_ML, B2B SaaS platform support — concern: HQ/geography not stated
+#47 70 good [920] Amplify.LA | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | SaaS,AI,Fintech,Health,Consumer | cos 0.7004 kw 4.4 rank 4.53 match/match/match/match
+     why: pre_seed/seed, $500k-$5M checks, US (LA), AI/SaaS, LA-based campus — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#48 70 good [vcsheet_the-council-fund] The Council Fund | vc_firm | HQ US → US | pre_seed,seed | $10K–$100K | AI,Health,Fintech,Ecommerce,SaaS | cos 0.6782 kw 8.1 rank 4.52 match/match/match/match
+     why: pre_seed/seed, $10k-$100k checks, US, AI/SaaS, founder mentorship network
+#49 70 good [vcsheet_focal] focal | vc_firm | HQ US → US,CA | pre_seed | $100K–$750M | AI,SaaS,Devtools,Fintech,Health | cos 0.697 kw 7.8 rank 4.32 match/match/match/match
+     why: Pre-seed only, $100-750k check, US/CA, AI/devtools/SaaS thesis, portfolio (coworker.ai, prescient-ai) relevant.
+#50 70 good [vcsheet_lucidcloud] LucidCloud | vc_firm | HQ US → US | pre_seed,seed,series_a | $25K–$500K | Data,AI,Cybersecurity,Devtools,SaaS | cos 0.6855 kw 10.1 rank 4.23 match/match/match/match
+     why: Pre-seed/seed, $25-500k check, US, AI/devtools/SaaS, technical B2B focus.
+#51 70 good [vcsheet_baukunst] Baukunst | vc_firm | HQ US → US,Europe | pre_seed | $500K–$3M | Deeptech / Hardware,Climate,SaaS,CPG / D2C,AI | cos 0.6838 kw 3.9 rank 4.03 match/match/match/match
+     why: pre_seed stage, $500k-$3M checks, AI/SaaS sectors, output.app in portfolio — concern: Minimum check $500,000 is the whole of the $500,000 round.
+#52 70 good [vcsheet_stellation-capital] Stellation Capital | vc_firm | HQ US → US | seed | $250K–$4M | SaaS,Consumer,Fintech,Health,AI | cos 0.6847 kw 11 rank 3.99 adjacent/match/match/match
+     why: seed stage, $250k-$4M checks, AI/SaaS sectors, Stellation backs AI productivity tools — concern: stage stated as seed not pre_seed
+#53 70 good [vcsheet_browder-capital] Browder Capital | vc_firm | HQ US → US | pre_seed,seed | $100K–$10M | no sectors | cos 0.6837 kw 4.4 rank 3.71 match/match/match/unknown
+     why: Pre-seed stage, US, under-25 founder focus. — concern: Thesis targets under-25 founders; solo founder age unknown.
+#54 70 good [vcsheet_village-global] Village Global | vc_firm | HQ Africa → Africa,LatAm,IN,US | pre_seed,seed | $200K–$1M | Fintech,Health,AI,Data,Consumer | cos 0.6274 kw 3.6 rank 0.79 match/match/match/match
+     why: Pre-seed stage, US investment, check range fits, AI overlap, network-driven model suits solo founder.
+#55 65 good [vcsheet_base-case-capital] base case capital | vc_firm | HQ US → US | seed,series_a | $100K–$5M | Enterprise,Devtools,AI,SaaS,Fintech | cos 0.7178 kw 14.1 rank 6.64 adjacent/match/match/match
+     why: Seed stage, $100k-5M check fits, Devtools + AI + SaaS, solo-founder focus. — concern: Stage listed as seed, not pre-seed.
+#56 65 good [vcsheet_chapter-one-ventures] Chapter One Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $5K–$200K | Web3 / Crypto,Fintech,SaaS,AI,Devtools | cos 0.7148 kw 26.2 rank 6.64 match/match/match/match
+     why: Pre-seed/seed, $5-200k check fits, AI + Devtools + Productivity, product-first thesis.
+#57 65 good [2315] Precursor Ventures | vc_firm | HQ US → US,CA | pre_seed,seed | $250K–$500K | Generalist,Enterprise,Consumer,Fintech,SaaS | cos 0.706 kw 5.9 rank 5.84 match/match/match/match
+     why: Pre-seed/seed, $250-500k check fits, SaaS, first-time founders, pre-launch focus. — concern: Generalist, no AI/devtools emphasis.
+#58 65 good [vcsheet_27v-fka-twenty-seven-ventures] 27V (fka Twenty Seven Ventures) | vc_firm | HQ US → US,Europe,IL,Asia-Pacific | pre_seed,seed | $25K–$250K | Education,Future of Work,AI,HR Tech,Fintech | cos 0.689 kw 11.7 rank 5.18 match/match/match/match
+     why: Pre-seed, US, future-of-work/AI; small checks fit — concern: EdTech tilt, thin AI evidence
+#59 65 good [vcsheet_roble-ventures] Roble Ventures | vc_firm | HQ US → US | seed,series_a | $200K–$2M | Future of Work,Education,HR Tech,AI,Under-represented founders | cos 0.6891 kw 16.9 rank 4.85 adjacent/match/match/match
+     why: Seed stage, US, future-of-work/productivity/AI; portfolio heywalt.ai — concern: Stage stated as seed, not pre-seed
+#60 65 good [1020] Pathbreaker Ventures | vc_firm | HQ US → US | pre_seed,seed | $250K–$1M | Robotics,AI,Deeptech / Hardware,SaaS,Space | cos 0.6989 kw 7.1 rank 4.77 match/match/match/match
+     why: pre_seed/seed, $250k-$1M checks, US, AI/SaaS, deep-tech AI thesis — concern: portfolio leans robotics/hardware, not productivity tools
+
+=== short — mode=deck
+stats: {"rows_scanned":4378,"rows_scored":2483,"rows_missing_embedding":1184,"rows_wrong_model":0,"rows_filtered":711}
+profile: {"stage":"pre_seed","country":"US","ask_min_usd":null,"ask_max_usd":null,"sectors":["ai","devtools"]}
+excluded: {"geo_mismatch":631,"missing_embedding":1184,"stage_mismatch":79,"duplicate":1}
+graded: 157 {"strong":27,"good":48,"plausible":51,"weak":26,"misfit":5}
+extracted: {"stage":"pre_seed","ask_usd":null,"ask_min_usd":null,"comparables":[],"hq_country":"US","geo_target":[],"sectors_l1":["AI_ML","DevTools"],"sectors_l2":["AI coding agents","non-engineer developer tools"],"product_summary":"AI workspace that lets non-engineers steer coding agents like Claude Code to build software without writing code themselves.","team_summary":null,"traction_summary":null,"startup_theses":[],"ideal_investor":"Pre-seed fund writing $250K-$750K checks into solo or small founding teams before product-market fit. Backs first-time founders with a technical co-founder or clear technical advisor, and reserves capital for the seed round once early usage metrics appear."}
+(signals = stage/geo/check/sector)
+#1 95 strong [vcsheet_conviction] Conviction | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$25M | AI_ML,DevTools | cos 0.669 kw 14.1 rank 5.55 match/match/n/a/match
+     why: pre_seed stage, $1-25M checks, AI-Native/Software 3.0 thesis, portfolio includes cognition-labs.com (AI coding).
+#2 95 strong [1260] Bloomberg Beta | cvc | HQ US → US | pre_seed,seed,series_a | $25K–$1M | AI,Future of Work,Enterprise,Data,Devtools | cos 0.6605 kw 7.5 rank 4.69 match/match/n/a/match
+     why: Pre-seed stage, $25k-1M check fits, US, AI/Devtools thesis, portfolio has agentuity.com, armstrong.ai
+#3 90 strong [170] Abstraction Capital | vc_firm | HQ US → US | pre_seed,seed | $50K–$400K | AI,Devtools,Data,SaaS,Fintech | cos 0.7354 kw 21 rank 9.15 match/match/n/a/match
+     why: pre_seed stage, $50k-$400k checks, AI/Devtools thesis, portfolio includes wasp-lang.dev, axiom.ai, modal.com
+#4 90 strong [vcsheet_mango-capital] Mango Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $0K–$1.5M | Devtools,Cybersecurity,Data,AI,Enterprise | cos 0.6482 kw 9.3 rank 4.76 match/match/n/a/match
+     why: Pre-seed stage, $1-1.5M check fits, US, Devtools/AI thesis, portfolio has clerk.dev, chromatic.com, coqui.ai
+#5 90 strong [83] Wing Venture Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $200K–$20M | Enterprise,AI,Data,Devtools,Cybersecurity | cos 0.6404 kw 6.9 rank 3.77 match/match/n/a/match
+     why: pre_seed stage, $200k–$20M check fits, AI+Devtools thesis, pre-product/pre-revenue focus
+#6 90 strong [vcsheet_abstract-ventures] Abstract Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$1M | AI,Devtools,Web3 / Crypto,Fintech,Deeptech / Hardware | cos 0.6361 kw 4.1 rank 3.39 match/match/n/a/match
+     why: pre_seed stage, $100k–$1M check, AI+Devtools sectors, 11x.ai and appliedlabs.ai in portfolio
+#7 85 strong [vcsheet_pebblebed] Pebblebed | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$500K | AI,SaaS,Enterprise,Devtools,Robotics | cos 0.7054 kw 25.2 rank 7.76 match/match/n/a/match
+     why: pre_seed/seed, $10k-$500k checks, AI/Devtools thesis, portfolio includes augmentcode.com, cedana.ai
+#8 85 strong [vcsheet_essence-vc] Essence VC | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.6738 kw 11.5 rank 6.56 match/match/n/a/match
+     why: pre_seed/seed, $10k-$10M checks, AI/Devtools thesis, portfolio includes modal.com, warp.dev
+#9 85 strong [vcsheet_heavybit] Heavybit | vc_firm | HQ US → US,CA,Asia-Pacific,IN,Europe | pre_seed,seed,series_a | $500K–$5M | Devtools,Enterprise,AI,Cybersecurity,Data | cos 0.6709 kw 18.8 rank 5.99 match/match/n/a/match
+     why: pre_seed/seed, $500k-$5M checks, Devtools thesis, AI code generation in thesis — concern: check size may be large for pre_seed round
+#10 85 strong [vcsheet_43] 43 | vc_firm | HQ US → US,CA | pre_seed | $100K–$500K | AI,SaaS,Enterprise,Consumer,Generalist | cos 0.6764 kw 3.6 rank 5.27 match/match/n/a/match
+     why: pre_seed stage, $100k-500k checks, Day-0 pre-product focus, AI sector.
+#11 85 strong [vcsheet_allen-institute-for-ai-ai2-incubator] Allen Institute for AI (AI2) Incubator | vc_firm | HQ US → US,CA,Europe | pre_seed | $25K–$300K | AI_ML | cos 0.6724 kw 8.1 rank 4.73 match/match/n/a/match
+     why: Pre-seed stage, $25-300k check fits, US, AI_ML thesis, portfolio has multiple AI startups like lexion.ai, ozette.com
+#12 85 strong [2473] Unusual Ventures | vc_firm | HQ US → US,Europe,Asia-Pacific | pre_seed,seed,series_a | $100K–$15M | AI,Devtools,Cybersecurity,Fintech,Data | cos 0.649 kw 12 rank 4.65 match/match/n/a/match
+     why: Pre-seed stage, $100k-15M check fits, US, AI/Devtools thesis, portfolio has airops.com, chalk.ai
+#13 85 strong [vcsheet_script-capital] Script Capital | vc_firm | HQ US → US,CA,Asia-Pacific,Europe | pre_seed | $500K–$750K | AI,SaaS,Fintech,Web3 / Crypto,Consumer | cos 0.6371 kw 11.1 rank 4.59 match/match/n/a/match
+     why: Pre-seed stage, $500-750k check fits, US, AI/SaaS thesis, portfolio has gamma.app, openphone.com
+#14 85 strong [vcsheet_openai-startup-fund] OpenAI Startup Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$1M | AI,Future of Work,Education,Health,Energy | cos 0.662 kw 6.8 rank 4.08 match/match/n/a/match
+     why: Pre-seed stage, $1M check, US, AI thesis, OpenAI models access.
+#15 85 strong [1407] BoxGroup | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$1M | Fintech,Deeptech / Hardware,Devtools,AI,Consumer | cos 0.652 kw 6 rank 3.81 match/match/n/a/match
+     why: pre_seed stage, $250k–$1M check fits, AI+Devtools overlap, portfolio includes cursor.sh
+#16 80 strong [vcsheet_aix-ventures] AIX Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Biotech,Health,Devtools,Enterprise | cos 0.7033 kw 15.6 rank 6.76 match/match/n/a/match
+     why: pre_seed/seed, $100k-$1M checks, AI/Devtools thesis, portfolio includes lovable.dev
+#17 80 strong [vcsheet_zero-prime-ventures] Zero Prime Ventures | vc_firm | HQ US → US,Europe | pre_seed | ?–? | AI,Data,Devtools,Enterprise,SaaS | cos 0.6746 kw 11 rank 5.65 match/match/n/a/match
+     why: pre_seed stage, AI/Devtools thesis, day-zero engineer-founders focus, portfolio includes modal.com
+#18 80 strong [2502] Amplify Partners | vc_firm | HQ US → US | seed,series_a | $500K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.6597 kw 15.7 rank 5.28 adjacent/match/n/a/match
+     why: seed stage, $500k-10M checks, AI/Devtools thesis, known for technical founders. — concern: stage listed as seed, not pre_seed
+#19 80 strong [vcsheet_hetz-ventures] Hetz Ventures | vc_firm | HQ IL → IL,Europe,US | pre_seed,seed | $1M–$10M | AI,Cybersecurity,Devtools,Enterprise,Fintech | cos 0.6434 kw 12.8 rank 4.64 match/match/n/a/match
+     why: Pre-seed stage, $1-10M check fits, US/IL, AI/Devtools thesis, portfolio has deepchecks.com, digma.ai — concern: Minimum check size may be large for pre-seed
+#20 80 strong [vcsheet_lucidcloud] LucidCloud | vc_firm | HQ US → US | pre_seed,seed,series_a | $25K–$500K | Data,AI,Cybersecurity,Devtools,SaaS | cos 0.6603 kw 5.1 rank 4.45 match/match/n/a/match
+     why: Pre-seed stage, $25-500k check, US, AI/Devtools thesis, portfolio has motherduck.com
+#21 80 strong [vcsheet_alt-capital] Alt Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$10M | AI,Enterprise,SaaS,Energy,Fintech | cos 0.6486 kw 10.8 rank 4.37 match/match/n/a/match
+     why: Pre-seed stage, $1-10M check, US, AI/Enterprise thesis, portfolio has avoca.ai, retellai.com — concern: Minimum check size may be large for pre-seed
+#22 80 strong [696] Floodgate | vc_firm | HQ US → US | pre_seed,seed | $500K–$5M | AI,Consumer,Enterprise,Fintech,Health | cos 0.6449 kw 10 rank 4.33 match/match/n/a/match
+     why: Pre-seed stage, $500k-5M check, US, AI thesis, pattern-breaker focus.
+#23 80 strong [vcsheet_cortical-ventures] Cortical Ventures | vc_firm | HQ US → US,Europe | pre_seed,seed,series_a | $500K–$2M | AI,Enterprise,SaaS,Deeptech / Hardware,Devtools | cos 0.6646 kw 5.6 rank 4.21 match/match/n/a/match
+     why: Pre-seed stage, $500k-2M check, US, AI + devtools sectors, DataRobot founder.
+#24 80 strong [292] Differential Ventures | vc_firm | HQ US → US,CA,Europe,IL | pre_seed,seed | $250K–$2M | AI,Data,Enterprise,Fintech,Cybersecurity | cos 0.645 kw 6.2 rank 3.81 match/match/n/a/match
+     why: pre_seed stage, $250k–$2M check fits, AI/data thesis, US/US geography
+#25 80 strong [vcsheet_underdog-labs] Underdog Labs | vc_firm | HQ US → US | pre_seed,seed | $5K–$500K | AI,SaaS,Consumer,Health,Enterprise | cos 0.6357 kw 1.3 rank 3.41 match/match/n/a/match
+     why: Pre-seed stage, US geography, AI sector overlap, pre-product thesis.
+#26 80 strong [vcsheet_impatient-ventures] Impatient Ventures | vc_firm | HQ ? → ? | pre_seed,seed,series_a | ?–? | AI,Defense,Robotics,Biotech,Deeptech / Hardware | cos 0.6294 kw 4.2 rank 3.06 match/unknown/n/a/match
+     why: Pre-seed stage, AI sector overlap, AI portfolio (xoxo.ai, sphinx.ai, blw.ai).
+#27 80 strong [135] Hustle Fund | vc_firm | HQ US → Asia-Pacific,US | pre_seed | $25K–$25K | SaaS,Enterprise | cos 0.6348 kw 0.6 rank 2.76 match/match/n/a/none
+     why: Explicit pre-seed stage, $25k checks, SaaS/Enterprise, AI portfolio (gamma.app, agot.ai).
+#28 75 good [1378] Boldstart Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | Enterprise,AI,Cybersecurity,Devtools,SaaS | cos 0.6771 kw 13.8 rank 6.66 match/match/n/a/match
+     why: pre_seed/seed, $500k-$5M checks, AI/Devtools thesis, inception investing fits pre-traction — concern: check size may be large for pre_seed round
+#29 75 good [vcsheet_scribble-ventures] Scribble Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $750K–$1.5M | AI,Fintech,SaaS,Devtools,HR Tech | cos 0.7077 kw 3.9 rank 6.4 match/match/n/a/match
+     why: pre_seed/seed, $750k-$1.5M checks, AI/Devtools thesis, AI-native focus — concern: check size may be large for pre_seed round
+#30 75 good [vcsheet_engineering-capital] Engineering Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | Devtools,Enterprise,Data,Cybersecurity,AI | cos 0.6753 kw 9.1 rank 5.79 match/match/n/a/match
+     why: pre_seed/seed, $100k-$10M checks, Devtools thesis, engineering-first approach — concern: check size may be large for pre_seed round
+#31 75 good [vcsheet_glasswing-ventures] Glasswing Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$5M | AI,Cybersecurity,Enterprise,Data,Devtools | cos 0.6701 kw 10.6 rank 5.29 match/match/n/a/match
+     why: pre_seed stage, $100k-5M checks, AI/Devtools sectors, Glasswing AI Palette.
+#32 75 good [1704] Flybridge | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,Fintech,Consumer,SaaS | cos 0.6956 kw 2.8 rank 5.26 match/match/n/a/match
+     why: pre_seed stage, AI-only thesis, Anthropic/OpenAI founders as LPs. — concern: check size not stated
+#33 75 good [vcsheet_kearny-jackson] Kearny Jackson | vc_firm | HQ US → US | pre_seed,seed | $200K–$400K | SaaS,Fintech,Enterprise,AI,Data | cos 0.6529 kw 19.3 rank 4.62 match/match/n/a/match
+     why: Pre-seed stage, $200-400k check fits, US, AI/Data thesis, portfolio has fixie.ai, genesiscomputing.ai — concern: No explicit devtools focus
+#34 75 good [vcsheet_karman-ventures] Karman Ventures | vc_firm | HQ ? → ? | pre_seed,seed | $100K–$500K | AI,Devtools,Robotics,Defense,SaaS | cos 0.6695 kw 5.7 rank 4.47 match/unknown/n/a/match
+     why: Pre-seed stage, $100-500k check, AI/Devtools thesis, founder network — concern: No portfolio evidence of AI coding/devtools
+#35 75 good [vcsheet_operator-collective] Operator Collective | vc_firm | HQ US → US | seed,series_a | $500K–$1.5M | AI,Data,Devtools,SaaS,HR Tech,Future of Work | cos 0.6662 kw 4.5 rank 4.42 adjacent/match/n/a/match
+     why: Seed stage, $500k-1.5M check, US, AI/Devtools thesis, portfolio has augmentcode.com, coworker.ai — concern: Seed stage, not pre-seed
+#36 75 good [vcsheet_oss-capital-l-p] OSS Capital L.P. | vc_firm | HQ US → US | seed,series_a | $50K–$5M | Devtools,AI,SaaS,Data,Enterprise | cos 0.6635 kw 6.7 rank 4.3 adjacent/match/n/a/match
+     why: Devtools + AI sectors, $50k-5M check, OSS Capital portfolio has AI coding tools. — concern: Stage listed as seed/Series A, not pre-seed.
+#37 75 good [2875] Akash Vaswani | angel | HQ ? → ? | no stages | $25K–? | DevTools | cos 0.6839 kw 14.1 rank 4.13 unknown/unknown/n/a/match
+     why: Angel, DevTools + ml/ai sectors, explicit sector overlap. — concern: Check size and geography unknown.
+#38 75 good [2315] Precursor Ventures | vc_firm | HQ US → US,CA | pre_seed,seed | $250K–$500K | Generalist,Enterprise,Consumer,Fintech,SaaS | cos 0.6244 kw 3 rank 4.04 match/match/n/a/generalist
+     why: Pre-seed stage, $250-500k check, US, backs first-time founders pre-launch. — concern: Generalist thesis, no AI/devtools evidence.
+#39 75 good [134] TenOneTen Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$1.5M | Data,AI,Enterprise,SaaS,Logistics | cos 0.6547 kw 8.1 rank 3.88 match/match/n/a/match
+     why: pre_seed stage, $250k–$1.5M check fits, AI sector overlap, US/US geography
+#40 75 good [vcsheet_laude-ventures] Laude Ventures | vc_firm | HQ ? → ? | seed,series_a | ?–? | AI,Devtools,Data,Enterprise,SaaS | cos 0.6677 kw 9.8 rank 3.65 adjacent/unknown/n/a/match
+     why: AI+Devtools thesis, lab-born frontier AI focus, portfolio includes perplexity.ai — concern: stage is seed+, HQ/geography not stated
+#41 75 good [2025] Max Ventures | vc_firm | HQ US → US,Europe | pre_seed,seed | $750K–$1M | SaaS,Fintech,Health,Consumer,AI | cos 0.6257 kw 1.6 rank 3.11 match/match/n/a/match
+     why: Pre-seed stage, US geography, AI sector overlap, AI portfolio (equalparts.ai, carboncre.ai). — concern: Check size $750k+ may be large for pre-seed.
+#42 75 good [vcsheet_chingona-ventures] Chingona Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$1M | Under-represented founders,Fintech,AI,Consumer,Health | cos 0.6093 kw 6.6 rank 3.07 match/match/n/a/match
+     why: Pre-seed stage, US geography, AI sector overlap, AI portfolio (beaglelabs.ai, heyc.ai). — concern: Thesis emphasizes under-represented founders.
+#43 75 good [vcsheet_january-ventures] January Ventures | vc_firm | HQ US → US,Europe | pre_seed,seed | $250K–$750K | Under-represented founders,Health,AI,Climate,Future of Work | cos 0.617 kw 1.5 rank 2.92 match/match/n/a/match
+     why: Pre-seed stage, US geography, AI sector overlap, Future-of-Work portfolio. — concern: Thesis emphasizes under-represented founders.
+#44 75 good [vcsheet_abstract] Abstract | vc_firm | HQ ? → ? | seed,series_a | ?–? | AI,Web3 / Crypto,Fintech,Biotech,Enterprise | cos 0.6257 kw 8 rank 1.77 adjacent/unknown/n/a/match
+     why: seed stage, AI sector, 11x.ai and anzenna.ai in portfolio — concern: check size not stated
+#45 70 good [vcsheet_twentytwo-vc] TwentyTwo VC | vc_firm | HQ US → US,LatAm,Asia-Pacific | seed | $50K–$250K | SaaS,Fintech,Devtools,AI,Marketplaces | cos 0.6775 kw 11.7 rank 6.56 adjacent/match/n/a/match
+     why: seed stage, $50k-$250k checks, Devtools thesis, invests pre-launch — concern: stage listed as seed, not pre_seed
+#46 70 good [vcsheet_surface-ventures] Surface Ventures | vc_firm | HQ US → US,CA,Europe,IL | pre_seed,seed | $500K–$3M | AI,SaaS,Fintech,Health,Devtools | cos 0.6665 kw 16.8 rank 6.02 match/match/n/a/match
+     why: pre_seed/seed, $500k-$3M checks, AI/Devtools thesis, B2B infrastructure focus — concern: check size may be large for pre_seed round
+#47 70 good [vcsheet_dropbox-ventures] Dropbox Ventures | vc_firm | HQ US → US,Europe | seed,series_a | $100K–$1M | AI,Future of Work,Devtools,Cybersecurity,Data | cos 0.6735 kw 11.1 rank 5.5 adjacent/match/n/a/match
+     why: seed stage, $100k-1M checks, AI/Devtools thesis, portfolio has llamaindex.ai. — concern: stage listed as seed, not pre_seed
+#48 70 good [2998] Gradient Ventures | contact | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,SaaS,Fintech,Devtools,Data | cos 0.6654 kw 10.1 rank 5.23 match/match/n/a/match
+     why: pre_seed stage, $100k-10M checks, AI/Devtools sectors, ex-Google technical partners.
+#49 70 good [1932] Basis Set Ventures | vc_firm | HQ US → US,CA,Asia-Pacific | pre_seed,seed,series_a | $2M–$3M | AI,SaaS,Data,Consumer,Devtools | cos 0.6672 kw 8.6 rank 5.09 match/match/n/a/match
+     why: pre_seed stage, $2-3M checks, AI/Devtools sectors, technical founder focus. — concern: check size at upper end of pre_seed round
+#50 70 good [670] Lombardstreet Ventures | vc_firm | HQ US → US | seed,series_a,pre_seed,series_b | ?–? | AI,SaaS,Devtools,Deeptech / Hardware,Space | cos 0.6829 kw 4.7 rank 4.86 match/match/n/a/match
+     why: pre_seed stage, AI/Devtools sectors, portfolio includes browser-use.com. — concern: check size not stated
+#51 70 good [vcsheet_factorial-capital] Factorial Capital | vc_firm | HQ ? → ? | pre_seed,seed,series_a | $500K–$1M | AI,Enterprise,Consumer,Cybersecurity,SaaS | cos 0.6732 kw 8.3 rank 4.7 match/unknown/n/a/match
+     why: Pre-seed stage, $500k-1M check fits, AI/Enterprise thesis, engineer-operator network — concern: No portfolio evidence of AI coding/devtools
+#52 70 good [1128] Root Ventures | vc_firm | HQ US → US,Africa | seed,series_a | $1M–$3M | Deeptech / Hardware,Robotics,Devtools,AI,Defense | cos 0.6611 kw 21 rank 4.49 adjacent/match/n/a/match
+     why: Seed stage, $1-3M check, US, AI/Devtools thesis, portfolio has adept.ai — concern: Seed stage, not pre-seed
+#53 70 good [920] Amplify.LA | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | SaaS,AI,Fintech,Health,Consumer | cos 0.6619 kw 3.5 rank 4.21 match/match/n/a/match
+     why: Pre-seed stage, $500k-5M check, US, AI sector. — concern: No evidence of AI coding or devtools focus.
+#54 70 good [vcsheet_data-community-fund] Data Community Fund | vc_firm | HQ US → US | no stages | ?–? | AI,Data,Devtools,Enterprise,SaaS | cos 0.6546 kw 12.9 rank 4.12 unknown/match/n/a/match
+     why: US, AI + devtools sectors, early-stage B2B data/AI thesis. — concern: Stage and check size not stated.
+#55 70 good [vcsheet_race-capital] Race Capital | vc_firm | HQ US → US | pre_seed,seed | $100K–$5M | AI,Web3 / Crypto,Data,Enterprise,Fintech | cos 0.6606 kw 1.8 rank 3.99 match/match/n/a/match
+     why: Pre-seed stage, $100k-5M check, US, AI sector, infrastructure focus. — concern: No evidence of AI coding or non-engineer tools.
+#56 70 good [2082] Bee Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,Biotech,Robotics,Deeptech / Hardware,Enterprise | cos 0.6653 kw 1.6 rank 3.8 match/match/n/a/match
+     why: pre_seed stage, $100k–$10M check fits, AI/deeptech thesis, US/US geography
+#57 70 good [1616] K9 Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$750K | AI,SaaS,Enterprise,Deeptech / Hardware,Transportation | cos 0.6538 kw 1.4 rank 3.69 match/match/n/a/match
+     why: pre_seed stage, $250k–$750k check fits, AI sector overlap, US/US geography — concern: thesis demands technical local founders, startup is non-engineer tools
+#58 70 good [vcsheet_27v-fka-twenty-seven-ventures] 27V (fka Twenty Seven Ventures) | vc_firm | HQ US → US,Europe,IL,Asia-Pacific | pre_seed,seed | $25K–$250K | Education,Future of Work,AI,HR Tech,Fintech | cos 0.6117 kw 1.4 rank 2.74 match/match/n/a/match
+     why: Pre-seed stage, $25k-$250k checks, AI sector overlap, Future-of-Work thesis. — concern: Thesis centered on EdTech/Future-of-Work.
+#59 70 good [2493] Boost VC | vc_firm | HQ US → US,CA,Europe,Asia-Pacific,IL | seed | ?–? | Deeptech / Hardware,Web3 / Crypto,Space,AI,Robotics | cos 0.6089 kw 2.9 rank 1.13 adjacent/match/n/a/match
+     why: AI sector, US HQ, leads pre-seed sci-fi/deep-tech rounds — concern: check size not stated
+#60 65 good [99] Afore Capital | vc_firm | HQ US → US,CA,Africa,Asia-Pacific,LatAm | pre_seed,seed | $500K–$2M | AI,Fintech,Health,SaaS,Devtools | cos 0.6834 kw 5.5 rank 6.56 match/match/n/a/match
+     why: pre_seed/seed, $500k-$2M checks, AI/Devtools sectors, pre-traction focus — concern: check size may be large for pre_seed round
+
+=== "full" vs "short": top-60 overlap 28, top-10 overlap 4
+
+=== named investors
+super{set}: NOT IN DATABASE
+Drive Momentum: [47] First Momentum Ventures embedded=true | full: geo_mismatch · short: geo_mismatch
+Precursor Ventures: [2315] Precursor Ventures embedded=true | full: rank 57, 65 good (match/match/match/match) · short: rank 38, 75 good (match/match/n/a/generalist)
+Hustle Fund: [135] Hustle Fund embedded=true | full: rank 32, 75 good (match/match/match/match) · short: rank 27, 80 strong (match/match/n/a/none)
+Pear VC: [1925] Pear VC embedded=true | full: rank 35, 75 good (adjacent/match/match/match) · short: rank 105, 55 plausible (adjacent/match/n/a/match)
+Pear VC: [vcsheet_zeropearl-vc] Zeropearl VC embedded=true | full: rank 2401, 25 weak (match/unknown/match/match) · short: rank 2477, 25 weak (match/unknown/n/a/match)
+Pear VC: [1387] Black Pearls embedded=true | full: geo_mismatch · short: geo_mismatch
+Afore Capital: [99] Afore Capital embedded=true | full: rank 82, 55 plausible (match/match/match/match) · short: rank 60, 65 good (match/match/n/a/match)
+South Park Commons: [vcsheet_south-park-commons] South Park Commons embedded=true | full: rank 87, 55 plausible (match/match/stretch/match) · short: rank 117, 45 plausible (match/match/n/a/match)
+Weekend Fund: [vcsheet_weekend-fund] Weekend Fund embedded=true | full: rank 72, 60 plausible (match/match/match/match) · short: rank 112, 50 plausible (match/match/n/a/match)
+Conviction: [vcsheet_conviction] Conviction embedded=true | full: rank 88, 55 plausible (match/match/stretch/match) · short: rank 1, 95 strong (match/match/n/a/match)
+Abstract Ventures: [170] Abstraction Capital embedded=true | full: rank 2, 85 strong (match/match/match/match) · short: rank 3, 90 strong (match/match/n/a/match)
+Abstract Ventures: [vcsheet_abstract-ventures] Abstract Ventures embedded=true | full: rank 8, 85 strong (match/match/match/match) · short: rank 6, 90 strong (match/match/n/a/match)
+Abstract Ventures: [vcsheet_abstract] Abstract embedded=true | full: rank 106, 55 plausible (adjacent/unknown/unknown/match) · short: rank 44, 75 good (adjacent/unknown/n/a/match)
+Village Global: [vcsheet_village-global] Village Global embedded=true | full: rank 54, 70 good (match/match/match/match) · short: rank 75, 65 good (match/match/n/a/match)
+Boost VC: [2493] Boost VC embedded=true | full: rank 920, 40 weak (adjacent/match/unknown/match) · short: rank 59, 70 good (adjacent/match/n/a/match)
+Boost VC: [vcsheet_boost-capital-partners] Boost Capital Partners embedded=true | full: rank 70, 65 good (match/match/unknown/match) · short: rank 1044, 40 weak (match/match/n/a/match)
+Wischoff Ventures: [vcsheet_wischoff-ventures] Wischoff Ventures embedded=true | full: rank 2399, 25 weak (match/match/stretch/match) · short: rank 2473, 25 weak (match/match/n/a/none)
+Bloomberg Beta: [1260] Bloomberg Beta embedded=true | full: rank 12, 80 strong (match/match/match/match) · short: rank 2, 95 strong (match/match/n/a/match)
+
+full results: C:\coding\vc-tower\docs\match-audit\qurio-results-final-a.json

@@ -33,12 +33,8 @@ export function FieldStatusPill({
 }
 
 const FIELD_LABELS: Record<string, string> = {
-  stages: "stage",
-  sectors: "sector",
-  check_range: "check",
   thesis: "thesis",
   any_contact: "contact",
-  geo: "geo",
 };
 
 export function MissingFieldsRow({

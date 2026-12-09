@@ -1,0 +1,79 @@
+[1/52] Stanley Park Ventures — 1 steps, 1¢ | richness 34→34 | points 3→3 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[2/52] Five Four Ventures — 1 steps, 1¢ | richness 0→20 | points 0→0 | l2 0→0 | portfolio 0(0)→12(0) | partners 0→0
+      done firecrawl_website  merged=[sectors_raw,thesis,background,stages_raw,hq_country,hq_address,email,linkedin,logo_url,portfolio_companies] blocked=[investor_type:confidence_floor,website:immutable_contact]
+[3/52] Hardware Club VC — 1 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedCERT_HAS_EXPIRED
+[4/52] Singularity University Ventures — 1 steps, 1¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[5/52] Slow Ventures — 1 steps, 2¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 5(4)→5(4) | partners 2→2
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+[6/52] Wasabi Ventures — 1 steps, 0¢ | richness 0→20 | points 0→0 | l2 0→0 | portfolio 0(0)→4(4) | partners 0→0
+      done firecrawl_website  merged=[thesis,background,investor_type,portfolio_companies] blocked=[website:immutable_contact]
+[7/52] Fonterra Ventures — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedDEPTH_ZERO_SELF_S
+[8/52] Mobius Venture Capital — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedERR_TLS_CERT_ALTN
+[9/52] SK Telecom Ventures — 1 steps, 1¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[10/52] Equilibra Partners Management — 1 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl SCRAPE_DNS_RESOLUTION_ERROR: DNS resolution failed for hostname "www.e
+[11/52] Jopeko Capital — 1 steps, 2¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+[12/52] Enso Ventures — 1 steps, 1¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[13/52] NextView Ventures — 1 steps, 0¢ | richness 51→51 | points 0→0 | l2 0→0 | portfolio 21(18)→21(18) | partners 6→6
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedCERT_HAS_EXPIRED
+[14/52] BioMed Partners — 1 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 429 + jina failed: direct fetch 404
+[15/52] Advent Venture Partners — 1 steps, 0¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 429 + jina network: direct fetch failed: fetch failedERR_TLS_CERT_ALTN
+[16/52] Spring Capital — 1 steps, 1¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[17/52] Pirate Ventures — 1 steps, 1¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[18/52] TechSquare Labs — 1 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedERR_TLS_CERT_ALTN
+[19/52] TEC Ventures — 1 steps, 1¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[20/52] Creative Ventures — 1 steps, 1¢ | richness 30→30 | points 0→0 | l2 0→0 | portfolio 27(17)→27(17) | partners 3→3
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[21/52] Calao Finance — 1 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina dead_host: direct fetch failed: fetch failedECONNRESET
+[22/52] Rick Johanson — 1 steps, 1¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[23/52] Investir&+ — 1 steps, 1¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[24/52] Susa Ventures — 1 steps, 1¢ | richness 45→45 | points 0→0 | l2 0→0 | portfolio 34(27)→34(27) | partners 3→3
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+[25/52] Company Ventures — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 3→3
+      error firecrawl_website  merged=[] err=firecrawl 429 + jina network: direct fetch failed: fetch failedUND_ERR_CONNECT_T
+[26/52] Gaia Capital Partners — 1 steps, 1¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[27/52] CRCM Ventures — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 5(4)→5(4) | partners 1→1
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedUND_ERR_CONNECT_T
+[28/52] Nest.vc — 1 steps, 1¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[29/52] Nordic Impact — 1 steps, 1¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[30/52] Batshit Crazy Ventures — 1 steps, 2¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 22(12)→22(12) | partners 3→3
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+[31/52] CFV Ventures — 1 steps, 1¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+[32/52] 27V (fka Twenty Seven Ventures) — 1 steps, 0¢ | richness 45→45 | points 0→0 | l2 0→0 | portfolio 17(7)→17(7) | partners 1→1
+      error firecrawl_website  merged=[] err=firecrawl 500 + jina network: direct fetch failed: fetch failedERR_SSL_SSL/TLS_A
+[33/52] ANIM Fund — 1 steps, 1¢ | richness 55→55 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+      error firecrawl_website  merged=[] err=firecrawl auth_wall
+[34/52] Anti Fund — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 2→2
+      error firecrawl_website  merged=[] err=firecrawl 402: {"success":false,"code":"insufficient_credits","requested_credits
+[35/52] Alpine Ventures — 0 steps, 0¢ | richness 45→45 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[36/52] Axial VC — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 53(29)→53(29) | partners 1→1
+[37/52] Blank Slate Ventures — 0 steps, 0¢ | richness 14→14 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[38/52] Browder Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[39/52] Comma Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 1(1)→1(1) | partners 2→2
+[40/52] Evening Fund — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 1(0)→1(0) | partners 2→2
+HALTED: the harness took no steps for 6 rows in a row (scraper paused? see scripts/system-state.mjs)
+STOPPED at spend cap: 12 row(s) not started
+
+40/40 ran | tool spend 23¢ | avg richness 22.0 → 23.0 | rows gaining thesis points 0 | rows gaining described portfolio 1
+snapshots: ../docs/match-audit/redo/out-homeerr.json

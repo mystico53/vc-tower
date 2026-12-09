@@ -1,7 +1,32 @@
+import {
+  pickPortfolioLink,
+  portfolioLinkRank,
+  probePortfolioUrl,
+} from "@/lib/orchestrator/portfolio-link";
+import { PORTFOLIO_DESCRIBED_ENOUGH } from "@/lib/orchestrator/decide-rules";
 import type { Firestore } from "firebase-admin/firestore";
 import { env } from "@/lib/env";
-import { computeScrapeStatus } from "@/lib/firestore/missing-fields";
-import { DEFAULT_PROJECT_ID, paths, type Row, type Step } from "@/lib/firestore/schema";
+import {
+  computePhase1Status,
+  computePhase2Status,
+  computeScrapeStatus,
+} from "@/lib/firestore/missing-fields";
+import {
+  DEFAULT_PROJECT_ID,
+  paths,
+  type Row,
+  type ScrapePhase,
+  type Step,
+} from "@/lib/firestore/schema";
+import { toolPhase } from "@/lib/orchestrator/tool-phases";
+import {
+  buildEmbeddingText,
+  embedModelTag,
+  embedText,
+  storeRowVector,
+  hashEmbeddingText,
+  isEmbeddable,
+} from "@/lib/embed";
 import {
   BudgetExceededError,
   createRunningStep,
@@ -18,6 +43,12 @@ import { grokXLookup } from "@/lib/tools/grok-x-search";
 import { lookupOnVcsheet } from "@/lib/tools/vcsheet";
 import { PAUSE_ON_KINDS, type ToolResult } from "@/lib/tools/types";
 import { extract, type ExtractedDelta } from "./extract";
+import { extractLinkedinProfile } from "./extract-linkedin";
+import {
+  extractDiscoveredFirm,
+  extractWebSearchLinkedIn,
+} from "./extract-search-hits";
+import { linkOrCreateDiscoveredFirm } from "@/lib/firestore/discover-firm";
 import { decide } from "./decide";
 import { LLMUpstreamError } from "./llm-error";
 
@@ -50,7 +81,12 @@ export type StepOutcome = {
 // Thrown by runOneStep when pre-checks fail — lets callers map to HTTP 409.
 export class PreCheckError extends Error {
   constructor(
-    public code: "row_not_found" | "step_cap" | "budget_exhausted" | "system_paused",
+    public code:
+      | "row_not_found"
+      | "step_cap"
+      | "budget_exhausted"
+      | "system_paused"
+      | "phase_1_not_ready",
     public detail?: unknown,
   ) {
     super(code);
@@ -61,7 +97,11 @@ export class PreCheckError extends Error {
 export function extractFirecrawlData(raw: unknown): { markdown: string | null; links: string[] } {
   if (!raw || typeof raw !== "object") return { markdown: null, links: [] };
   const data = (raw as { data?: unknown }).data;
-  if (!data || typeof data !== "object") return { markdown: null, links: [] };
+  if (!data || typeof data !== "object") {
+    // Fallback readers store the page as { status, body } with links inline.
+    const body = (raw as { body?: unknown }).body;
+    return { markdown: typeof body === "string" ? body : null, links: [] };
+  }
   const d = data as { markdown?: unknown; links?: unknown };
   const markdown = typeof d.markdown === "string" ? d.markdown : null;
   const links = Array.isArray(d.links)
@@ -131,7 +171,24 @@ export async function dispatchTool(
   // steps. When empty (or on step 0 with no website), firecrawl_website is
   // effectively blocked and the decider must call web_search first.
   allowedHosts: ReadonlySet<string> = new Set(),
+  // Phase guard. If provided, reject tools outside this phase — defends
+  // against a stale decision or an LLM that slipped a Phase 2 tool into a
+  // Phase 1 run (the catalog filter should already block this).
+  phase?: ScrapePhase,
+  // Read web pages with the free direct reader instead of Firecrawl.
+  directReader = false,
 ): Promise<ToolResult> {
+  if (phase) {
+    const tp = toolPhase(tool);
+    if (tp && tp !== phase) {
+      return {
+        ok: false,
+        cost_cents: 0,
+        raw: null,
+        error: `tool ${tool} is phase ${tp}, current phase is ${phase}`,
+      };
+    }
+  }
   switch (tool) {
     case "firecrawl_website": {
       const url = typeof args.url === "string" ? args.url : "";
@@ -170,7 +227,7 @@ export async function dispatchTool(
           error_detail: { tried_host: host, allowed_hosts: [...allowedHosts] },
         };
       }
-      return scrapeWebsite(url);
+      return scrapeWebsite(url, { directOnly: directReader });
     }
     case "web_search": {
       const query = typeof args.query === "string" ? args.query.trim() : "";
@@ -206,10 +263,11 @@ export async function dispatchTool(
   }
 }
 
-// Re-read the row's step collection, classify it, and write scrape_status
-// back to the row if it changed. Returns the freshest row snapshot for use as
-// row_after. Called at every exit path of runOneStep so the list UI reflects
-// the latest dead-site / partial / complete state as soon as a step finishes.
+// Re-read the row's step collection, classify it, and write scrape_status +
+// phase_1_status + phase_2_status back to the row if any changed. Returns
+// the freshest row snapshot for use as row_after. Called at every exit path
+// of runOneStep so the list UI reflects the latest status as soon as a
+// step finishes.
 async function finalizeRow(
   db: Firestore,
   projectId: string,
@@ -226,27 +284,87 @@ async function finalizeRow(
       chosen_tool: s.chosen_tool,
       extracted_count: Object.keys((s.extracted_fields as Record<string, unknown>) ?? {}).length,
       error_message: s.error_message,
+      error_kind: s.error_kind,
     };
   });
   const rowRef = db.doc(paths.row(projectId, rowId));
   const rowSnap = await rowRef.get();
   const row = rowSnap.data() as Row;
+  const missing = row.missing_fields ?? [];
   const { status, reason } = computeScrapeStatus({
-    missing: row.missing_fields ?? [],
+    missing,
     steps: classified,
     total_steps: row.total_steps ?? 0,
     step_cap: env.STEP_MAX_PER_ROW,
     zero_progress_streak: row.zero_progress_streak ?? 0,
     dead_letter_streak: env.DEAD_LETTER_STREAK,
   });
-  const statusChanged = status !== (row.scrape_status ?? null);
-  const reasonChanged = reason !== (row.scrape_status_reason ?? null);
-  if (statusChanged || reasonChanged) {
-    await rowRef.update({ scrape_status: status, scrape_status_reason: reason });
-    const fresh = await rowRef.get();
-    return fresh.data() as Row;
+  const p1 = computePhase1Status({ missing, steps: classified });
+  const p2 = computePhase2Status({ steps: classified });
+
+  const patch: Record<string, unknown> = {};
+  if (status !== (row.scrape_status ?? null)) patch.scrape_status = status;
+  if (reason !== (row.scrape_status_reason ?? null)) patch.scrape_status_reason = reason;
+  if (p1.status !== (row.phase_1_status ?? null)) {
+    patch.phase_1_status = p1.status;
+    // Stamp completion time on the transition into any terminal Phase 1 state.
+    const terminal = p1.status === "complete" || p1.status === "dead_site" || p1.status === "error_only";
+    if (terminal && !row.phase_1_completed_at) {
+      patch.phase_1_completed_at = new Date().toISOString();
+    }
   }
-  return row;
+  const prevP2 = row.phase_2_status ?? "not_started";
+  if (p2.status !== prevP2) {
+    patch.phase_2_status = p2.status;
+    if (prevP2 === "not_started" && p2.status !== "not_started" && !row.phase_2_started_at) {
+      patch.phase_2_started_at = new Date().toISOString();
+    }
+    const p2Terminal = p2.status === "complete" || p2.status === "partial" || p2.status === "error_only";
+    if (p2Terminal && !row.phase_2_completed_at) {
+      patch.phase_2_completed_at = new Date().toISOString();
+    }
+  }
+
+  if (Object.keys(patch).length > 0) {
+    await rowRef.update(patch);
+  }
+
+  // Re-embed the row when narrative content has actually changed. We only
+  // do this after a merge touched fields the embedding text reads from —
+  // the hash guards against redundant calls. Failures are non-fatal: a
+  // missed embedding just leaves the row out of the next match query,
+  // which will be caught on the next step's finalize.
+  const latest =
+    Object.keys(patch).length > 0 ? ((await rowRef.get()).data() as Row) : row;
+  if (isEmbeddable(latest)) {
+    const text = buildEmbeddingText(latest);
+    const nextHash = hashEmbeddingText(text);
+    const modelMatches = latest.embedding_model === embedModelTag();
+    const hashMatches = latest.embedding_text_hash === nextHash;
+    if (!modelMatches || !hashMatches) {
+      try {
+        const embed = await embedText(text);
+        await storeRowVector(db, projectId, rowId, embed, nextHash);
+        const fresh = await rowRef.get();
+        return fresh.data() as Row;
+      } catch (e) {
+        // Swallow the error — leaving embedding stale is a soft failure
+        // from the step's point of view. But log loudly so a systemic
+        // breakage (bad model name, credit exhausted, SDK regression)
+        // doesn't hide behind a one-line warn that rolls off the console.
+        // Previous symptom: every row sat with embedding: null for days
+        // because text-embedding-004 was deprecated and the embed call
+        // errored silently.
+        const msg = (e as Error).message || String(e);
+        console.error(
+          `[embed] FAILED row=${rowId} model=${env.EMBEDDING_MODEL} ` +
+          `text_len=${text.length}: ${msg}`,
+        );
+      }
+    }
+  }
+
+  return latest;
 }
 
 // Runs one full orchestrator iteration on a row: pre-check budget, load prior
@@ -255,10 +373,17 @@ async function finalizeRow(
 // Throws PreCheckError when the row is missing or the budget/step cap is already
 // hit — callers map that to HTTP 409. Orchestrator/tool failures surface as
 // status:"error" with tool_error populated; the step doc is failStep'd.
+// `phase` defaults to "phase_1"; callers invoking deep enrichment pass
+// "phase_2" and the orchestrator restricts tools + budget to that phase.
 export async function runOneStep(
   db: Firestore,
   projectId: string,
   rowId: string,
+  phase: ScrapePhase = "phase_1",
+  // retryFailed: pages whose earlier scrape failed (other than on a dead host)
+  // are treated as not yet visited, so they are read again. For redoing rows
+  // after a scraper fix; callers should run one step at a time with it.
+  opts: { portfolioOnly?: boolean; portfolioForce?: boolean; retryFailed?: boolean; directReader?: boolean } = {},
 ): Promise<StepOutcome> {
   const t0 = Date.now();
   let decide_ms: number | undefined;
@@ -312,10 +437,61 @@ export async function runOneStep(
   if ((row.total_steps ?? 0) >= env.STEP_MAX_PER_ROW) {
     throw new PreCheckError("step_cap", { total_steps: row.total_steps });
   }
-  const budgetUsed = row.tool_budget_cents_used ?? 0;
-  const budgetRemaining = Math.max(0, env.STEP_BUDGET_CENTS_PER_ROW - budgetUsed);
+
+  // Phase 2 gating: can fire after Phase 1 produced a usable result
+  // ("complete" / "partial"), OR after Phase 1 gave up ("dead_site" /
+  // "error_only") but the row still has a Phase 2-actionable handle
+  // (row.linkedin or row.twitter). The second branch covers rows whose
+  // website was dead but whose LinkedIn URL is right there on disk —
+  // refusing deep enrich on those throws away the most valuable signal.
+  // Rows written before Phase 1 tracking existed fall back to the legacy
+  // scrape_status so they can still be deep-enriched ahead of the backfill
+  // script running.
+  if (phase === "phase_2") {
+    const p1 = row.phase_1_status ?? null;
+    const legacyReady =
+      p1 === null &&
+      (row.scrape_status === "complete" || row.scrape_status === "partial");
+    const p1Ready = p1 === "complete" || p1 === "partial" || legacyReady;
+    const p1Dead = p1 === "dead_site" || p1 === "error_only";
+    const hasPhase2Input =
+      (typeof row.linkedin === "string" && row.linkedin.length > 0) ||
+      (typeof row.twitter === "string" && row.twitter.length > 0);
+    if (!p1Ready && !(p1Dead && hasPhase2Input)) {
+      throw new PreCheckError("phase_1_not_ready", {
+        phase_1_status: p1,
+        scrape_status: row.scrape_status ?? null,
+      });
+    }
+  }
+
+  // Per-phase budget accounting. Each phase has its own cap so Phase 1's
+  // cheap firecrawl can't starve Phase 2's LinkedIn/Grok quota. The overall
+  // STEP_BUDGET_CENTS_PER_ROW remains as a sum-level safety valve.
+  const phaseBudgetUsed =
+    phase === "phase_1"
+      ? row.phase_1_budget_cents_used ?? 0
+      : row.phase_2_budget_cents_used ?? 0;
+  // Per-row override (set via /api/step/boost-budget) takes precedence over
+  // the env default — lets the operator unblock a single row when 4¢/12¢ isn't
+  // enough without having to bump the global cap.
+  const phaseBudgetOverride =
+    phase === "phase_1"
+      ? row.phase_1_budget_cents_override ?? null
+      : row.phase_2_budget_cents_override ?? null;
+  const phaseBudgetCap =
+    phaseBudgetOverride !== null
+      ? phaseBudgetOverride
+      : phase === "phase_1"
+        ? env.STEP_BUDGET_CENTS_PHASE_1
+        : env.STEP_BUDGET_CENTS_PHASE_2;
+  const budgetRemaining = Math.max(0, phaseBudgetCap - phaseBudgetUsed);
   if (budgetRemaining <= 0) {
-    throw new PreCheckError("budget_exhausted", { tool_budget_cents_used: budgetUsed });
+    throw new PreCheckError("budget_exhausted", {
+      phase,
+      phase_budget_cents_used: phaseBudgetUsed,
+      phase_budget_cap: phaseBudgetCap,
+    });
   }
 
   // Prior-step summaries — URL + discovered links for firecrawl steps so the
@@ -325,6 +501,12 @@ export async function runOneStep(
     .orderBy("idx", "asc")
     .get();
   const urlsScraped: string[] = [];
+  // Scrapes that failed for a passing reason (rate limit, network) don't count
+  // as "visited": otherwise one 429 on the homepage means the row is never
+  // scraped again. Capped so a persistently failing URL can't loop.
+  const transientFailures = new Map<string, number>();
+  const TRANSIENT_KINDS = new Set(["rate_limit", "network"]);
+  const MAX_TRANSIENT_RETRIES = 2;
   // Hostnames that returned SCRAPE_DNS_RESOLUTION_ERROR on any prior step.
   // Fed into the decider (so it pivots tools) AND into dispatchTool (so the
   // LLM can't re-hit them even if it tries).
@@ -351,9 +533,30 @@ export async function runOneStep(
       typeof s.chosen_tool_args?.url === "string" ? s.chosen_tool_args.url : null;
     let discovered_links: string[] | undefined;
     if (s.chosen_tool === "firecrawl_website") {
-      if (argsUrl) urlsScraped.push(argsUrl);
+      if (argsUrl) {
+        const failures = transientFailures.get(argsUrl) ?? 0;
+        // The combined "firecrawl 429 + jina failed" error and extractor
+        // timeouts carry no error_kind, so the message is checked as well.
+        const transient =
+          s.status === "error" &&
+          (TRANSIENT_KINDS.has(s.error_kind ?? "") ||
+            /429|rate.?limit|timed out|timeout/i.test(s.error_message ?? ""));
+        if (transient && failures < MAX_TRANSIENT_RETRIES) {
+          transientFailures.set(argsUrl, failures + 1);
+        } else if (opts.retryFailed === true && s.status === "error" && s.error_kind !== "dead_host") {
+          // Left out of urlsScraped on purpose: read this page again.
+        } else {
+          urlsScraped.push(argsUrl);
+        }
+      }
       const { markdown, links } = extractFirecrawlData(s.tool_raw_output);
-      discovered_links = collectDiscoveredLinks(markdown, links, argsUrl ?? undefined).slice(0, 30);
+      // Portfolio-like links go first so the 30-link cut can't drop them
+      // (nav links often sit behind dozens of logo and social links).
+      const allLinks = collectDiscoveredLinks(markdown, links, argsUrl ?? undefined);
+      discovered_links = [
+        ...allLinks.filter((l) => portfolioLinkRank(l) !== null),
+        ...allLinks.filter((l) => portfolioLinkRank(l) === null),
+      ].slice(0, 30);
       const rawCode =
         s.tool_raw_output && typeof s.tool_raw_output === "object"
           ? (s.tool_raw_output as { code?: unknown }).code
@@ -410,6 +613,32 @@ export async function runOneStep(
     };
   });
 
+  // No scraped page links to a portfolio page: look for one in the sitemap and
+  // at the usual addresses (free HTTP requests) and offer it to the rules.
+  let extraLinks: string[] = [];
+  const describedCount = (row.portfolio_companies ?? []).filter((c) => c.description).length;
+  if (
+    phase === "phase_1" &&
+    seedHost &&
+    allowedHosts.has(seedHost) &&
+    !deadHosts.has(seedHost) &&
+    urlsScraped.length > 0 &&
+    (opts.portfolioForce === true || describedCount < PORTFOLIO_DESCRIBED_ENOUGH) &&
+    !urlsScraped.some((u) => portfolioLinkRank(u) !== null) &&
+    pickPortfolioLink(
+      stepsTaken.flatMap((s) => s.discovered_links ?? []),
+      seedHost,
+      urlsScraped,
+    ) === null
+  ) {
+    const found = await probePortfolioUrl(row.website as string, urlsScraped);
+    if (found) {
+      extraLinks = [found.url];
+      const h = hostOf(found.url);
+      if (h) allowedHosts.add(h);
+    }
+  }
+
   // Decide. Credit/auth/rate-limit errors from Dashscope trip the global
   // pause — if the orchestrator model itself is out of credits, no row on the
   // project can make progress, so stop everyone.
@@ -417,10 +646,18 @@ export async function runOneStep(
   const tDecide = Date.now();
   try {
     decision = await decide({
+      phase,
       row,
       missingFields: row.missing_fields ?? [],
       stepsTaken,
       urlsScraped,
+      portfolioOnly: opts.portfolioOnly === true && phase === "phase_1",
+      extraLinks,
+      portfolioForce: opts.portfolioForce === true,
+      portfolio: {
+        count: row.portfolio_companies?.length ?? 0,
+        described: (row.portfolio_companies ?? []).filter((c) => c.description).length,
+      },
       deadHosts: [...deadHosts],
       budgetCentsRemaining: budgetRemaining,
     });
@@ -489,7 +726,14 @@ export async function runOneStep(
   const toolName = decision.tool!;
   try {
     const tTool = Date.now();
-    const toolResult = await dispatchTool(toolName, decision.tool_args, deadHosts, allowedHosts);
+    const toolResult = await dispatchTool(
+      toolName,
+      decision.tool_args,
+      deadHosts,
+      allowedHosts,
+      phase,
+      opts.directReader === true,
+    );
     tool_ms = Date.now() - tTool;
     if (!toolResult.ok) {
       await failStep(db, projectId, rowId, created.stepId, toolResult.error ?? "tool failed with no message", {
@@ -530,21 +774,37 @@ export async function runOneStep(
     }
 
     let extracted: ExtractedDelta = {};
-    // web_search returns a list of URLs + snippets; there's nothing to extract
-    // into the row schema, and calling the extractor wastes a Qwen request on
-    // noise. The discovered URLs are surfaced to the next step's decide() via
-    // the stepsTaken.discovered_links path instead.
-    const shouldExtract = toolName !== "web_search";
+    // Deterministic extraction for tools whose payload shape we know. Runs
+    // before the LLM extractor so it serves as a baseline (LLM wins on
+    // overlap) AND so the structured projection is captured even when the
+    // LLM extractor returns nothing.
+    const linkedinResult =
+      toolName === "linkedin_profile"
+        ? extractLinkedinProfile(toolResult.raw)
+        : null;
+    // For web_search, pull the confident-LinkedIn-URL match deterministically
+    // (top-3 hits whose title/description token-match the row's name/firm).
+    // The full LLM extractor still runs over the markdown snippet bundle and
+    // overlays on top — that's how firm_name, hq_country, sectors and thesis
+    // points get pulled from snippet text that previously was discarded.
+    const searchHitDelta: ExtractedDelta =
+      toolName === "web_search"
+        ? extractWebSearchLinkedIn(toolResult.raw, row)
+        : {};
     const tExtract = Date.now();
     try {
-      if (shouldExtract) {
-        extracted = await extract({
-          raw: toolResult.raw,
-          markdown: toolResult.markdown,
-          missingFields: row.missing_fields ?? [],
-          row,
-        });
-      }
+      const llmExtracted = await extract({
+        raw: toolResult.raw,
+        markdown: toolResult.markdown,
+        missingFields: row.missing_fields ?? [],
+        row,
+      });
+      // Deterministic delta is the baseline (high-confidence, evidence-bearing
+      // mappings from known JSON shape). LLM result overlays on top so
+      // judgment fields (thesis_points, sectors_l1, investor_type) and any
+      // richer narrative the LLM finds win. Order matters: spread det first.
+      const detDelta = linkedinResult?.delta ?? searchHitDelta;
+      extracted = { ...detDelta, ...llmExtracted };
       extract_ms = Date.now() - tExtract;
     } catch (e) {
       extract_ms = Date.now() - tExtract;
@@ -583,7 +843,34 @@ export async function runOneStep(
       toolCostCents: toolResult.cost_cents,
       extracted,
       timings: finishedTimings,
+      phase,
+      linkedinProfileData: linkedinResult?.structured,
     });
+
+    // Firm discovery off a web_search hit. Spawns a stub firm row + writes
+    // linked_firm_id on the parent when the search points at a VC firm
+    // homepage the catalog doesn't have yet (e.g. an angel turns out to
+    // run plowvc.com). Best-effort: a failure here doesn't fail the parent
+    // step — the search/extract already succeeded and the firm spawn is a
+    // side benefit that the next batch can retry on a future web_search.
+    if (toolName === "web_search" && toolResult.ok) {
+      const firm = extractDiscoveredFirm(toolResult.raw, row);
+      if (firm) {
+        try {
+          await linkOrCreateDiscoveredFirm(db, projectId, rowId, {
+            apex_domain: firm.apex_domain,
+            website: firm.website,
+            firm_name_hint: firm.firm_name_hint,
+            signal: firm.signal,
+            parent_hit_title: firm.parent_hit_title,
+          });
+        } catch (e) {
+          console.warn(
+            `[orchestrator] firm discovery failed for row ${rowId} → ${firm.apex_domain}: ${(e as Error).message}`,
+          );
+        }
+      }
+    }
 
     const rowAfter = await finalizeRow(db, projectId, rowId);
     return {

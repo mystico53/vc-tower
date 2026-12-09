@@ -1,0 +1,13 @@
+[1/6] David Teten — 0 steps, 0¢ | richness 15→15 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 0→0
+[2/6] Also Capital — 1 steps, 0¢ | richness 76→76 | points 6→6 | l2 5→5 | portfolio 35(0)→35(0) | partners 2→2
+      stopped   merged=[]
+[3/6] TDK Ventures — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[4/6] Version One Ventures — 0 steps, 0¢ | richness 84→84 | points 5→5 | l2 2→2 | portfolio 11(6)→11(6) | partners 0→0
+[5/6] SHL Capital — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+      stopped   merged=[]
+[6/6] Capital Innovators — 2 steps, 1¢ | richness 60→60 | points 4→4 | l2 2→2 | portfolio 5(5)→82(5) | partners 4→4
+      done firecrawl_website  merged=[num_investments_band,logo_url,portfolio_companies]
+      stopped   merged=[]
+
+6/6 ran | tool spend 1¢ | avg richness 45.3 → 45.3 | rows gaining thesis points 0 | rows gaining described portfolio 0
+snapshots: ../docs/match-audit/pf-out-left.json

@@ -7,7 +7,7 @@ import type { ToolErrorKind } from "@/lib/tools/types";
 // as their original error and fall through to the step's error path.
 export class LLMUpstreamError extends Error {
   constructor(
-    public stage: "decide" | "extract",
+    public stage: "decide" | "extract" | "embed" | "match",
     public status: number,
     public error_kind: ToolErrorKind,
     body: string,
@@ -20,7 +20,10 @@ export class LLMUpstreamError extends Error {
 // Call around every Dashscope chat.completions call. If `e` looks like an
 // upstream credit/auth/rate_limit error, throws LLMUpstreamError; otherwise
 // rethrows the original so prompt/parse bugs still surface cleanly.
-export function rethrowIfUpstream(stage: "decide" | "extract", e: unknown): never {
+export function rethrowIfUpstream(
+  stage: "decide" | "extract" | "embed" | "match",
+  e: unknown,
+): never {
   if (e && typeof e === "object" && "status" in e && typeof (e as { status: unknown }).status === "number") {
     const status = (e as { status: number }).status;
     const body = ((e as { message?: unknown }).message ?? "").toString();

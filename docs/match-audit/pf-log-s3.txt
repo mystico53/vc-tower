@@ -1,0 +1,290 @@
+[1/120] Stellation Capital — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+      stopped   merged=[]
+[2/120] Stage Venture Partners — 2 steps, 1¢ | richness 51→51 | points 0→0 | l2 0→0 | portfolio 29(0)→29(0) | partners 1→1
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[3/120] Struck Capital — 2 steps, 1¢ | richness 59→59 | points 0→0 | l2 2→2 | portfolio 64(0)→64(43) | partners 2→2
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[4/120] Super Ventures — 1 steps, 0¢ | richness 87→87 | points 6→6 | l2 4→4 | portfolio 29(0)→29(0) | partners 1→1
+      stopped   merged=[]
+[5/120] Supernode Ventures — 2 steps, 1¢ | richness 75→75 | points 3→3 | l2 0→0 | portfolio 43(0)→43(23) | partners 2→2
+      done firecrawl_website  merged=[logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[6/120] Supermoon Capital — 2 steps, 1¢ | richness 70→70 | points 0→0 | l2 4→4 | portfolio 18(0)→18(14) | partners 3→3
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[7/120] Surface Ventures — 2 steps, 1¢ | richness 85→85 | points 7→7 | l2 10→10 | portfolio 0(0)→44(44) | partners 2→2
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[8/120] Tango.vc — 1 steps, 0¢ | richness 61→61 | points 3→3 | l2 2→2 | portfolio 0(0)→0(0) | partners 1→1
+      stopped   merged=[]
+[9/120] Tapestry VC — 2 steps, 1¢ | richness 41→76 | points 0→4 | l2 0→7 | portfolio 9(0)→9(7) | partners 3→3
+      done firecrawl_website  merged=[sectors_l2,thesis_points,portfolio_companies] blocked=[sectors_l1:unsourced_overwrite,sectors_raw:unsourced_overwrite]
+      stopped   merged=[]
+[10/120] TechniVentures — 1 steps, 0¢ | richness 41→41 | points 0→0 | l2 0→0 | portfolio 20(0)→20(0) | partners 2→2
+      stopped   merged=[]
+[11/120] Ten VC — 2 steps, 1¢ | richness 55→55 | points 0→0 | l2 0→0 | portfolio 18(0)→27(0) | partners 2→2
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[12/120] Sterling Road — 2 steps, 2¢ | richness 59→59 | points 4→4 | l2 4→4 | portfolio 80(4)→80(4) | partners 0→0
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+[13/120] The 20VC Fund — 2 steps, 1¢ | richness 41→56 | points 0→0 | l2 0→10 | portfolio 0(0)→16(16) | partners 1→1
+      done firecrawl_website  merged=[sectors_l2,portfolio_companies] blocked=[sectors_raw:unsourced_overwrite]
+      stopped   merged=[]
+[14/120] The Council Fund — 1 steps, 0¢ | richness 87→87 | points 6→6 | l2 3→3 | portfolio 29(0)→29(0) | partners 3→3
+      stopped   merged=[]
+[15/120] The Fintech Fund — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 25(0)→25(0) | partners 1→1
+      stopped   merged=[]
+[16/120] The New Normal Fund — 1 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 13(0)→13(0) | partners 1→1
+      stopped   merged=[]
+[17/120] The Venture Collective (TVC) — 2 steps, 1¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 52(0)→63(57) | partners 2→2
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[18/120] TMV — 2 steps, 1¢ | richness 69→74 | points 4→7 | l2 3→3 | portfolio 67(0)→74(0) | partners 2→2
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,thesis_points,hq_address,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[19/120] Todd and Rahul&#39;s Angel Fund — 1 steps, 0¢ | richness 72→72 | points 7→7 | l2 0→0 | portfolio 40(0)→40(0) | partners 2→2
+      stopped   merged=[]
+[20/120] TQ Ventures — 2 steps, 1¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 115(0)→123(12) | partners 1→1
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[21/120] Trailyn VC — 1 steps, 0¢ | richness 87→87 | points 7→7 | l2 5→5 | portfolio 1(1)→1(1) | partners 1→1
+      stopped   merged=[]
+[22/120] Ten13 VC — 2 steps, 2¢ | richness 45→85 | points 0→5 | l2 0→10 | portfolio 49(0)→56(49) | partners 3→3
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,thesis,thesis_points,check_raw,stages_raw,num_investments_band,hq_address,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+[23/120] Twine Ventures — 1 steps, 0¢ | richness 62→62 | points 0→0 | l2 3→3 | portfolio 24(0)→24(0) | partners 1→1
+      stopped   merged=[]
+[24/120] Twelve Below — 2 steps, 1¢ | richness 67→82 | points 3→3 | l2 0→10 | portfolio 32(0)→32(22) | partners 2→2
+      done firecrawl_website  merged=[sectors_l2,portfolio_companies] blocked=[sectors_raw:unsourced_overwrite]
+      stopped   merged=[]
+[25/120] Uncommon Capital — 2 steps, 1¢ | richness 26→26 | points 0→0 | l2 0→0 | portfolio 24(0)→28(10) | partners 2→2
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[26/120] Underdog Labs — 1 steps, 0¢ | richness 62→62 | points 0→0 | l2 4→4 | portfolio 4(4)→4(4) | partners 2→2
+      stopped   merged=[]
+[27/120] Type One Ventures — 2 steps, 1¢ | richness 72→72 | points 3→3 | l2 6→6 | portfolio 56(0)→42(30) | partners 3→3
+      done firecrawl_website  merged=[sectors_raw,email,portfolio_companies]
+      stopped   merged=[]
+[28/120] Undeterred Capital — 2 steps, 1¢ | richness 72→80 | points 6→9 | l2 0→2 | portfolio 23(0)→27(25) | partners 1→1
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,thesis_points,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[29/120] Upslope Ventures — 2 steps, 1¢ | richness 87→87 | points 7→7 | l2 8→8 | portfolio 59(0)→59(0) | partners 4→4
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+      stopped   merged=[]
+[30/120] Unlock Venture Partners — 2 steps, 1¢ | richness 59→59 | points 5→5 | l2 1→1 | portfolio 35(0)→35(31) | partners 0→0
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[31/120] Variant — 2 steps, 1¢ | richness 62→62 | points 0→0 | l2 3→3 | portfolio 71(0)→71(0) | partners 2→2
+      done firecrawl_website  merged=[hq_address,portfolio_companies]
+      stopped   merged=[]
+[32/120] Vertex Ventures — 2 steps, 1¢ | richness 60→60 | points 0→0 | l2 9→9 | portfolio 12(0)→16(8) | partners 17→17
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[33/120] Vestigo Ventures — 2 steps, 1¢ | richness 55→55 | points 0→0 | l2 2→2 | portfolio 54(0)→30(12) | partners 4→4
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[34/120] Virtue VC — 2 steps, 1¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 25(0)→25(22) | partners 1→1
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[35/120] Village Global — 1 steps, 0¢ | richness 70→70 | points 0→0 | l2 8→8 | portfolio 80(0)→80(0) | partners 4→4
+      stopped   merged=[]
+[36/120] Visible Hands — 2 steps, 1¢ | richness 80→87 | points 6→6 | l2 2→10 | portfolio 1(1)→32(32) | partners 3→3
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,logo_url,portfolio_companies]
+      stopped   merged=[]
+[37/120] Visionaries Club — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 3→3 | portfolio 51(0)→51(0) | partners 0→0
+      stopped   merged=[]
+[38/120] VITALIZE Venture Capital — 2 steps, 1¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 66(0)→66(0) | partners 2→2
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[39/120] Volt Capital — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 19(0)→19(0) | partners 1→1
+      stopped   merged=[]
+[40/120] Voyager — 2 steps, 1¢ | richness 56→66 | points 0→2 | l2 6→6 | portfolio 33(0)→33(4) | partners 3→3
+      done firecrawl_website  merged=[thesis_points,portfolio_companies] blocked=[sectors_l2:unsourced_overwrite,sectors_raw:unsourced_overwrite]
+      stopped   merged=[]
+[41/120] Wedbush Ventures — 2 steps, 1¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 44(0)→44(34) | partners 0→0
+      done firecrawl_website  merged=[hq_address,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[42/120] Wischoff Ventures — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 17(0)→17(0) | partners 1→1
+      stopped   merged=[]
+[43/120] Women&#39;s Venture Capital Fund — 2 steps, 1¢ | richness 47→47 | points 2→2 | l2 0→0 | portfolio 12(0)→12(12) | partners 2→2
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[44/120] Wonder Ventures — 2 steps, 1¢ | richness 67→67 | points 4→4 | l2 0→0 | portfolio 61(0)→89(72) | partners 2→2
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[45/120] Verissimo Ventures — 2 steps, 2¢ | richness 30→30 | points 0→0 | l2 0→0 | portfolio 2(0)→2(0) | partners 0→0
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+[46/120] Workshop Venture Partners — 2 steps, 1¢ | richness 36→51 | points 0→0 | l2 0→5 | portfolio 29(0)→35(5) | partners 2→2
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[47/120] WXR Fund — 2 steps, 1¢ | richness 37→72 | points 0→3 | l2 0→5 | portfolio 14(0)→14(14) | partners 4→4
+      done firecrawl_website  merged=[sectors_l2,thesis_points,portfolio_companies] blocked=[sectors_l1:unsourced_overwrite,sectors_raw:unsourced_overwrite,thesis:unsourced_overwrite,background:unsourced_overwrite]
+      stopped   merged=[]
+[48/120] Y Combinator — 2 steps, 1¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 5(0)→5(0) | partners 3→3
+      done firecrawl_website  merged=[num_investments_band] blocked=[portfolio_companies:portfolio_upgrade_only_noop]
+      stopped   merged=[]
+[49/120] YL Ventures — 2 steps, 1¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 26(0)→26(16) | partners 3→3
+      done firecrawl_website  merged=[sectors_raw,portfolio_companies]
+      stopped   merged=[]
+[50/120] Zelda Ventures — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 30(0)→30(0) | partners 1→1
+      stopped   merged=[]
+[51/120] Zenda — 2 steps, 1¢ | richness 81→81 | points 5→5 | l2 7→7 | portfolio 6(0)→6(6) | partners 1→1
+      done firecrawl_website  merged=[hq_address,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[52/120] z21 Ventures — 2 steps, 1¢ | richness 33→33 | points 0→0 | l2 0→0 | portfolio 11(0)→49(49) | partners 4→4
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[53/120] Zeropearl VC — 1 steps, 0¢ | richness 83→83 | points 8→8 | l2 3→3 | portfolio 4(4)→4(4) | partners 1→1
+      stopped   merged=[]
+[54/120] Zero Prime Ventures — 2 steps, 1¢ | richness 45→45 | points 0→0 | l2 4→4 | portfolio 43(0)→43(12) | partners 2→2
+      done firecrawl_website  merged=[sectors_raw,stages_raw,portfolio_companies] blocked=[thesis:narrative_shorter_than_existing,background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[55/120] Longworth Venture Partners — 1 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[56/120] Mirae Asset Venture Investments — 1 steps, 0¢ | richness 42→42 | points 3→3 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[57/120] Stanley Park Ventures — 1 steps, 0¢ | richness 34→34 | points 3→3 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[58/120] YJ Capital — 1 steps, 0¢ | richness 49→49 | points 3→3 | l2 6→6 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[59/120] Glynn Capital Management — 1 steps, 0¢ | richness 61→61 | points 8→8 | l2 0→0 | portfolio 95(0)→95(0) | partners 0→0
+      stopped   merged=[]
+[60/120] Hambro Perks — 1 steps, 0¢ | richness 27→27 | points 0→0 | l2 4→4 | portfolio 7(0)→7(0) | partners 0→0
+      stopped   merged=[]
+[61/120] OATV - O'Reilly AlphaTech Ventures — 2 steps, 1¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 3→3
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+      stopped   merged=[]
+[62/120] CMB Capital — 1 steps, 0¢ | richness 77→77 | points 5→5 | l2 8→8 | portfolio 0(0)→0(0) | partners 4→4
+      stopped   merged=[]
+[63/120] 360 Capital — 2 steps, 1¢ | richness 61→61 | points 4→4 | l2 3→3 | portfolio 22(4)→22(12) | partners 7→7
+      done firecrawl_website  merged=[portfolio_companies] blocked=[sectors_l2:unsourced_overwrite]
+      stopped   merged=[]
+[64/120] Hardware Club VC — 1 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[65/120] Luminar Ventures — 2 steps, 1¢ | richness 43→43 | points 0→0 | l2 2→2 | portfolio 8(0)→8(7) | partners 2→2
+      done firecrawl_website  merged=[portfolio_companies] blocked=[sectors_l2:unsourced_overwrite,sectors_raw:unsourced_overwrite]
+      stopped   merged=[]
+[66/120] Pegasus Tech Ventures — 2 steps, 1¢ | richness 55→55 | points 4→4 | l2 7→7 | portfolio 0(0)→19(0) | partners 0→0
+      done firecrawl_website  merged=[hq_address,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[67/120] New Venture Partners — 1 steps, 0¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[68/120] VCCorp — 1 steps, 0¢ | richness 19→19 | points 0→0 | l2 5→5 | portfolio 16(0)→16(0) | partners 1→1
+      stopped   merged=[]
+[69/120] Far East Holding Group — 1 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[70/120] G+J Digital Ventures — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[71/120] Singularity University Ventures — 1 steps, 0¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[72/120] Darling Ventures — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[73/120] Mobius Venture Capital — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[74/120] Tamarisc Ventures — 1 steps, 0¢ | richness 80→80 | points 6→6 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[75/120] Underscore VC — 2 steps, 1¢ | richness 51→51 | points 0→0 | l2 6→6 | portfolio 54(0)→54(0) | partners 0→0
+      error firecrawl_website  merged=[] err=firecrawl empty_content
+      stopped   merged=[]
+[76/120] Jopeko Capital — 1 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[77/120] 39 North Capital — 1 steps, 0¢ | richness 57→57 | points 6→6 | l2 2→2 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[78/120] Turn8 — 2 steps, 1¢ | richness 45→45 | points 0→0 | l2 4→4 | portfolio 0(0)→33(0) | partners 0→0
+      done firecrawl_website  merged=[hq_address,logo_url,portfolio_companies] blocked=[background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[79/120] Nate cooper — 2 steps, 1¢ | richness 37→37 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 4→4
+      error firecrawl_website  merged=[] err=firecrawl origin 404
+      stopped   merged=[]
+[80/120] Ariana Thacker — 1 steps, 0¢ | richness 57→57 | points 4→4 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+      stopped   merged=[]
+[81/120] Active Capital — 1 steps, 0¢ | richness 62→62 | points 0→0 | l2 5→5 | portfolio 1(0)→1(0) | partners 2→2
+      stopped   merged=[]
+[82/120] Legal & General Capital — 1 steps, 0¢ | richness 46→46 | points 0→0 | l2 4→4 | portfolio 1(0)→1(0) | partners 0→0
+      stopped   merged=[]
+[83/120] Sandusky Ventures — 1 steps, 0¢ | richness 14→14 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[84/120] Fairhaven Capital — 1 steps, 0¢ | richness 70→70 | points 7→7 | l2 6→6 | portfolio 4(0)→4(0) | partners 3→3
+      stopped   merged=[]
+[85/120] Reaktor Ventures — 1 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[86/120] Engineering Capital — 1 steps, 0¢ | richness 62→62 | points 6→6 | l2 0→0 | portfolio 43(0)→43(0) | partners 1→1
+      stopped   merged=[]
+[87/120] FAST — by GETTYLAB — 1 steps, 0¢ | richness 30→30 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+      stopped   merged=[]
+[88/120] Impatient Ventures — 2 steps, 1¢ | richness 72→72 | points 4→4 | l2 4→4 | portfolio 23(0)→28(28) | partners 1→1
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[89/120] Konvoy Ventures — 2 steps, 1¢ | richness 52→52 | points 0→0 | l2 3→4 | portfolio 39(0)→52(40) | partners 3→3
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,hq_address,logo_url,portfolio_companies] blocked=[thesis:narrative_shorter_than_existing,background:narrative_shorter_than_existing]
+      stopped   merged=[]
+[90/120] Smash Ventures — 1 steps, 0¢ | richness 31→31 | points 0→0 | l2 1→1 | portfolio 5(0)→5(0) | partners 2→2
+      stopped   merged=[]
+[91/120] Allison Wood Ventures — 1 steps, 0¢ | richness 15→15 | points 0→0 | l2 7→7 | portfolio 7(0)→7(0) | partners 0→0
+      stopped   merged=[]
+[92/120] Volvo Group Venture Capital — 1 steps, 0¢ | richness 50→50 | points 0→0 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[93/120] Giant Leap Fund — 1 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 3(0)→3(0) | partners 3→3
+      stopped   merged=[]
+[94/120] Jacob Peters — 1 steps, 0¢ | richness 38→38 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[95/120] David Teten — 0 steps, 0¢ | richness 15→15 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 0→0
+[96/120] Redswan — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[97/120] Bvlp — 2 steps, 1¢ | richness 38→38 | points 0→0 | l2 3→3 | portfolio 28(0)→42(21) | partners 0→0
+      done firecrawl_website  merged=[logo_url,portfolio_companies]
+      stopped   merged=[]
+[98/120] Camdenpartners — 2 steps, 1¢ | richness 35→52 | points 0→0 | l2 1→3 | portfolio 7(0)→34(29) | partners 0→0
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,background,logo_url,portfolio_companies]
+      stopped   merged=[]
+[99/120] Lumina Impact Ventures — 1 steps, 0¢ | richness 15→15 | points 0→0 | l2 4→4 | portfolio 11(0)→11(0) | partners 4→4
+      stopped   merged=[]
+[100/120] Scaleup Mediafund — 1 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 17(0)→17(0) | partners 1→1
+      stopped   merged=[]
+[101/120] TDK Ventures — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[102/120] H Capital — 2 steps, 1¢ | richness 46→46 | points 0→0 | l2 4→10 | portfolio 27(0)→36(33) | partners 0→0
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,hq_address,logo_url,portfolio_companies] blocked=[email:immutable_contact]
+      stopped   merged=[]
+[103/120] FLSmidth — 1 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[104/120] Gemme Venture — 1 steps, 0¢ | richness 72→72 | points 4→4 | l2 4→4 | portfolio 18(2)→18(2) | partners 2→2
+      stopped   merged=[]
+[105/120] Version One Ventures — 0 steps, 0¢ | richness 84→84 | points 5→5 | l2 2→2 | portfolio 11(6)→11(6) | partners 0→0
+[106/120] Ardent Venture Partners — 1 steps, 0¢ | richness 62→62 | points 0→0 | l2 5→5 | portfolio 4(3)→4(3) | partners 2→2
+      stopped   merged=[]
+[107/120] Operator Partners — 1 steps, 0¢ | richness 62→62 | points 7→7 | l2 0→0 | portfolio 5(4)→5(4) | partners 5→5
+      stopped   merged=[]
+[108/120] Illuminate Financial — 1 steps, 0¢ | richness 70→70 | points 0→0 | l2 6→6 | portfolio 41(0)→41(0) | partners 4→4
+      stopped   merged=[]
+[109/120] BayWa r.e. Energy Ventures — 1 steps, 0¢ | richness 35→35 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[110/120] Invesco — 1 steps, 0¢ | richness 8→8 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[111/120] Qiming Venture Partners — 1 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 379(0)→379(0) | partners 18→18
+      stopped   merged=[]
+[112/120] Alchemy Ventures — 1 steps, 0¢ | richness 42→42 | points 0→0 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[113/120] Edition Capital — 1 steps, 0¢ | richness 31→31 | points 0→0 | l2 2→2 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+[114/120] Apex Ventures — 1 steps, 0¢ | richness 39→39 | points 0→0 | l2 2→2 | portfolio 40(0)→40(0) | partners 16→16
+      stopped   merged=[]
+[115/120] Rooks Nest Ventures — 1 steps, 0¢ | richness 35→35 | points 0→0 | l2 1→1 | portfolio 0(0)→0(0) | partners 3→3
+      stopped   merged=[]
+[116/120] Cambridge Angels — 2 steps, 2¢ | richness 61→76 | points 9→9 | l2 0→10 | portfolio 0(0)→66(0) | partners 0→0
+      error firecrawl_website  merged=[] err=extract failed: Request timed out.
+      done firecrawl_website  merged=[sectors_l2,num_investments_band,portfolio_companies] blocked=[sectors_raw:unsourced_overwrite,background:unsourced_overwrite,thesis_points:thesis_points_no_new_entries]
+[117/120] Sprint Ventures — 1 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 18(0)→18(0) | partners 4→4
+      stopped   merged=[]
+[118/120] FunCubator by FunCorp — 1 steps, 0¢ | richness 35→35 | points 0→0 | l2 4→4 | portfolio 6(0)→6(0) | partners 3→3
+      stopped   merged=[]
+[119/120] Broadhaven — 1 steps, 0¢ | richness 27→27 | points 0→0 | l2 5→5 | portfolio 9(0)→9(0) | partners 22→22
+      stopped   merged=[]
+[120/120] Invus — 1 steps, 0¢ | richness 74→74 | points 4→4 | l2 6→6 | portfolio 0(0)→0(0) | partners 0→0
+      stopped   merged=[]
+
+120/120 ran | tool spend 54¢ | avg richness 45.8 → 47.6 | rows gaining thesis points 6 | rows gaining described portfolio 35
+snapshots: ../docs/match-audit/pf-out-s3.json

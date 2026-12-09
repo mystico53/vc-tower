@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
-import { DEFAULT_PROJECT_ID, paths, type Row } from "@/lib/firestore/schema";
+import { DEFAULT_PROJECT_ID, paths, ScrapePhase, type Row } from "@/lib/firestore/schema";
 import { computeScrapeStatus } from "@/lib/firestore/missing-fields";
 import { bumpBatchAttempt } from "@/lib/firestore/step-writer";
 import { env } from "@/lib/env";
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  let body: { rowId?: string; merged_this_run?: boolean };
+  let body: { rowId?: string; merged_this_run?: boolean; phase?: string };
   try {
     body = (await req.json()) as typeof body;
   } catch {
@@ -44,15 +44,23 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "rowId required" }, { status: 400 });
   }
   const mergedThisRun = body.merged_this_run === true;
+  // Phase is optional. Phase 2 is opt-in per row, so a zero-merge Phase 2
+  // batch should NOT feed the dead-letter streak (absence of deep enrichment
+  // is not a failure mode). Only Phase 1 batches flow into the streak.
+  const phaseParse = body.phase ? ScrapePhase.safeParse(body.phase) : null;
+  const phase = phaseParse && phaseParse.success ? phaseParse.data : "phase_1";
 
   const db = getAdminDb();
   const projectId = DEFAULT_PROJECT_ID;
 
+  // Phase 2 bumps update last_batch_attempt_at but do not move the streak —
+  // pass mergedThisRun=true to no-op the streak increment.
+  const effectiveMerged = phase === "phase_2" ? true : mergedThisRun;
   const { batch_attempts, zero_progress_streak } = await bumpBatchAttempt(
     db,
     projectId,
     body.rowId,
-    mergedThisRun,
+    effectiveMerged,
   );
 
   // Recompute scrape_status against the freshly-bumped streak so
@@ -72,6 +80,7 @@ export async function POST(req: Request) {
       chosen_tool: s.chosen_tool,
       extracted_count: Object.keys((s.extracted_fields as Record<string, unknown>) ?? {}).length,
       error_message: s.error_message,
+      error_kind: s.error_kind,
     };
   });
   const { status, reason } = computeScrapeStatus({

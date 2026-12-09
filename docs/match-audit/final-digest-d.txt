@@ -1,0 +1,283 @@
+[vc-tower-mcp] ready
+[match] deck extraction failed, falling back to raw embed: match dashscope 403: 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."
+
+=== full — mode=deck
+stats: {"rows_scanned":4378,"rows_scored":2415,"rows_missing_embedding":1184,"rows_wrong_model":0,"rows_filtered":779}
+profile: {"stage":"pre_seed","country":"US","ask_min_usd":150000,"ask_max_usd":500000,"sectors":["ai","devtools","saas","futureofwork","productivity"]}
+excluded: {"geo_mismatch":631,"missing_embedding":1184,"check_too_large":68,"stage_mismatch":79,"duplicate":1}
+graded: 0 {} ERRORS: 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."
+extracted: {"stage":"pre_seed","ask_usd":500000,"ask_min_usd":150000,"comparables":["Nimo","Novastart","Manifold"],"hq_country":"US","geo_target":[],"sectors_l1":["AI_ML","DevTools","SaaS"],"sectors_l2":["AI agents","productivity and the future of work","developer tools for non-developers","prosumer to B2B SaaS"],"product_summary":"Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.","team_summary":"Solo founder Konstantin Kaiser, based in Los Angeles.","traction_summary":"In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.","startup_theses":[],"ideal_investor":"Pre-seed fund leading $150K-$500K rounds on a post-money SAFE. Backs solo founders with a product in beta and early design-partner traction. Takes a board seat and reserves capital for the seed round."}
+(signals = stage/geo/check/sector)
+#1 -- not graded [vcsheet_remote-first-capital] Remote First Capital | vc_firm | HQ Europe → Europe,US,CA,LatAm,IN | pre_seed | $100K–$200K | Future of Work,SaaS,HR Tech,Education,Enterprise | cos 0.7355 kw 26.4 rank 7.83 match/match/match/match
+     why: (not graded)
+#2 -- not graded [vcsheet_twentytwo-vc] TwentyTwo VC | vc_firm | HQ US → US,LatAm,Asia-Pacific | seed | $50K–$250K | SaaS,Fintech,Devtools,AI,Marketplaces | cos 0.7342 kw 22.5 rank 7.39 adjacent/match/match/match
+     why: (not graded)
+#3 -- not graded [170] Abstraction Capital | vc_firm | HQ US → US | pre_seed,seed | $50K–$400K | AI,Devtools,Data,SaaS,Fintech | cos 0.7372 kw 27.2 rank 7.25 match/match/match/match
+     why: (not graded)
+#4 -- not graded [99] Afore Capital | vc_firm | HQ US → US,CA,Africa,Asia-Pacific,LatAm | pre_seed,seed | $500K–$2M | AI,Fintech,Health,SaaS,Devtools | cos 0.7135 kw 11.8 rank 7.04 match/match/match/match
+     why: (not graded)
+#5 -- not graded [vcsheet_alpine-ventures] Alpine Ventures | vc_firm | HQ US → US,CA,Africa,LatAm,IN | pre_seed,seed | $500K–$1.5M | Consumer,Devtools,SaaS,Web3 / Crypto,AI | cos 0.7122 kw 18.2 rank 7.03 match/match/match/match
+     why: (not graded)
+#6 -- not graded [vcsheet_worklife] Worklife | vc_firm | HQ US → US | pre_seed,seed,series_a | $50K–$150K | Future of Work,SaaS,Devtools,Fintech,CPG / D2C | cos 0.716 kw 38.2 rank 6.99 match/match/match/match
+     why: (not graded)
+#7 -- not graded [vcsheet_surface-ventures] Surface Ventures | vc_firm | HQ US → US,CA,Europe,IL | pre_seed,seed | $500K–$3M | AI,SaaS,Fintech,Health,Devtools | cos 0.7041 kw 25.5 rank 6.74 match/match/match/match
+     why: (not graded)
+#8 -- not graded [vcsheet_base-case-capital] base case capital | vc_firm | HQ US → US | seed,series_a | $100K–$5M | Enterprise,Devtools,AI,SaaS,Fintech | cos 0.7178 kw 14.1 rank 6.61 adjacent/match/match/match
+     why: (not graded)
+#9 -- not graded [vcsheet_pebblebed] Pebblebed | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$500K | AI,SaaS,Enterprise,Devtools,Robotics | cos 0.7166 kw 23.1 rank 6.6 match/match/match/match
+     why: (not graded)
+#10 -- not graded [vcsheet_chapter-one-ventures] Chapter One Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $5K–$200K | Web3 / Crypto,Fintech,SaaS,AI,Devtools | cos 0.7148 kw 26.2 rank 6.55 match/match/match/match
+     why: (not graded)
+#11 -- not graded [vcsheet_cambrian-ventures-ec833] Cambrian Ventures | vc_firm | HQ US → US | pre_seed,seed | $300K–$1M | Fintech,SaaS,HR Tech,Health,Future of Work | cos 0.6897 kw 18.6 rank 6.22 match/match/match/match
+     why: (not graded)
+#12 -- not graded [vcsheet_weekend-fund] Weekend Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$500K | AI,Fintech,Health,SaaS,Consumer | cos 0.699 kw 19.4 rank 6.2 match/match/match/match
+     why: (not graded)
+#13 -- not graded [vcsheet_43] 43 | vc_firm | HQ US → US,CA | pre_seed | $100K–$500K | AI,SaaS,Enterprise,Consumer,Generalist | cos 0.6961 kw 14.8 rank 5.97 match/match/match/match
+     why: (not graded)
+#14 -- not graded [1378] Boldstart Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | Enterprise,AI,Cybersecurity,Devtools,SaaS | cos 0.7041 kw 15.1 rank 5.94 match/match/match/match
+     why: (not graded)
+#15 -- not graded [vcsheet_essence-vc] Essence VC | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.7089 kw 16.6 rank 5.92 match/match/match/match
+     why: (not graded)
+#16 -- not graded [vcsheet_neo] Neo | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | Enterprise,Under-represented founders,AI,Fintech,Devtools | cos 0.7238 kw 15 rank 5.91 match/match/match/match
+     why: (not graded)
+#17 -- not graded [vcsheet_kearny-jackson] Kearny Jackson | vc_firm | HQ US → US | pre_seed,seed | $200K–$400K | SaaS,Fintech,Enterprise,AI,Data | cos 0.7059 kw 19.8 rank 5.88 match/match/match/match
+     why: (not graded)
+#18 -- not graded [2315] Precursor Ventures | vc_firm | HQ US → US,CA | pre_seed,seed | $250K–$500K | Generalist,Enterprise,Consumer,Fintech,SaaS | cos 0.706 kw 5.9 rank 5.8 match/match/match/match
+     why: (not graded)
+#19 -- not graded [vcsheet_aix-ventures] AIX Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Biotech,Health,Devtools,Enterprise | cos 0.723 kw 17.4 rank 5.75 match/match/match/match
+     why: (not graded)
+#20 -- not graded [1693] Act One Ventures | vc_firm | HQ US → US | pre_seed,seed | $300K–$1M | AI,SaaS,Fintech,Health,Under-represented founders | cos 0.7022 kw 18.8 rank 5.71 match/match/match/match
+     why: (not graded)
+#21 -- not graded [257] SuperAngel.Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$1M | CPG / D2C,SaaS,Ecommerce,Fintech,AI | cos 0.6883 kw 12 rank 5.7 match/match/match/match
+     why: (not graded)
+#22 -- not graded [vcsheet_dropbox-ventures] Dropbox Ventures | vc_firm | HQ US → US,Europe | seed,series_a | $100K–$1M | AI,Future of Work,Devtools,Cybersecurity,Data | cos 0.7076 kw 18.2 rank 5.68 adjacent/match/match/match
+     why: (not graded)
+#23 -- not graded [1720] 1517 Fund | vc_firm | HQ US → US | pre_seed,seed | $50K–$400K | Deeptech / Hardware,SaaS,Enterprise,AI,Climate | cos 0.7046 kw 9.6 rank 5.63 match/match/match/match
+     why: (not graded)
+#24 -- not graded [479] 2048 Ventures | vc_firm | HQ US → US,CA,LatAm,Europe | pre_seed,seed | $500K–$1.5M | Biotech,AI,Health,Deeptech / Hardware,SaaS | cos 0.6994 kw 10.7 rank 5.44 match/match/match/match
+     why: (not graded)
+#25 -- not graded [vcsheet_shl-capital] SHL Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$250K | no sectors | cos 0.6923 kw 28.4 rank 5.44 match/match/match/unknown
+     why: (not graded)
+#26 -- not graded [1260] Bloomberg Beta | cvc | HQ US → US | pre_seed,seed,series_a | $25K–$1M | AI,Future of Work,Enterprise,Data,Devtools | cos 0.6909 kw 20.8 rank 5.42 match/match/match/match
+     why: (not graded)
+#27 -- not graded [vcsheet_canonical-crypto] Canonical Crypto | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$5M | Web3 / Crypto,AI,Devtools,Fintech,Robotics | cos 0.6783 kw 25.5 rank 5.35 match/match/match/match
+     why: (not graded)
+#28 -- not graded [2667] Jacob Peters | angel | HQ US → ? | pre_seed,seed | $100K–$5M | FinTech,AI_ML,Crypto_Web3,Consumer | cos 0.6779 kw 24.5 rank 5.34 match/match/match/match
+     why: (not graded)
+#29 -- not graded [vcsheet_np-hard-ventures] NP-Hard Ventures | vc_firm | HQ Europe → Europe,US | pre_seed,seed | $100K–$500K | AI,Deeptech / Hardware,Robotics,Devtools,Enterprise | cos 0.6936 kw 16.3 rank 5.31 match/match/match/match
+     why: (not graded)
+#30 -- not graded [vcsheet_todd-and-rahul-s-angel-fund] Todd and Rahul&#39;s Angel Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$750K | SaaS,AI_ML,FinTech,HealthTech,Crypto_Web3 | cos 0.6896 kw 13.6 rank 5.3 match/match/match/match
+     why: (not graded)
+#31 -- not graded [vcsheet_array-ventures] Array Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS | cos 0.7047 kw 21.6 rank 5.29 match/match/unknown/match
+     why: (not graded)
+#32 -- not graded [vcsheet_mango-capital] Mango Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | $0K–$1.5M | Devtools,Cybersecurity,Data,AI,Enterprise | cos 0.6972 kw 11.3 rank 5.28 match/match/match/match
+     why: (not graded)
+#33 -- not graded [vcsheet_stage-venture-partners] Stage Venture Partners | vc_firm | HQ US → US,CA | pre_seed,seed | $250K–$500K | Enterprise,AI,Deeptech / Hardware,Space,Defense | cos 0.6886 kw 18.2 rank 5.26 match/match/match/match
+     why: (not graded)
+#34 -- not graded [vcsheet_outset-capital] Outset Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS,Devtools,Robotics,Future of Work | cos 0.7022 kw 21 rank 5.23 match/match/unknown/match
+     why: (not graded)
+#35 -- not graded [vcsheet_space-vc] Space.VC | vc_firm | HQ US → US | pre_seed,seed | $100K–$500K | Space,Deeptech / Hardware,Climate,Defense,AI | cos 0.7059 kw 2.4 rank 5.23 match/match/match/match
+     why: (not graded)
+#36 -- not graded [vcsheet_south-park-commons] South Park Commons | vc_firm | HQ US → US,IN | pre_seed,seed | $1M–$10M | AI_ML,FinTech,SaaS,Crypto_Web3,Consumer | cos 0.6861 kw 17.6 rank 5.14 match/match/stretch/match
+     why: (not graded)
+#37 -- not graded [vcsheet_conviction] Conviction | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$25M | AI_ML,DevTools | cos 0.7184 kw 20.9 rank 5.07 match/match/stretch/match
+     why: (not graded)
+#38 -- not graded [vcsheet_27v-fka-twenty-seven-ventures] 27V (fka Twenty Seven Ventures) | vc_firm | HQ US → US,Europe,IL,Asia-Pacific | pre_seed,seed | $25K–$250K | Education,Future of Work,AI,HR Tech,Fintech | cos 0.689 kw 11.7 rank 5.07 match/match/match/match
+     why: (not graded)
+#39 -- not graded [vcsheet_v1-vc] v1.vc | vc_firm | HQ US → US,CA | seed,series_a | $100K–$300K | SaaS,Deeptech / Hardware,Consumer,Devtools,Health | cos 0.6968 kw 12.7 rank 5.05 adjacent/match/match/match
+     why: (not graded)
+#40 -- not graded [2502] Amplify Partners | vc_firm | HQ US → US | seed,series_a | $500K–$10M | AI,Data,Devtools,Cybersecurity,Enterprise | cos 0.6942 kw 16.9 rank 5.04 adjacent/match/match/match
+     why: (not graded)
+#41 -- not graded [vcsheet_heavybit] Heavybit | vc_firm | HQ US → US,CA,Asia-Pacific,IN,Europe | pre_seed,seed,series_a | $500K–$5M | Devtools,Enterprise,AI,Cybersecurity,Data | cos 0.6797 kw 23.9 rank 4.98 match/match/match/match
+     why: (not graded)
+#42 -- not graded [vcsheet_ardent-venture-partners] Ardent Venture Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$3M | AI,SaaS,Fintech,Enterprise,Data | cos 0.6913 kw 32.1 rank 4.95 match/match/match/match
+     why: (not graded)
+#43 -- not graded [vcsheet_protagonist] Protagonist | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$1M | Web3 / Crypto,AI,Fintech,Consumer,Enterprise | cos 0.6934 kw 14.1 rank 4.9 match/match/match/match
+     why: (not graded)
+#44 -- not graded [1020] Pathbreaker Ventures | vc_firm | HQ US → US | pre_seed,seed | $250K–$1M | Robotics,AI,Deeptech / Hardware,SaaS,Space | cos 0.6989 kw 7.1 rank 4.89 match/match/match/match
+     why: (not graded)
+#45 -- not graded [vcsheet_better-capital] Better Capital | vc_firm | HQ IN → IN,US | seed,series_a | $5K–$100K | Fintech,SaaS,AI,Education,Consumer | cos 0.6861 kw 8.9 rank 4.89 adjacent/match/match/match
+     why: (not graded)
+#46 -- not graded [vcsheet_operator-partners] Operator Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$300K | Devtools,Enterprise,Cybersecurity,Future of Work,Health | cos 0.6688 kw 19.4 rank 4.87 match/match/match/match
+     why: (not graded)
+#47 -- not graded [2473] Unusual Ventures | vc_firm | HQ US → US,Europe,Asia-Pacific | pre_seed,seed,series_a | $100K–$15M | AI,Devtools,Cybersecurity,Fintech,Data | cos 0.7025 kw 15.3 rank 4.85 match/match/match/match
+     why: (not graded)
+#48 -- not graded [vcsheet_aurelia-ventures] Aurelia Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | SaaS,AI,Enterprise,Web3 / Crypto,Data | cos 0.6871 kw 15 rank 4.85 match/match/match/match
+     why: (not graded)
+#49 -- not graded [vcsheet_lorimer-ventures] Lorimer Ventures | vc_firm | HQ US → US,Africa,LatAm,IN,Asia-Pacific | pre_seed,seed,series_a | $50K–$300K | SaaS,Fintech,AI,Energy,Data | cos 0.7037 kw 6.2 rank 4.82 match/match/match/match
+     why: (not graded)
+#50 -- not graded [vcsheet_scribble-ventures] Scribble Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $750K–$1.5M | AI,Fintech,SaaS,Devtools,HR Tech | cos 0.7145 kw 8 rank 4.82 match/match/stretch/match
+     why: (not graded)
+#51 -- not graded [vcsheet_8-bit-capital] 8-Bit Capital | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Enterprise,Cybersecurity,Fintech,Social | cos 0.6925 kw 12.4 rank 4.81 match/match/match/match
+     why: (not graded)
+#52 -- not graded [vcsheet_tango-vc] Tango.vc | vc_firm | HQ ? → ? | pre_seed,seed | $50K–$250K | AI,Robotics,Deeptech / Hardware,Space,Data | cos 0.7014 kw 10.6 rank 4.81 match/unknown/match/match
+     why: (not graded)
+#53 -- not graded [vcsheet_roble-ventures] Roble Ventures | vc_firm | HQ US → US | seed,series_a | $200K–$2M | Future of Work,Education,HR Tech,AI,Under-represented founders | cos 0.6891 kw 16.9 rank 4.8 adjacent/match/match/match
+     why: (not graded)
+#54 -- not graded [2998] Gradient Ventures | contact | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,SaaS,Fintech,Devtools,Data | cos 0.6845 kw 20.3 rank 4.76 match/match/match/match
+     why: (not graded)
+#55 -- not graded [vcsheet_visible-hands] Visible Hands | vc_firm | HQ US → US | pre_seed,seed | $25K–$175K | Under-represented founders,SaaS,Health,AI,Consumer | cos 0.6864 kw 5.2 rank 4.75 match/match/match/match
+     why: (not graded)
+#56 -- not graded [vcsheet_openai-startup-fund] OpenAI Startup Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$1M | AI,Future of Work,Education,Health,Energy | cos 0.705 kw 12.8 rank 4.73 match/match/stretch/match
+     why: (not graded)
+#57 -- not graded [2082] Bee Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,Biotech,Robotics,Deeptech / Hardware,Enterprise | cos 0.6935 kw 10.4 rank 4.7 match/match/match/match
+     why: (not graded)
+#58 -- not graded [vcsheet_leadout-capital] Leadout Capital | vc_firm | HQ US → US | pre_seed,seed | $250K–$1.5M | SaaS,Fintech,Health,Devtools,Under-represented founders | cos 0.6795 kw 12.2 rank 4.67 match/match/match/match
+     why: (not graded)
+#59 -- not graded [vcsheet_impatient-ventures] Impatient Ventures | vc_firm | HQ ? → ? | pre_seed,seed,series_a | ?–? | AI,Defense,Robotics,Biotech,Deeptech / Hardware | cos 0.6984 kw 13.7 rank 4.66 match/unknown/unknown/match
+     why: (not graded)
+#60 -- not graded [821] AltaIR Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | SaaS,Fintech,AI,Future of Work,HR Tech | cos 0.7071 kw 11.8 rank 4.66 match/match/unknown/match
+     why: (not graded)
+
+=== short — mode=deck
+stats: {"rows_scanned":4378,"rows_scored":3192,"rows_missing_embedding":1184,"rows_wrong_model":0,"rows_filtered":2}
+profile: null
+excluded: {"missing_embedding":1184,"duplicate":2}
+graded: 0 {} ERRORS: 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."; 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."
+extract_error: match dashscope 403: 403 "Your team e188d412-1840-4717-b911-72a240041a0e has either used all available credits or reached its monthly spending limit. To continue making API requests, please purchase more credits or raise your spending limit."
+(signals = stage/geo/check/sector)
+#1 -- not graded [920] Amplify.LA | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | SaaS,AI,Fintech,Health,Consumer | cos 0.6717 kw 14.6 rank 5.1 n/a/n/a/n/a/n/a
+     why: (not graded)
+#2 -- not graded [vcsheet_pebblebed] Pebblebed | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$500K | AI,SaaS,Enterprise,Devtools,Robotics | cos 0.6687 kw 16 rank 4.99 n/a/n/a/n/a/n/a
+     why: (not graded)
+#3 -- not graded [1704] Flybridge | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,Fintech,Consumer,SaaS | cos 0.6557 kw 9.9 rank 4.45 n/a/n/a/n/a/n/a
+     why: (not graded)
+#4 -- not graded [vcsheet_south-park-commons] South Park Commons | vc_firm | HQ US → US,IN | pre_seed,seed | $1M–$10M | AI_ML,FinTech,SaaS,Crypto_Web3,Consumer | cos 0.6506 kw 12.8 rank 4.34 n/a/n/a/n/a/n/a
+     why: (not graded)
+#5 -- not graded [vcsheet_aix-ventures] AIX Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Biotech,Health,Devtools,Enterprise | cos 0.6565 kw 7.7 rank 4.16 n/a/n/a/n/a/n/a
+     why: (not graded)
+#6 -- not graded [vcsheet_factorial-capital] Factorial Capital | vc_firm | HQ ? → ? | pre_seed,seed,series_a | $500K–$1M | AI,Enterprise,Consumer,Cybersecurity,SaaS | cos 0.6423 kw 12.9 rank 4.04 n/a/n/a/n/a/n/a
+     why: (not graded)
+#7 -- not graded [vcsheet_ai-fund] AI Fund | vc_firm | HQ US → US | seed,series_a | $100K–$1M | AI,Enterprise,Devtools,Data,HR Tech | cos 0.6458 kw 9.5 rank 4.03 n/a/n/a/n/a/n/a
+     why: (not graded)
+#8 -- not graded [99] Afore Capital | vc_firm | HQ US → US,CA,Africa,Asia-Pacific,LatAm | pre_seed,seed | $500K–$2M | AI,Fintech,Health,SaaS,Devtools | cos 0.6438 kw 9.7 rank 3.99 n/a/n/a/n/a/n/a
+     why: (not graded)
+#9 -- not graded [170] Abstraction Capital | vc_firm | HQ US → US | pre_seed,seed | $50K–$400K | AI,Devtools,Data,SaaS,Fintech | cos 0.6719 kw 2.5 rank 3.95 n/a/n/a/n/a/n/a
+     why: (not graded)
+#10 -- not graded [1693] Act One Ventures | vc_firm | HQ US → US | pre_seed,seed | $300K–$1M | AI,SaaS,Fintech,Health,Under-represented founders | cos 0.639 kw 14.1 rank 3.92 n/a/n/a/n/a/n/a
+     why: (not graded)
+#11 -- not graded [vcsheet_worklife] Worklife | vc_firm | HQ US → US | pre_seed,seed,series_a | $50K–$150K | Future of Work,SaaS,Devtools,Fintech,CPG / D2C | cos 0.642 kw 9.5 rank 3.9 n/a/n/a/n/a/n/a
+     why: (not graded)
+#12 -- not graded [vcsheet_neo] Neo | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | Enterprise,Under-represented founders,AI,Fintech,Devtools | cos 0.6378 kw 15.8 rank 3.88 n/a/n/a/n/a/n/a
+     why: (not graded)
+#13 -- not graded [vcsheet_array-ventures] Array Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS | cos 0.6365 kw 13.6 rank 3.83 n/a/n/a/n/a/n/a
+     why: (not graded)
+#14 -- not graded [vcsheet_base-case-capital] base case capital | vc_firm | HQ US → US | seed,series_a | $100K–$5M | Enterprise,Devtools,AI,SaaS,Fintech | cos 0.6365 kw 12.8 rank 3.83 n/a/n/a/n/a/n/a
+     why: (not graded)
+#15 -- not graded [2430] MiLA Capital (Make in LA) | vc_firm | HQ US → US,LatAm | pre_seed,seed | $75K–$350K | Deeptech / Hardware,Food & Ag,Health,Climate,Space | cos 0.6411 kw 9.2 rank 3.82 n/a/n/a/n/a/n/a
+     why: (not graded)
+#16 -- not graded [134] TenOneTen Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $250K–$1.5M | Data,AI,Enterprise,SaaS,Logistics | cos 0.649 kw 7.2 rank 3.81 n/a/n/a/n/a/n/a
+     why: (not graded)
+#17 -- not graded [2892] Rudra Peram | angel | HQ ? → ? | no stages | $0K–$25K | AI_ML,SaaS,Consumer,Cybersecurity,HealthTech,EdTech | cos 0.6374 kw 10 rank 3.8 n/a/n/a/n/a/n/a
+     why: (not graded)
+#18 -- not graded [vcsheet_scribble-ventures] Scribble Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $750K–$1.5M | AI,Fintech,SaaS,Devtools,HR Tech | cos 0.6579 kw 4.9 rank 3.8 n/a/n/a/n/a/n/a
+     why: (not graded)
+#19 -- not graded [vcsheet_allen-institute-for-ai-ai2-incubator] Allen Institute for AI (AI2) Incubator | vc_firm | HQ US → US,CA,Europe | pre_seed | $25K–$300K | AI_ML | cos 0.6359 kw 10.3 rank 3.79 n/a/n/a/n/a/n/a
+     why: (not graded)
+#20 -- not graded [vcsheet_forum-ventures-fka-accelprise] Forum Ventures (fka Accelprise) | vc_firm | HQ US → US,CA | seed | $250K–$750K | SaaS,AI,Fintech,Future of Work,Enterprise | cos 0.6346 kw 10.6 rank 3.76 n/a/n/a/n/a/n/a
+     why: (not graded)
+#21 -- not graded [1812] First Star Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Biotech,Climate,Deeptech / Hardware,Data | cos 0.6309 kw 10.9 rank 3.63 n/a/n/a/n/a/n/a
+     why: (not graded)
+#22 -- not graded [vcsheet_argon-ventures] Argon Ventures | vc_firm | HQ US → US | no stages | ?–? | AI,Enterprise,Data,Health,SaaS | cos 0.6359 kw 8.7 rank 3.55 n/a/n/a/n/a/n/a
+     why: (not graded)
+#23 -- not graded [vcsheet_stage-venture-partners] Stage Venture Partners | vc_firm | HQ US → US,CA | pre_seed,seed | $250K–$500K | Enterprise,AI,Deeptech / Hardware,Space,Defense | cos 0.6281 kw 10.6 rank 3.53 n/a/n/a/n/a/n/a
+     why: (not graded)
+#24 -- not graded [vcsheet_outset-capital] Outset Capital | vc_firm | HQ US → US | pre_seed,seed,series_a | ?–? | AI,Enterprise,SaaS,Devtools,Robotics,Future of Work | cos 0.6423 kw 6.7 rank 3.5 n/a/n/a/n/a/n/a
+     why: (not graded)
+#25 -- not graded [1932] Basis Set Ventures | vc_firm | HQ US → US,CA,Asia-Pacific | pre_seed,seed,series_a | $2M–$3M | AI,SaaS,Data,Consumer,Devtools | cos 0.6326 kw 9.1 rank 3.49 n/a/n/a/n/a/n/a
+     why: (not graded)
+#26 -- not graded [vcsheet_remote-first-capital] Remote First Capital | vc_firm | HQ Europe → Europe,US,CA,LatAm,IN | pre_seed | $100K–$200K | Future of Work,SaaS,HR Tech,Education,Enterprise | cos 0.6342 kw 8.6 rank 3.48 n/a/n/a/n/a/n/a
+     why: (not graded)
+#27 -- not graded [vcsheet_protagonist] Protagonist | vc_firm | HQ US → US | pre_seed,seed,series_a | $10K–$1M | Web3 / Crypto,AI,Fintech,Consumer,Enterprise | cos 0.6296 kw 9.7 rank 3.48 n/a/n/a/n/a/n/a
+     why: (not graded)
+#28 -- not graded [772] Hack VC | vc_firm | HQ US → US,Global | pre_seed,seed,series_a | ?–? | Web3 / Crypto,AI,Fintech,SaaS | cos 0.633 kw 8.7 rank 3.45 n/a/n/a/n/a/n/a
+     why: (not graded)
+#29 -- not graded [vcsheet_coalition-operators] Coalition Operators | vc_firm | HQ US → US | seed | ?–? | Health,AI,SaaS,Education,Fintech | cos 0.64 kw 6.9 rank 3.44 n/a/n/a/n/a/n/a
+     why: (not graded)
+#30 -- not graded [vcsheet_lucidcloud] LucidCloud | vc_firm | HQ US → US | pre_seed,seed,series_a | $25K–$500K | Data,AI,Cybersecurity,Devtools,SaaS | cos 0.6399 kw 6.7 rank 3.41 n/a/n/a/n/a/n/a
+     why: (not graded)
+#31 -- not graded [vcsheet_mucker-capital] Mucker Capital | vc_firm | HQ IN → IN,US,Africa,LatAm,Asia-Pacific | pre_seed,seed,series_a | $100K–$3M | SaaS,Enterprise,Fintech,Consumer,Ecommerce | cos 0.6272 kw 9.8 rank 3.4 n/a/n/a/n/a/n/a
+     why: (not graded)
+#32 -- not graded [1378] Boldstart Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $500K–$5M | Enterprise,AI,Cybersecurity,Devtools,SaaS | cos 0.6246 kw 10.8 rank 3.4 n/a/n/a/n/a/n/a
+     why: (not graded)
+#33 -- not graded [vcsheet_laude-ventures] Laude Ventures | vc_firm | HQ ? → ? | seed,series_a | ?–? | AI,Devtools,Data,Enterprise,SaaS | cos 0.6402 kw 6.2 rank 3.34 n/a/n/a/n/a/n/a
+     why: (not graded)
+#34 -- not graded [479] 2048 Ventures | vc_firm | HQ US → US,CA,LatAm,Europe | pre_seed,seed | $500K–$1.5M | Biotech,AI,Health,Deeptech / Hardware,SaaS | cos 0.6226 kw 12.1 rank 3.33 n/a/n/a/n/a/n/a
+     why: (not graded)
+#35 -- not graded [vcsheet_zero-prime-ventures] Zero Prime Ventures | vc_firm | HQ US → US,Europe | pre_seed | ?–? | AI,Data,Devtools,Enterprise,SaaS | cos 0.6369 kw 6.6 rank 3.29 n/a/n/a/n/a/n/a
+     why: (not graded)
+#36 -- not graded [vcsheet_supernode-ventures] Supernode Ventures | vc_firm | HQ US → US,CA,Africa,LatAm | seed | $500K–$1M | Health,SaaS,Fintech,Future of Work,AI,Ecommerce | cos 0.6268 kw 9.1 rank 3.28 n/a/n/a/n/a/n/a
+     why: (not graded)
+#37 -- not graded [2082] Bee Partners | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$10M | AI,Biotech,Robotics,Deeptech / Hardware,Enterprise | cos 0.6332 kw 7.4 rank 3.27 n/a/n/a/n/a/n/a
+     why: (not graded)
+#38 -- not graded [vcsheet_work-bench] Work-Bench | vc_firm | HQ US → US | pre_seed,seed | $3M–$6M | Enterprise,AI,Data,Cybersecurity,Devtools | cos 0.6457 kw 4.1 rank 3.23 n/a/n/a/n/a/n/a
+     why: (not graded)
+#39 -- not graded [vcsheet_fast-by-gettylab] FAST — by GETTYLAB | vc_firm | HQ US → US,Europe,IL | pre_seed,seed | ?–? | no sectors | cos 0.6191 kw 13.3 rank 3.2 n/a/n/a/n/a/n/a
+     why: (not graded)
+#40 -- not graded [vcsheet_43] 43 | vc_firm | HQ US → US,CA | pre_seed | $100K–$500K | AI,SaaS,Enterprise,Consumer,Generalist | cos 0.6415 kw 4.8 rank 3.19 n/a/n/a/n/a/n/a
+     why: (not graded)
+#41 -- not graded [vcsheet_electric-capital] Electric Capital | vc_firm | HQ US → US | seed,series_a | $1M–$5M | Web3 / Crypto,Fintech,Devtools,AI,Marketplaces | cos 0.6175 kw 11.2 rank 3.14 n/a/n/a/n/a/n/a
+     why: (not graded)
+#42 -- not graded [65] Lunar Ventures | vc_firm | HQ Europe → Europe | pre_seed | $100K–$500K | AI,Deeptech / Hardware,Devtools,Biotech,Web3 / Crypto | cos 0.6193 kw 9.9 rank 3.14 n/a/n/a/n/a/n/a
+     why: (not graded)
+#43 -- not graded [vcsheet_c2-ventures] C2 Ventures | vc_firm | HQ US → US | pre_seed,seed | $100K–$500K | AI,Robotics,SaaS,Enterprise,Deeptech / Hardware | cos 0.6183 kw 10.2 rank 3.13 n/a/n/a/n/a/n/a
+     why: (not graded)
+#44 -- not graded [vcsheet_openai-startup-fund] OpenAI Startup Fund | vc_firm | HQ US → US | pre_seed,seed,series_a | $1M–$1M | AI,Future of Work,Education,Health,Energy | cos 0.6229 kw 8.9 rank 3.12 n/a/n/a/n/a/n/a
+     why: (not graded)
+#45 -- not graded [vcsheet_backend-capital-hf0] Backend Capital / Hf0 | vc_firm | HQ US → US | pre_seed,seed | $100K–$10M | no sectors | cos 0.6304 kw 6.9 rank 3.1 n/a/n/a/n/a/n/a
+     why: (not graded)
+#46 -- not graded [vcsheet_heavybit] Heavybit | vc_firm | HQ US → US,CA,Asia-Pacific,IN,Europe | pre_seed,seed,series_a | $500K–$5M | Devtools,Enterprise,AI,Cybersecurity,Data | cos 0.6189 kw 9.6 rank 3.08 n/a/n/a/n/a/n/a
+     why: (not graded)
+#47 -- not graded [2802] Rei Tran | angel | HQ ? → ? | pre_seed,seed | $25K–? | SaaS,AI_ML,Logistics | cos 0.6216 kw 8.9 rank 3.07 n/a/n/a/n/a/n/a
+     why: (not graded)
+#48 -- not graded [vcsheet_hax] HAX | vc_firm | HQ US → US | pre_seed,seed | ?–? | Deeptech / Hardware,Climate,Robotics,Health,Energy | cos 0.6154 kw 10.5 rank 3.07 n/a/n/a/n/a/n/a
+     why: (not graded)
+#49 -- not graded [696] Floodgate | vc_firm | HQ US → US | pre_seed,seed | $500K–$5M | AI,Consumer,Enterprise,Fintech,Health | cos 0.6143 kw 10.5 rank 3.03 n/a/n/a/n/a/n/a
+     why: (not graded)
+#50 -- not graded [vcsheet_wonder-ventures] Wonder Ventures | vc_firm | HQ US → US | pre_seed,seed,series_a | $100K–$5M | Consumer,SaaS,Fintech,Marketplaces,Proptech | cos 0.6141 kw 13.2 rank 3.02 n/a/n/a/n/a/n/a
+     why: (not graded)
+#51 -- not graded [vcsheet_visible-hands] Visible Hands | vc_firm | HQ US → US | pre_seed,seed | $25K–$175K | Under-represented founders,SaaS,Health,AI,Consumer | cos 0.614 kw 11.3 rank 3.01 n/a/n/a/n/a/n/a
+     why: (not graded)
+#52 -- not graded [vcsheet_dropbox-ventures] Dropbox Ventures | vc_firm | HQ US → US,Europe | seed,series_a | $100K–$1M | AI,Future of Work,Devtools,Cybersecurity,Data | cos 0.6386 kw 4.2 rank 3 n/a/n/a/n/a/n/a
+     why: (not graded)
+#53 -- not graded [vcsheet_creative-destruction-lab] Creative Destruction Lab | vc_firm | HQ CA → CA,US,Europe | pre_seed,seed,series_a | $50K–$250K | AI,Health,Climate,Energy,Space | cos 0.629 kw 6.6 rank 3 n/a/n/a/n/a/n/a
+     why: (not graded)
+#54 -- not graded [vcsheet_surface-ventures] Surface Ventures | vc_firm | HQ US → US,CA,Europe,IL | pre_seed,seed | $500K–$3M | AI,SaaS,Fintech,Health,Devtools | cos 0.6281 kw 6.5 rank 2.95 n/a/n/a/n/a/n/a
+     why: (not graded)
+#55 -- not graded [vcsheet_space-vc] Space.VC | vc_firm | HQ US → US | pre_seed,seed | $100K–$500K | Space,Deeptech / Hardware,Climate,Defense,AI | cos 0.6237 kw 7.5 rank 2.95 n/a/n/a/n/a/n/a
+     why: (not graded)
+#56 -- not graded [vcsheet_morpheus-ventures] Morpheus Ventures | vc_firm | HQ US → US,Africa,LatAm,IN,Asia-Pacific | seed,series_a | $1M–$10M | AI,Robotics,Enterprise,Health,Deeptech / Hardware | cos 0.6218 kw 8 rank 2.94 n/a/n/a/n/a/n/a
+     why: (not graded)
+#57 -- not graded [vcsheet_8-bit-capital] 8-Bit Capital | vc_firm | HQ US → US | pre_seed,seed | $100K–$1M | AI,Enterprise,Cybersecurity,Fintech,Social | cos 0.6188 kw 8.6 rank 2.93 n/a/n/a/n/a/n/a
+     why: (not graded)
+#58 -- not graded [vcsheet_bonfire-ventures] Bonfire Ventures | vc_firm | HQ US → US | seed | $2M–$3M | SaaS,Enterprise,Fintech,AI,HR Tech | cos 0.6231 kw 7.5 rank 2.91 n/a/n/a/n/a/n/a
+     why: (not graded)
+#59 -- not graded [670] Lombardstreet Ventures | vc_firm | HQ US → US | seed,series_a,pre_seed,series_b | ?–? | AI,SaaS,Devtools,Deeptech / Hardware,Space | cos 0.624 kw 7.2 rank 2.91 n/a/n/a/n/a/n/a
+     why: (not graded)
+#60 -- not graded [vcsheet_zelda-ventures] Zelda Ventures | vc_firm | HQ US → US | seed,series_a | $25K–$100K | AI,Enterprise,SaaS,Health,Logistics | cos 0.6166 kw 9 rank 2.9 n/a/n/a/n/a/n/a
+     why: (not graded)
+
+=== "full" vs "short": top-60 overlap 26, top-10 overlap 3
+
+=== named investors
+super{set}: NOT IN DATABASE
+Drive Momentum: [47] First Momentum Ventures embedded=true | full: geo_mismatch · short: rank 272, ungraded not graded (n/a/n/a/n/a/n/a)
+Precursor Ventures: [2315] Precursor Ventures embedded=true | full: rank 18, ungraded not graded (match/match/match/match) · short: rank 279, ungraded not graded (n/a/n/a/n/a/n/a)
+Hustle Fund: [135] Hustle Fund embedded=true | full: rank 87, ungraded not graded (match/match/match/match) · short: rank 211, ungraded not graded (n/a/n/a/n/a/n/a)
+Pear VC: [1925] Pear VC embedded=true | full: rank 553, ungraded not graded (adjacent/match/match/match) · short: rank 721, ungraded not graded (n/a/n/a/n/a/n/a)
+Pear VC: [vcsheet_zeropearl-vc] Zeropearl VC embedded=true | full: rank 192, ungraded not graded (match/unknown/match/match) · short: rank 565, ungraded not graded (n/a/n/a/n/a/n/a)
+Pear VC: [1387] Black Pearls embedded=true | full: geo_mismatch · short: rank 2880, ungraded not graded (n/a/n/a/n/a/n/a)
+Afore Capital: [99] Afore Capital embedded=true | full: rank 4, ungraded not graded (match/match/match/match) · short: rank 8, ungraded not graded (n/a/n/a/n/a/n/a)
+South Park Commons: [vcsheet_south-park-commons] South Park Commons embedded=true | full: rank 36, ungraded not graded (match/match/stretch/match) · short: rank 4, ungraded not graded (n/a/n/a/n/a/n/a)
+Weekend Fund: [vcsheet_weekend-fund] Weekend Fund embedded=true | full: rank 12, ungraded not graded (match/match/match/match) · short: rank 79, ungraded not graded (n/a/n/a/n/a/n/a)
+Conviction: [vcsheet_conviction] Conviction embedded=true | full: rank 37, ungraded not graded (match/match/stretch/match) · short: rank 208, ungraded not graded (n/a/n/a/n/a/n/a)
+Abstract Ventures: [170] Abstraction Capital embedded=true | full: rank 3, ungraded not graded (match/match/match/match) · short: rank 9, ungraded not graded (n/a/n/a/n/a/n/a)
+Abstract Ventures: [vcsheet_abstract-ventures] Abstract Ventures embedded=true | full: rank 105, ungraded not graded (match/match/match/match) · short: rank 344, ungraded not graded (n/a/n/a/n/a/n/a)
+Abstract Ventures: [vcsheet_abstract] Abstract embedded=true | full: rank 542, ungraded not graded (adjacent/unknown/unknown/match) · short: rank 159, ungraded not graded (n/a/n/a/n/a/n/a)
+Village Global: [vcsheet_village-global] Village Global embedded=true | full: rank 1040, ungraded not graded (match/match/match/match) · short: rank 741, ungraded not graded (n/a/n/a/n/a/n/a)
+Boost VC: [2493] Boost VC embedded=true | full: rank 977, ungraded not graded (adjacent/match/unknown/match) · short: rank 278, ungraded not graded (n/a/n/a/n/a/n/a)
+Boost VC: [vcsheet_boost-capital-partners] Boost Capital Partners embedded=true | full: rank 843, ungraded not graded (match/match/unknown/match) · short: rank 1339, ungraded not graded (n/a/n/a/n/a/n/a)
+Wischoff Ventures: [vcsheet_wischoff-ventures] Wischoff Ventures embedded=true | full: rank 74, ungraded not graded (match/match/stretch/match) · short: rank 82, ungraded not graded (n/a/n/a/n/a/n/a)
+Bloomberg Beta: [1260] Bloomberg Beta embedded=true | full: rank 26, ungraded not graded (match/match/match/match) · short: rank 203, ungraded not graded (n/a/n/a/n/a/n/a)
+
+full results: C:\coding\vc-tower\docs\match-audit\qurio-results-final-d.json

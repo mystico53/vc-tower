@@ -25,6 +25,8 @@ export const ExtractedDelta = z
     sectors_l2: FieldDelta,
     sectors_raw: FieldDelta,
     thesis: FieldDelta,
+    background: FieldDelta,
+    thesis_points: FieldDelta,
     check_min_usd: FieldDelta,
     check_max_usd: FieldDelta,
     check_raw: FieldDelta,
@@ -53,6 +55,8 @@ const EXTRACTABLE_KEYS = [
   "sectors_l2",
   "sectors_raw",
   "thesis",
+  "background",
+  "thesis_points",
   "check_min_usd",
   "check_max_usd",
   "check_raw",
@@ -114,6 +118,8 @@ type ExtractorInput = {
     | "email"
     | "hq_country"
     | "thesis"
+    | "background"
+    | "thesis_points"
     | "stages"
     | "sectors_l1"
     | "check_min_usd"
@@ -130,13 +136,15 @@ function sourceText(input: ExtractorInput): string {
 }
 
 function buildClient(): OpenAI {
-  // Extractor runs on xAI Grok via the OpenAI-compat endpoint. 30s timeout
+  // Extractor runs on xAI Grok via the OpenAI-compat endpoint. 60s timeout
   // caps the Gemini-preview-style 500s hangs we saw in prod; maxRetries: 1
   // keeps a single stalled request from turning into 3 (SDK default is 2).
+  // 30s cut off about 1 in 10 firms with long portfolio pages (after the
+  // scrape was already paid for); 60s lets those finish.
   return new OpenAI({
     apiKey: env.XAI_API_KEY,
     baseURL: env.XAI_BASE_URL,
-    timeout: 30_000,
+    timeout: 60_000,
     maxRetries: 1,
   });
 }
@@ -145,6 +153,19 @@ function userMessage(input: ExtractorInput, reminder: string | null): string {
   // Show every field the extractor is allowed to fill so the model can see
   // exactly which ones are empty and worth extracting vs. already filled
   // (where extraction only helps if it's strictly better evidence).
+  // background_preview is the first 200 chars of the existing background, used
+  // only so the extractor can language-detect the existing value and decide
+  // whether translation makes it strictly-better evidence. The full text is not
+  // passed (it'd be wasted tokens for any other purpose).
+  const backgroundPreview =
+    typeof input.row.background === "string" && input.row.background.length > 0
+      ? input.row.background.slice(0, 200)
+      : null;
+  const thesisPointsPreview =
+    Array.isArray(input.row.thesis_points) && input.row.thesis_points.length > 0
+      ? input.row.thesis_points.slice(0, 2)
+      : null;
+
   const rowSummary = JSON.stringify(
     {
       name: input.row.name,
@@ -161,6 +182,10 @@ function userMessage(input: ExtractorInput, reminder: string | null): string {
       check_min_usd: input.row.check_min_usd,
       check_max_usd: input.row.check_max_usd,
       thesis: input.row.thesis,
+      background_length: input.row.background?.length ?? 0,
+      background_preview: backgroundPreview,
+      thesis_points_count: input.row.thesis_points?.length ?? 0,
+      thesis_points_preview: thesisPointsPreview,
       partners: input.row.partners,
       portfolio_companies_count: input.row.portfolio_companies?.length ?? 0,
     },
@@ -189,19 +214,32 @@ async function callExtractor(
   input: ExtractorInput,
   reminder: string | null,
 ): Promise<string> {
-  try {
-    const res = await client.chat.completions.create({
-      model: env.EXTRACT_MODEL,
-      temperature: 0,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: EXTRACT_SYSTEM_PROMPT },
-        { role: "user", content: userMessage(input, reminder) },
-      ],
-    });
-    return res.choices[0]?.message.content ?? "";
-  } catch (e) {
-    rethrowIfUpstream("extract", e);
+  // "Model at capacity" (429) is a passing condition on the provider's side.
+  // Wait and retry before giving up: an upstream rate-limit error pauses the
+  // whole scraper, which is right for a real quota problem but not for a
+  // capacity blip that clears in under a minute.
+  const CAPACITY_WAITS_MS = [10_000, 25_000, 45_000];
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const res = await client.chat.completions.create({
+        model: env.EXTRACT_MODEL,
+        temperature: 0,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: EXTRACT_SYSTEM_PROMPT },
+          { role: "user", content: userMessage(input, reminder) },
+        ],
+      });
+      return res.choices[0]?.message.content ?? "";
+    } catch (e) {
+      const atCapacity =
+        (e as { status?: number }).status === 429 && /capacity|overloaded/i.test((e as Error).message ?? "");
+      if (atCapacity && attempt < CAPACITY_WAITS_MS.length) {
+        await new Promise((r) => setTimeout(r, CAPACITY_WAITS_MS[attempt]));
+        continue;
+      }
+      rethrowIfUpstream("extract", e);
+    }
   }
 }
 
@@ -250,6 +288,38 @@ function stripNonCanonical(delta: ExtractedDelta): ExtractedDelta {
     const trimmed = out.sectors_raw.value.trim().slice(0, 300);
     if (trimmed.length === 0) delete out.sectors_raw;
     else out.sectors_raw = { ...out.sectors_raw, value: trimmed };
+  }
+
+  // background: 2-4 paragraph narrative. Cap at 2500 chars so the Firestore
+  // doc stays well under the 1 MiB limit even with other fields populated.
+  if (out.background && typeof out.background.value === "string") {
+    const trimmed = out.background.value.trim().slice(0, 2500);
+    if (trimmed.length === 0) delete out.background;
+    else out.background = { ...out.background, value: trimmed };
+  } else if (out.background) {
+    delete out.background;
+  }
+
+  // thesis_points: atomic beliefs / preferences. Dedupe case-insensitive,
+  // trim, drop empties, cap entries at 200 chars and the list at 15 entries.
+  // These feed the semantic match pipeline so keep them short and specific.
+  if (out.thesis_points && Array.isArray(out.thesis_points.value)) {
+    const seen = new Set<string>();
+    const cleaned = (out.thesis_points.value as unknown[])
+      .map((x) => (typeof x === "string" ? x.trim() : ""))
+      .filter((x) => x.length > 0)
+      .map((x) => x.slice(0, 200))
+      .filter((x) => {
+        const key = x.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 15);
+    if (cleaned.length === 0) delete out.thesis_points;
+    else out.thesis_points = { ...out.thesis_points, value: cleaned };
+  } else if (out.thesis_points) {
+    delete out.thesis_points;
   }
 
   // check_raw / stages_raw / hq_address: free-form short strings. Trim and
@@ -356,6 +426,7 @@ function stripNonCanonical(delta: ExtractedDelta): ExtractedDelta {
           url?: unknown;
           fund?: unknown;
           logo_url?: unknown;
+          description?: unknown;
         };
         if (typeof obj.name !== "string" || obj.name.trim().length === 0) return null;
         const url =
@@ -372,7 +443,13 @@ function stripNonCanonical(delta: ExtractedDelta): ExtractedDelta {
           obj.logo_url.trim().length <= 500
             ? obj.logo_url.trim()
             : null;
-        return { name: obj.name.trim(), url, fund, logo_url };
+        // One-sentence description of what the portfolio company does.
+        // Capped at 300 chars — this feeds embeddings so brevity > fluff.
+        const description =
+          typeof obj.description === "string" && obj.description.trim().length > 0
+            ? obj.description.trim().slice(0, 300)
+            : null;
+        return { name: obj.name.trim(), url, fund, logo_url, description };
       })
       .filter(
         (
@@ -382,6 +459,7 @@ function stripNonCanonical(delta: ExtractedDelta): ExtractedDelta {
           url: string | null;
           fund: string | null;
           logo_url: string | null;
+          description: string | null;
         } => c !== null,
       )
       .filter((c) => {

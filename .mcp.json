@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "vc-tower": {
+      "command": "node",
+      "args": [
+        "web/node_modules/tsx/dist/cli.mjs",
+        "--tsconfig",
+        "web/tsconfig.json",
+        "web/mcp/server.mts"
+      ]
+    }
+  }
+}

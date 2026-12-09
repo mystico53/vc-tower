@@ -1,0 +1,2 @@
+{"rows":120,"page_scraped":61,"gained":33,"names_only":28,"no_page":59,"errors":0,"blocked":0,"shrunk":13,"lost":0,"desc_changed":0,"cents":62}
+errors: {}

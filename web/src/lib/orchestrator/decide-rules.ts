@@ -1,3 +1,4 @@
+import { pickPortfolioLink, portfolioLinkRank } from "@/lib/orchestrator/portfolio-link";
 import type { OrchestratorInput } from "./decide";
 
 // Deterministic half of decide(). Given the same OrchestratorInput the LLM
@@ -39,6 +40,9 @@ export type RuleDecision =
     };
 
 const FIRECRAWL_COST_CENTS = 1;
+// A row with at least this many described portfolio companies is not sent to
+// its portfolio page again.
+export const PORTFOLIO_DESCRIBED_ENOUGH = 8;
 const GROK_MIN_BUDGET_CENTS = 5;
 const LINKEDIN_MIN_BUDGET_CENTS = 3;
 
@@ -122,63 +126,140 @@ function linkedInToolForUrl(url: string): "linkedin_profile" | "linkedin_company
 }
 
 export function decideByRules(input: OrchestratorInput): RuleDecision {
+  if (input.phase === "phase_2") return decidePhase2ByRules(input);
+  return decidePhase1ByRules(input);
+}
+
+// Phase 1 rules: firecrawl_website + web_search only. When firecrawl yields
+// twice in a row without extraction, Phase 1 has done what it can — stop and
+// let the operator opt into Phase 2 from the drawer if they want deeper data.
+// Nothing in Phase 1 automatically triggers LinkedIn / Grok / VCSheet.
+function decidePhase1ByRules(input: OrchestratorInput): RuleDecision {
   const { row, missingFields, stepsTaken, urlsScraped, deadHosts, budgetCentsRemaining } = input;
   const deadHostSet = new Set(deadHosts);
 
-  // 1. Budget floor. If there's not enough to buy anything useful, stop.
+  // 1. Budget floor. Phase 1's smallest paid tool is firecrawl (1¢).
   if (budgetCentsRemaining < FIRECRAWL_COST_CENTS) {
     return {
       decision: "certain",
       next_action: "stop",
       stop_reason: "budget",
-      reasoning: `[rule] budget_remaining=${budgetCentsRemaining}¢ below firecrawl floor`,
+      reasoning: `[rule] phase_1 budget=${budgetCentsRemaining}¢ below firecrawl floor`,
     };
   }
 
-  // 2. All-filled. Only certain when grok has already run (or can't run) —
-  // x_voice_summary isn't in missing_fields but the prompt contract (prompts.ts:31)
-  // says to call grok once on rows with a twitter handle before stopping.
-  const grokAlreadyRan = hasPriorStepOfTool(stepsTaken, "grok_x_lookup");
-  const grokNotPossible = !grokInputsPresent(row);
-  const grokAlreadyFilled = typeof row.x_voice_summary === "string" && row.x_voice_summary.length > 0;
-  const grokSatisfied = grokAlreadyRan || grokNotPossible || grokAlreadyFilled;
-  if (missingFields.length === 0 && grokSatisfied) {
-    return {
-      decision: "certain",
-      next_action: "stop",
-      stop_reason: "all_filled",
-      reasoning: "[rule] missing_fields empty and grok already satisfied",
-    };
-  }
-
-  // 3. Step-0 firecrawl on row.website. If nothing has been scraped and the
-  // row has a real http(s) non-linkedin website, this is the one deterministic
-  // choice prompts.ts:22-23 already requires.
+  // 2. Step-0 firecrawl on row.website. Run BEFORE the all-filled check —
+  // ingest can mark a row missing_fields=[] (e.g. contact_only rows linked
+  // to a firm) when seed identity alone satisfies the four required buckets.
+  // Those rows still benefit from one homepage scrape to enrich thesis /
+  // sectors / geo from the firm's own copy, so we always pay the first
+  // firecrawl when a usable website exists and we haven't visited it yet.
   const websiteHost = typeof row.website === "string" ? hostOf(row.website) : null;
   const websiteUsable =
     isHttpUrl(row.website) &&
     websiteHost !== null &&
     !isLinkedInHost(websiteHost) &&
     !deadHostSet.has(websiteHost);
-  if (urlsScraped.length === 0 && websiteUsable) {
+  if (urlsScraped.length === 0 && websiteUsable && !input.portfolioOnly) {
     return {
       decision: "certain",
       next_action: "tool",
       tool: "firecrawl_website",
       tool_args: { url: row.website as string },
-      reasoning: "[rule] step 0: firecrawl row.website before anything else",
+      reasoning: "[rule] phase_1 step 0: firecrawl row.website",
     };
   }
 
-  // 4. Dead-site pivot. After two zero-yield firecrawl steps in a row (empty
-  // markdown / js_required / auth_wall / dead_host / error with no extraction),
-  // further same-domain scraping wastes budget. Pivot or stop.
+  // 2b. Portfolio page. Portfolio companies with a one-line description are
+  // the strongest matching evidence, and the homepage rarely carries them. So
+  // once the homepage has been read, read the firm's portfolio page too — one
+  // page per row, only when the row has few described companies. Runs before
+  // the all-filled stop because imported rows have no missing_fields.
+  const portfolioAttempted = urlsScraped.some((u) => portfolioLinkRank(u) !== null);
+  const needsPortfolio =
+    input.portfolioForce === true ||
+    (input.portfolio?.described ?? PORTFOLIO_DESCRIBED_ENOUGH) < PORTFOLIO_DESCRIBED_ENOUGH;
+  if (websiteUsable && needsPortfolio && !portfolioAttempted && urlsScraped.length > 0) {
+    const links = stepsTaken.flatMap((s) => s.discovered_links ?? []);
+    // Probed addresses are already checked to be the firm's own portfolio
+    // page, possibly on the domain the firm moved to.
+    const portfolioUrl =
+      pickPortfolioLink(links, websiteHost as string, urlsScraped) ??
+      (input.extraLinks ?? []).find((u) => portfolioLinkRank(u) !== null && !urlsScraped.includes(u)) ??
+      null;
+    if (portfolioUrl) {
+      return {
+        decision: "certain",
+        next_action: "tool",
+        tool: "firecrawl_website",
+        tool_args: { url: portfolioUrl },
+        reasoning: `[rule] phase_1 portfolio page: ${input.portfolio?.described ?? 0} described companies so far`,
+      };
+    }
+  }
+  if (input.portfolioOnly) {
+    return {
+      decision: "certain",
+      next_action: "stop",
+      stop_reason: "no_useful_tools",
+      reasoning: "[rule] portfolio-only run: no unread portfolio page found (homepage links, sitemap, usual paths)",
+    };
+  }
+
+  // 3. All-filled. In Phase 1 we don't gate on grok — x_voice_summary is a
+  // Phase 2 concern. If every missing_field is covered AND the website was
+  // already scraped (or no usable website existed), we're done.
+  if (missingFields.length === 0) {
+    return {
+      decision: "certain",
+      next_action: "stop",
+      stop_reason: "all_filled",
+      reasoning: "[rule] phase_1 missing_fields empty",
+    };
+  }
+
+  // 4. Dead-site stop. Two zero-yield firecrawls in a row means scraping more
+  // subpages of this host won't help. In Phase 1 we stop here rather than
+  // pivoting — LinkedIn/Grok/VCSheet are Phase 2 concerns.
   const recentFc = lastFirecrawlSteps(stepsTaken, 2);
   const twoZeroFcs = recentFc.length >= 2 && recentFc.every(firecrawlStepIsZeroYield);
+  if (twoZeroFcs) {
+    return {
+      decision: "certain",
+      next_action: "stop",
+      stop_reason: "no_useful_tools",
+      reasoning: "[rule] phase_1 dead-site after 2 zero-yield firecrawls; defer to phase_2",
+    };
+  }
 
-  // 5. LinkedIn pivot. Applicable either as a first-choice tool when firecrawl
-  // isn't viable OR as the dead-site pivot target. Gate on url shape, budget,
-  // not-already-tried.
+  // 5. No usable website: hand off to the LLM so it can phrase a web_search
+  // query. Rules can detect the state but can't write the query.
+  if (urlsScraped.length === 0 && !websiteUsable) {
+    return {
+      decision: "fallback_to_llm",
+      hint:
+        websiteHost && deadHostSet.has(websiteHost)
+          ? "row.website host is in dead_hosts. Call web_search to discover a working homepage."
+          : "row.website is unusable (null, LinkedIn, or unparseable). Call web_search with a firm-name query to find a real homepage.",
+    };
+  }
+
+  // 6. Subpage judgment call — LLM picks the next URL to scrape.
+  return {
+    decision: "fallback_to_llm",
+    hint:
+      "Several candidate firecrawl_website URLs remain (subpages or discovered_links). Pick the one most likely to fill a missing_field.",
+  };
+}
+
+// Phase 2 rules: LinkedIn → Grok → VCSheet. Deterministic sweep — each step
+// picks the highest-priority Phase 2 tool that hasn't run and whose inputs
+// are available. When all applicable Phase 2 tools have run (or been
+// budget-excluded), stop.
+function decidePhase2ByRules(input: OrchestratorInput): RuleDecision {
+  const { row, stepsTaken, budgetCentsRemaining } = input;
+
+  // LinkedIn eligibility.
   const linkedInUrl = typeof row.linkedin === "string" ? row.linkedin : null;
   const linkedInTool = linkedInUrl ? linkedInToolForUrl(linkedInUrl) : null;
   const linkedInPrior =
@@ -186,127 +267,85 @@ export function decideByRules(input: OrchestratorInput): RuleDecision {
     hasPriorStepOfTool(stepsTaken, "linkedin_profile");
   const linkedInAffordable = budgetCentsRemaining >= LINKEDIN_MIN_BUDGET_CENTS;
   const linkedInAvailable =
-    linkedInUrl !== null &&
-    linkedInTool !== null &&
-    !linkedInPrior &&
-    linkedInAffordable;
+    linkedInUrl !== null && linkedInTool !== null && !linkedInPrior && linkedInAffordable;
 
-  // 6. Grok pivot.
+  // Grok eligibility.
+  const grokAlreadyRan = hasPriorStepOfTool(stepsTaken, "grok_x_lookup");
+  const grokAlreadyFilled =
+    typeof row.x_voice_summary === "string" && row.x_voice_summary.length > 0;
+  const grokAffordable = budgetCentsRemaining >= GROK_MIN_BUDGET_CENTS;
   const grokAvailable =
-    !grokAlreadyRan &&
-    grokInputsPresent(row) &&
-    !grokAlreadyFilled &&
-    budgetCentsRemaining >= GROK_MIN_BUDGET_CENTS;
+    !grokAlreadyRan && grokInputsPresent(row) && !grokAlreadyFilled && grokAffordable;
 
-  // VCSheet rescue eligibility. VCSheet carries stages + check size as
-  // structured fields and is one of the few public sources that does — worth
-  // trying when those two specifically remain missing, provided the firm has
-  // a usable name to slug from. Only once per row.
-  const stagesMissing = missingFields.includes("stages");
-  const checkRangeMissing = missingFields.includes("check_range");
-  const needsVcsheetFields = stagesMissing || checkRangeMissing;
+  // VCSheet eligibility — only worth running when stages is still empty
+  // and firm has a slug-able name. Read row.stages directly because stages
+  // is no longer part of missing_fields (it's now a nice-to-have alongside
+  // check_range), but VCSheet is still the best source when the firm's own
+  // copy doesn't list explicit stage labels.
+  //
+  // Require firm_name. The previous row.name fallback turned angel rows
+  // (firm_name=null, name="Shane Reiser") into /fund/shane-reiser 404s —
+  // VCSheet is a fund directory, so a person's name is never a valid slug.
+  const stagesMissing = !Array.isArray(row.stages) || row.stages.length === 0;
   const vcsheetPrior = hasPriorStepOfTool(stepsTaken, "vcsheet_lookup");
   const vcsheetFirm =
     typeof row.firm_name === "string" && row.firm_name.length > 0
       ? row.firm_name
-      : typeof row.name === "string" && row.name.length > 0
-        ? row.name
-        : null;
+      : null;
   const vcsheetAvailable =
-    needsVcsheetFields &&
+    stagesMissing &&
     !vcsheetPrior &&
     vcsheetFirm !== null &&
     budgetCentsRemaining >= FIRECRAWL_COST_CENTS;
 
-  if (twoZeroFcs) {
-    if (linkedInAvailable) {
-      return {
-        decision: "certain",
-        next_action: "tool",
-        tool: linkedInTool!,
-        tool_args: { url: linkedInUrl! },
-        reasoning: "[rule] dead-site pivot: 2 zero-yield firecrawls → linkedin",
-      };
-    }
-    if (grokAvailable) {
-      return {
-        decision: "certain",
-        next_action: "tool",
-        tool: "grok_x_lookup",
-        tool_args: grokArgs(row),
-        reasoning: "[rule] dead-site pivot: 2 zero-yield firecrawls → grok",
-      };
-    }
-    if (vcsheetAvailable) {
-      return {
-        decision: "certain",
-        next_action: "tool",
-        tool: "vcsheet_lookup",
-        tool_args: { firm_name: vcsheetFirm! },
-        reasoning: "[rule] dead-site pivot: 2 zero-yield firecrawls → vcsheet",
-      };
-    }
+  // Budget floor: if we can't afford any Phase 2 tool at all, stop.
+  if (!linkedInAffordable && !grokAffordable && budgetCentsRemaining < FIRECRAWL_COST_CENTS) {
     return {
       decision: "certain",
       next_action: "stop",
-      stop_reason: "no_useful_tools",
-      reasoning: "[rule] dead-site after 2 zero-yield firecrawls; no pivot target",
+      stop_reason: "budget",
+      reasoning: `[rule] phase_2 budget=${budgetCentsRemaining}¢ below every tool floor`,
     };
   }
 
-  // 7. All-filled but grok still unexhausted → grok pivot.
-  if (missingFields.length === 0 && !grokSatisfied && grokAvailable) {
+  // Priority 1: LinkedIn — yields team + company description + logo.
+  if (linkedInAvailable) {
+    return {
+      decision: "certain",
+      next_action: "tool",
+      tool: linkedInTool!,
+      tool_args: { url: linkedInUrl! },
+      reasoning: "[rule] phase_2: linkedin first",
+    };
+  }
+
+  // Priority 2: Grok — X voice summary + recent posts.
+  if (grokAvailable) {
     return {
       decision: "certain",
       next_action: "tool",
       tool: "grok_x_lookup",
       tool_args: grokArgs(row),
-      reasoning: "[rule] missing_fields empty but grok not yet run",
+      reasoning: "[rule] phase_2: grok x lookup",
     };
   }
 
-  // 7b. VCSheet rescue for stages/check_range. When the easy sources have
-  // been exhausted (linkedin already ran or isn't applicable, grok either ran
-  // or isn't applicable) and stages/check_range are still missing, VCSheet
-  // is the last structured source worth trying. Fires on any step past 0 so
-  // it doesn't cut in front of the step-0 firecrawl.
-  const linkedInExhausted = linkedInPrior || !linkedInAvailable;
-  const grokExhausted = grokAlreadyRan || !grokInputsPresent(row) || grokAlreadyFilled;
-  if (
-    stepsTaken.length > 0 &&
-    vcsheetAvailable &&
-    linkedInExhausted &&
-    grokExhausted
-  ) {
+  // Priority 3: VCSheet — stages rescue.
+  if (vcsheetAvailable) {
     return {
       decision: "certain",
       next_action: "tool",
       tool: "vcsheet_lookup",
-      tool_args: { firm_name: vcsheetFirm },
-      reasoning: "[rule] stages/check_range still missing after linkedin+grok → vcsheet",
+      tool_args: { firm_name: vcsheetFirm! },
+      reasoning: "[rule] phase_2: vcsheet stages rescue",
     };
   }
 
-  // 8. No-website rows: the LLM needs to pick a good web_search query. Rules
-  // can detect the state but can't phrase the query — hand off.
-  if (urlsScraped.length === 0 && !websiteUsable) {
-    return {
-      decision: "fallback_to_llm",
-      hint:
-        websiteHost && deadHostSet.has(websiteHost)
-          ? "row.website host is in dead_hosts. Call web_search to discover a working homepage, or pivot to linkedin/grok."
-          : "row.website is unusable (null, LinkedIn, or unparseable). Call web_search with a firm-name query to find a real homepage, OR use linkedin/grok if those inputs are present.",
-    };
-  }
-
-  // 9. Everything else is a judgment call: which of the remaining
-  // discovered_links / subpages / external sites to scrape next. That's the
-  // part the LLM is actually better at than regex path-ranking.
+  // Nothing left to run.
   return {
-    decision: "fallback_to_llm",
-    hint:
-      twoZeroFcs
-        ? "Last firecrawls yielded nothing and no cheap pivot target exists. Consider stopping."
-        : "Several candidate tools/URLs remain. Pick the one most likely to fill a missing_field per the prompt rules.",
+    decision: "certain",
+    next_action: "stop",
+    stop_reason: "no_useful_tools",
+    reasoning: "[rule] phase_2: all applicable deep-enrich tools done or unavailable",
   };
 }

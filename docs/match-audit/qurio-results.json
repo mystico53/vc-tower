@@ -1,0 +1,6171 @@
+{
+ "generated_at": "2026-12-02T00:44:26.139Z",
+ "spec": {
+  "limit": 30,
+  "pitches": {
+   "full": "Qurio (qurio.work), by Qurio Labs, Inc. (Delaware C-corp). Solo founder Konstantin Kaiser, based in Los Angeles. Pre-seed, pre-revenue, raising about $500K on a post-money SAFE (about $10M cap). Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal. Categories: AI agents, productivity and the future of work, developer tools for non-developers, prosumer to B2B SaaS. Traction: in beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid. Comparable companies: Nimo, Novastart, Manifold.",
+   "full_150k_to_500k": "Qurio (qurio.work), by Qurio Labs, Inc. (Delaware C-corp). Solo founder Konstantin Kaiser, based in Los Angeles. Pre-seed, pre-revenue, raising $150K to $500K on a post-money SAFE (about $10M cap). Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal. Categories: AI agents, productivity and the future of work, developer tools for non-developers, prosumer to B2B SaaS. Traction: in beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid. Comparable companies: Nimo, Novastart, Manifold.",
+   "short": "AI workspace where non-engineers steer coding agents like Claude Code; pre-seed; LA"
+  },
+  "lookups": {
+   "super{set}": [
+    "superset",
+    "super{set}",
+    "super set"
+   ],
+   "Drive Momentum": [
+    "drive momentum",
+    "drivemomentum",
+    "momentum"
+   ],
+   "Precursor Ventures": [
+    "precursor"
+   ],
+   "Hustle Fund": [
+    "hustle"
+   ],
+   "Pear VC": [
+    "pear"
+   ],
+   "Afore Capital": [
+    "afore"
+   ],
+   "South Park Commons": [
+    "south park",
+    "southparkcommons"
+   ],
+   "Weekend Fund": [
+    "weekend"
+   ],
+   "Conviction": [
+    "conviction"
+   ],
+   "Abstract Ventures": [
+    "abstract"
+   ],
+   "Village Global": [
+    "village global",
+    "villageglobal"
+   ],
+   "Boost VC": [
+    "boost"
+   ],
+   "Wischoff Ventures": [
+    "wischoff"
+   ],
+   "Bloomberg Beta": [
+    "bloomberg"
+   ]
+  }
+ },
+ "lookups": {
+  "super{set}": [],
+  "Drive Momentum": [
+   {
+    "id": "47",
+    "name": "First Momentum Ventures",
+    "firm_name": "First Momentum Ventures",
+    "investor_type": "vc_firm",
+    "website": "https://firstmomentum.vc",
+    "hq_country": "Europe",
+    "countries_invest": [
+     "Europe"
+    ],
+    "stages": [
+     "pre_seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Deeptech / Hardware",
+     "SaaS",
+     "Energy",
+     "Data"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 25000,
+    "check_max_usd": 200000,
+    "thesis": "Focus on pre-seed technical B2B and deep tech across Europe, sourcing idea-stage PhD-founded research-origin teams via university networks and running in-house technical diligence to ready them for top-tier seed funds.",
+    "background": "First Momentum Ventures is run by former student entrepreneurs who built one of Germany's largest student entrepreneurship organizations, giving them deep connections to university tech ecosystems that they use to find extremely technical PhD-founded teams and research-origin projects at the idea st… (+288 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 0,
+    "portfolio_count": 37,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": false
+    },
+    "completeness_score": 100,
+    "richness_score": 47,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   }
+  ],
+  "Precursor Ventures": [
+   {
+    "id": "2315",
+    "name": "Precursor Ventures",
+    "firm_name": "Precursor Ventures",
+    "investor_type": "vc_firm",
+    "website": "https://precursorvc.com",
+    "hq_country": "US",
+    "countries_invest": [
+     "US",
+     "CA"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "Generalist",
+     "Enterprise",
+     "Consumer",
+     "Fintech",
+     "SaaS"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 250000,
+    "check_max_usd": 500000,
+    "thesis": "Early-stage, pre-launch specialist systematically backing 30–40 first-time, unproven founders yearly as an institutional friends-and-family solo-GP, offering fast decisions and access for founders without elite networks.",
+    "background": "Precursor Ventures operates as an \"institutional friends & family\" investor, systematically backing 30-40 unproven, first-time entrepreneurs per year at the very earliest stage—often pre-launch with no product or traction—filling the gap for founders who lack traditional networks or credentials. The… (+266 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 4,
+    "portfolio_count": 4,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 41,
+    "missing_fields": [],
+    "quality_flags": [
+     "needs_thesis_enrichment",
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   }
+  ],
+  "Hustle Fund": [
+   {
+    "id": "135",
+    "name": "Hustle Fund",
+    "firm_name": "Hustle Fund",
+    "investor_type": "vc_firm",
+    "website": "https://www.hustlefund.vc",
+    "hq_country": "Asia-Pacific",
+    "countries_invest": [
+     "Asia-Pacific",
+     "US"
+    ],
+    "stages": [
+     "pre_seed"
+    ],
+    "sectors_l1": [
+     "SaaS",
+     "Enterprise"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 25000,
+    "check_max_usd": 25000,
+    "thesis": "Hilariously early pre-seed fund prioritizing week-over-week execution via a structured scoring system, scaling top performers and connecting founders to 2,000+ vetted Angel Squad angels who co-invest with $1K checks.",
+    "background": "Hustle Fund operates as a \"hilariously early\" pre-seed fund that makes small initial checks (~$25K-$150K) and measures success by tracking week-over-week execution velocity rather than market size or founder pedigree, using a structured scoring system to decide which investments to scale. The fund b… (+269 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 3,
+    "portfolio_count": 11,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 51,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   }
+  ],
+  "Pear VC": [
+   {
+    "id": "1925",
+    "name": "Pear VC",
+    "firm_name": "Pear VC",
+    "investor_type": "vc_firm",
+    "website": "https://www.pear.vc",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "Enterprise",
+     "SaaS",
+     "Fintech",
+     "AI",
+     "Deeptech / Hardware"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 250000,
+    "check_max_usd": 3000000,
+    "thesis": "Early-stage investor unusually student-centric—about 50% of portfolio companies are student-founded, runs university dorm programs and empowers student fellows with up to $25k check-writing influence.",
+    "background": "Pear VC was founded by an unlikely duo—Mar Hershenson, a PhD engineer and 3x deep-tech founder, and Pejman Nozad, an Iranian immigrant who started selling Persian rugs in Silicon Valley before becoming one of the most connected early-stage investors in the region. The firm is unusually student-centr… (+235 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 2,
+    "portfolio_count": 17,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": true,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 37,
+    "missing_fields": [],
+    "quality_flags": [
+     "needs_thesis_enrichment",
+     "lead_investor",
+     "contact_only",
+     "linked_to_firm"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   },
+   {
+    "id": "vcsheet_zeropearl-vc",
+    "name": "Zeropearl VC",
+    "firm_name": "Zeropearl VC",
+    "investor_type": "vc_firm",
+    "website": "https://zeropearl.vc/",
+    "hq_country": null,
+    "countries_invest": [],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "CPG / D2C",
+     "Consumer",
+     "SaaS",
+     "Climate"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 100000,
+    "check_max_usd": 500000,
+    "thesis": "Pre-seed, founder-only investor focused on everyday Indian D2C and first-category consumer and fintech plays, offering direct GP access, 7-day decisions, and Bipin Shah&#39;s 14+, 250+ startup track record.",
+    "background": "Zeropearl is a solo GP pre-seed fund backed primarily by successful founders and unicorn leaders (52% of the Rs 159 crore fund), built around Bipin Shah's 14+ years investing in 250+ Indian startups with a realized IRR above 50%. The fund operates with a founder-only thesis, offering 7-day investmen… (+148 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 0,
+    "portfolio_count": 0,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 75,
+    "richness_score": 33,
+    "missing_fields": [
+     "geo"
+    ],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   },
+   {
+    "id": "1387",
+    "name": "Black Pearls",
+    "firm_name": "Black Pearls",
+    "investor_type": "vc_firm",
+    "website": "http://blackpearls.vc",
+    "hq_country": "PL",
+    "countries_invest": [
+     "PL"
+    ],
+    "stages": [
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "DeepTech"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": null,
+    "check_max_usd": null,
+    "thesis": null,
+    "background": null,
+    "thesis_points_count": 0,
+    "partners_count": 0,
+    "portfolio_count": 0,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": false,
+     "twitter": false
+    },
+    "completeness_score": 65,
+    "richness_score": 16,
+    "missing_fields": [
+     "check_range",
+     "thesis"
+    ],
+    "quality_flags": [
+     "needs_thesis_enrichment"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": false
+   }
+  ],
+  "Afore Capital": [
+   {
+    "id": "99",
+    "name": "Afore Capital",
+    "firm_name": "Afore Capital",
+    "investor_type": "vc_firm",
+    "website": "https://afore.vc",
+    "hq_country": "US",
+    "countries_invest": [
+     "US",
+     "CA",
+     "Africa",
+     "Asia-Pacific",
+     "LatAm",
+     "IN",
+     "Europe",
+     "IL",
+     "ANZ",
+     "MENA"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Fintech",
+     "Health",
+     "SaaS",
+     "Devtools"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 1000000,
+    "check_max_usd": 3000000,
+    "thesis": "Pre-seed specialist backing pre-traction, pre-formation founders with $500k–$1M+ checks, issuing founder-name term sheets and running a Founder-in-Residence (including university) to ideate and form companies.",
+    "background": "Afore Capital is a $500M pre-seed specialist that writes $500k-$1M+ checks to \"pre-traction, pre-everything\" founders before companies are even formed, often issuing term sheets with just the founder's name and no entity yet. The firm runs a formal Founder-in-Residence program that takes founders fr… (+186 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 5,
+    "portfolio_count": 99,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 45,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   }
+  ],
+  "South Park Commons": [
+   {
+    "id": "vcsheet_south-park-commons",
+    "name": "South Park Commons",
+    "firm_name": "South Park Commons",
+    "investor_type": "vc_firm",
+    "website": "http://www.southparkcommons.com",
+    "hq_country": "US",
+    "countries_invest": [
+     "US",
+     "IN"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Fintech",
+     "SaaS",
+     "Web3 / Crypto",
+     "Consumer"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 400000,
+    "check_max_usd": 10000000,
+    "thesis": "Invests at the pre-idea/-1-to-0 pre-seed stage, originating from an intellectual community for experienced technologists, offering $400k for 7% plus a guaranteed $600k follow-on, more extreme than typical pre-seed.",
+    "background": "South Park Commons is a venture capital fund that originated as an intellectual community for experienced technologists to explore their next move without pressure to immediately start a company, filling what the NYT called \"a hole in the tech landscape\" between jobs, grad school, and traditional ac… (+328 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 4,
+    "portfolio_count": 18,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 51,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Weekend Fund": [
+   {
+    "id": "vcsheet_weekend-fund",
+    "name": "Weekend Fund",
+    "firm_name": "Weekend Fund",
+    "investor_type": "vc_firm",
+    "website": "http://weekend.fund",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Fintech",
+     "Health",
+     "SaaS",
+     "Consumer"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 100000,
+    "check_max_usd": 300000,
+    "thesis": "Small fund writing $100K–$200K checks, using a 2,250-strong operator/founder network for sourcing and support, plus Ryan Hoover Product Hunt expertise and custom software to find non-consensus startups.",
+    "background": "Weekend Fund structured their latest fund to accommodate up to 2,250 limited partners—including 350+ operators and founders from companies like Stripe, Figma, and Airbnb—who actively help with deal sourcing and founder support rather than serving as passive capital. The fund leverages Ryan Hoover's … (+231 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 2,
+    "portfolio_count": 26,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 37,
+    "missing_fields": [],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Conviction": [
+   {
+    "id": "vcsheet_conviction",
+    "name": "Conviction",
+    "firm_name": "Conviction",
+    "investor_type": "vc_firm",
+    "website": "https://conviction.com/",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Enterprise",
+     "Devtools",
+     "Health",
+     "Cybersecurity"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 500000,
+    "check_max_usd": 5000000,
+    "thesis": "AI-focused venture firm purpose-built for Software 3.0, founded by Sarah Guo.",
+    "background": "AI-focused venture capital firm purpose-built for Software 3.0 founded by Sarah Guo.",
+    "thesis_points_count": 0,
+    "partners_count": 2,
+    "portfolio_count": 17,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 37,
+    "missing_fields": [],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Abstract Ventures": [
+   {
+    "id": "170",
+    "name": "Abstraction Capital",
+    "firm_name": "Abstraction Capital",
+    "investor_type": "vc_firm",
+    "website": "https://abstraction.vc",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Devtools",
+     "Data",
+     "SaaS",
+     "Fintech"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 50000,
+    "check_max_usd": 400000,
+    "thesis": "Early-stage fund focused on technical founders building technical tools.",
+    "background": "Early-stage fund focused on technical founders building technical tools.",
+    "thesis_points_count": 0,
+    "partners_count": 1,
+    "portfolio_count": 32,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": false
+    },
+    "completeness_score": 100,
+    "richness_score": 37,
+    "missing_fields": [],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   },
+   {
+    "id": "vcsheet_abstract-ventures",
+    "name": "Abstract Ventures",
+    "firm_name": "Abstract Ventures",
+    "investor_type": "vc_firm",
+    "website": "http://www.abstract.vc",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Devtools",
+     "Web3 / Crypto",
+     "Fintech",
+     "Deeptech / Hardware"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 100000,
+    "check_max_usd": 1000000,
+    "thesis": "Seed-stage fund founded by Ramtin Naimi whose boom-bust-resurgence background runs an institutionalized super-angel network that orchestrates targeted introductions to top multi-stage funds, boosting Series A graduation.",
+    "background": "Abstract Ventures is a seed fund founded by Ramtin Naimi, who went from running a hedge fund as a teenager to personal bankruptcy in his early 20s before rebuilding to create a $1.8B+ firm, positioning himself as a \"venture outsider\" with an unusual boom-bust-resurgence story. The firm brands itself… (+306 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 4,
+    "portfolio_count": 220,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 47,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   },
+   {
+    "id": "vcsheet_abstract",
+    "name": "Abstract",
+    "firm_name": "Abstract",
+    "investor_type": "vc_firm",
+    "website": "https://www.abstractvc.com/",
+    "hq_country": null,
+    "countries_invest": [],
+    "stages": [
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Web3 / Crypto",
+     "Fintech",
+     "Biotech",
+     "Enterprise"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": null,
+    "check_max_usd": null,
+    "thesis": "Seed-focused firm operating as a seed-to-Series A machine, backing non-traditional founders and frontier crypto/AI infrastructure with an outsider mindset and high-volume, intense operational support to reach next rounds.",
+    "background": "Abstract is a seed-focused venture capital fund founded by a 25-year-old college dropout who previously built a hedge fund and made early bets on companies like Rippling and Solana, bringing an outsider perspective that makes them comfortable backing non-traditional founders and frontier assets like… (+353 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 0,
+    "portfolio_count": 230,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": false
+    },
+    "completeness_score": 75,
+    "richness_score": 32,
+    "missing_fields": [
+     "geo"
+    ],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Village Global": [
+   {
+    "id": "vcsheet_village-global",
+    "name": "Village Global",
+    "firm_name": "Village Global",
+    "investor_type": "vc_firm",
+    "website": "http://www.villageglobal.vc/",
+    "hq_country": "Africa",
+    "countries_invest": [
+     "Africa",
+     "LatAm",
+     "IN",
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "Fintech",
+     "Health",
+     "AI",
+     "Data",
+     "Consumer"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 200000,
+    "check_max_usd": 1000000,
+    "thesis": "Network-driven, geo-agnostic firm distributes sourcing and decisions to operator-angels and Network Leaders, offering founders mentorship from luminary LPs, curated retreats, masterclasses, structured programming, and co-investor pathways.",
+    "background": "Village Global operates as a network-driven venture firm where decision-making and deal sourcing is distributed to operator-angels and Network Leaders rather than handled by a small GP team, with the fund anchored by luminary LPs like Jeff Bezos, Bill Gates, and Mark Zuckerberg who actively mentor p… (+329 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 4,
+    "portfolio_count": 80,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 55,
+    "missing_fields": [],
+    "quality_flags": [
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Boost VC": [
+   {
+    "id": "2493",
+    "name": "Boost VC",
+    "firm_name": "Boost VC",
+    "investor_type": "vc_firm",
+    "website": "https://www.boost.vc",
+    "hq_country": "US",
+    "countries_invest": [
+     "US",
+     "CA",
+     "Europe",
+     "Asia-Pacific",
+     "IL",
+     "IN",
+     "LatAm"
+    ],
+    "stages": [
+     "seed"
+    ],
+    "sectors_l1": [
+     "Deeptech / Hardware",
+     "Web3 / Crypto",
+     "Space",
+     "AI",
+     "Robotics"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": null,
+    "check_max_usd": null,
+    "thesis": "Leads pre-seed sci‑fi/deep‑tech rounds with a standardized $500k check for sub-$1M raises at $3M–$7M valuations, offering early crypto and VR accelerator expertise.",
+    "background": "Boost VC is a venture capital fund with a self-described mission to \"accelerate the Sci-Fi future,\" explicitly targeting founders building technologies that look like science fiction including space, bio/health, energy, climate, robotics, VR/AR, crypto, AI, and deep tech. The fund leads pre-seed rou… (+291 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 2,
+    "portfolio_count": 3,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 44,
+    "missing_fields": [],
+    "quality_flags": [
+     "needs_thesis_enrichment",
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   },
+   {
+    "id": "vcsheet_boost-capital-partners",
+    "name": "Boost Capital Partners",
+    "firm_name": "Boost Capital Partners",
+    "investor_type": "vc_firm",
+    "website": "https://boostcp.vc",
+    "hq_country": "Europe",
+    "countries_invest": [
+     "Europe",
+     "LatAm",
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Health",
+     "Enterprise",
+     "Gaming / VR",
+     "Consumer"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": null,
+    "check_max_usd": null,
+    "thesis": "Early-stage investor in Europe and Latin America that applies mobile gaming UX—constant testing, personalization, retention—and gaming-based user acquisition/growth tactics to help B2B SaaS, fintech, proptech, healthcare, and entertainment founders scale.",
+    "background": "Boost Capital Partners targets startups that apply mobile gaming UX sophistication—constant testing, personalization, and retention mechanics—to sectors like fintech, health, education, and infrastructure, rather than just good design in general. The fund operates as a European and Latin American ve… (+254 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 0,
+    "portfolio_count": 9,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": false
+    },
+    "completeness_score": 100,
+    "richness_score": 30,
+    "missing_fields": [],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Wischoff Ventures": [
+   {
+    "id": "vcsheet_wischoff-ventures",
+    "name": "Wischoff Ventures",
+    "firm_name": "Wischoff Ventures",
+    "investor_type": "vc_firm",
+    "website": "https://www.wischoff.com/",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed"
+    ],
+    "sectors_l1": [
+     "Fintech",
+     "Logistics",
+     "SaaS",
+     "Transportation",
+     "Proptech"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 750000,
+    "check_max_usd": 1000000,
+    "thesis": "Solo-GP pre-seed and seed investor (up to $1M) in freight, logistics, construction and B2B financial infrastructure, offering hands-on regulated-market operating expertise and media-driven founder amplification.",
+    "background": "Wischoff Ventures is a solo GP fund led by Nichole Wischoff, who grew up on food stamps in rural Arkansas and worked her way through operating roles at fintech companies like Blend, One, and Built before becoming a venture capitalist. The fund writes checks up to $1M into pre-seed and seed companies… (+248 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 1,
+    "portfolio_count": 17,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 47,
+    "missing_fields": [],
+    "quality_flags": [],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vcsheet",
+    "from_vcsheet": true
+   }
+  ],
+  "Bloomberg Beta": [
+   {
+    "id": "1260",
+    "name": "Bloomberg Beta",
+    "firm_name": "Bloomberg Beta",
+    "investor_type": "cvc",
+    "website": "https://www.bloombergbeta.com",
+    "hq_country": "US",
+    "countries_invest": [
+     "US"
+    ],
+    "stages": [
+     "pre_seed",
+     "seed",
+     "series_a"
+    ],
+    "sectors_l1": [
+     "AI",
+     "Future of Work",
+     "Enterprise",
+     "Data",
+     "Devtools"
+    ],
+    "sectors_l2": [],
+    "check_min_usd": 25000,
+    "check_max_usd": 1000000,
+    "thesis": "Partners can unilaterally approve investments; the firm open-sources its operating manual and uses data-driven outreach that proactively identifies and emails hundreds of future founders.",
+    "background": "Bloomberg Beta is a venture capital fund with a single corporate backer (Bloomberg LP) where all profits go to Bloomberg Philanthropies, and any partner can unilaterally approve investments without needing committee consensus. The fund operates with radical transparency by open-sourcing their intern… (+157 chars)",
+    "thesis_points_count": 0,
+    "partners_count": 1,
+    "portfolio_count": 191,
+    "portfolio_with_description": 0,
+    "has_contact": {
+     "email": false,
+     "linkedin": true,
+     "twitter": true
+    },
+    "completeness_score": 100,
+    "richness_score": 37,
+    "missing_fields": [],
+    "quality_flags": [
+     "needs_thesis_enrichment",
+     "lead_investor"
+    ],
+    "scrape_status": null,
+    "scrape_status_reason": null,
+    "has_embedding": false,
+    "source": "vc_firms_list",
+    "from_vcsheet": true
+   }
+  ]
+ },
+ "matches": {
+  "full": {
+   "query": {
+    "mode": "deck",
+    "pitch_length": 985,
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dim": 3072,
+    "embedded_text": "Background:\nQurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.\n\nTeam: Solo founder Konstantin Kaiser, based in Los Angeles.\n\nTraction: In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.\n\nSectors: AI_ML, DevTools, SaaS\n\nSector focus: AI agents, productivity and the future of work, developer tools for non-developers, prosumer to B2B SaaS\n\nStages: pre_seed\n\nCheck size: $500.000\n\nHQ US"
+   },
+   "extracted": {
+    "stage": "pre_seed",
+    "ask_usd": 500000,
+    "hq_country": "US",
+    "geo_target": [],
+    "sectors_l1": [
+     "AI_ML",
+     "DevTools",
+     "SaaS"
+    ],
+    "sectors_l2": [
+     "AI agents",
+     "productivity and the future of work",
+     "developer tools for non-developers",
+     "prosumer to B2B SaaS"
+    ],
+    "product_summary": "Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.",
+    "team_summary": "Solo founder Konstantin Kaiser, based in Los Angeles.",
+    "traction_summary": "In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.",
+    "startup_theses": []
+   },
+   "extract_error": null,
+   "effective_filters": {
+    "stages": [
+     "pre_seed"
+    ],
+    "hq_country": "US",
+    "check_max_usd": 500000
+   },
+   "stats": {
+    "rows_scanned": 4378,
+    "rows_scored": 57,
+    "rows_missing_embedding": 4235,
+    "rows_wrong_model": 0,
+    "rows_filtered": 86
+   },
+   "score_distribution": {
+    "rank_1": 0.6794,
+    "rank_10": 0.655,
+    "rank_50": 0.5735,
+    "rank_100": null,
+    "median": 0.6291,
+    "lowest": 0.5322
+   },
+   "probes": [
+    {
+     "id": "47",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2315",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "135",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1925",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_zeropearl-vc",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1387",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "99",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_south-park-commons",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_weekend-fund",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_conviction",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "170",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_village-global",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2493",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_boost-capital-partners",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_wischoff-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1260",
+     "rank": null,
+     "excluded": "missing_embedding"
+    }
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "score": 0.6794,
+     "id": "2802",
+     "name": "Rei Tran",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "AI_ML",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "We’re a venture capital fund and startup platform, supporting B2B SaaS founders from early-stage to scale through pre-seed and seed funding, programming, fractional co-foundership, customer introductions, and a forum to connect with other founders.",
+     "background": "Forum Ventures is a fund, program, and community for founders building B2B tech startups. Since 2014, Acceleprise has been known as an accelerator for early-stage B2B SaaS startups. Fast forward to 2021, we’ve evolved way past the accelerator model and now support pre-seed founders in a myriad of ne… (+462 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 2,
+     "score": 0.6776,
+     "id": "2784",
+     "name": "Yash Rohera",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [
+      "NG",
+      "KE",
+      "IN"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech"
+     ],
+     "sectors_l2": [
+      "b2b saas",
+      "b2b fintech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Investing in pre-seed/seed B2B software in US & Canada.",
+     "background": "Pre-Seed & Seed VC focused on B2B tech in NA at Surface Ventures. · Partner @ Surface Ventures | Investing in pre-seed/seed B2B software in US & Canada.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 26,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 3,
+     "score": 0.6713,
+     "id": "2550",
+     "name": "Shashank Pradhan",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 0,
+     "check_max_usd": 25000,
+     "thesis": "Building things. Backing people. Staying curious.",
+     "background": "I'm a product leader with 12+ years of experience across B2B and B2C companies - managing multiple teams, owning strategy, and seeing ideas through from 0→1 and 1→10. I've worked at companies like Datadog, WeWork, and Chief, and I'm currently at Honeycomb where I focus on making Agentic observabilit… (+283 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 31,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 4,
+     "score": 0.6652,
+     "id": "506",
+     "name": "Expert Dojo",
+     "firm_name": "Expert Dojo",
+     "investor_type": "vc_firm",
+     "website": "https://expertdojo.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "AR",
+      "AU",
+      "AT",
+      "BY",
+      "BE",
+      "BR",
+      "CA",
+      "CL",
+      "CN",
+      "CO",
+      "FR",
+      "US",
+      "FI",
+      "IN",
+      "NL",
+      "NG",
+      "JP",
+      "IT",
+      "IL",
+      "NZ",
+      "GB",
+      "ZA",
+      "NO",
+      "PE",
+      "SE",
+      "MX",
+      "RU",
+      "KR",
+      "PT"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "DeepTech",
+      "Hardware"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 50000,
+     "check_max_usd": 100000,
+     "thesis": "We invest globally in preseed companies trying to scale quickly.   Expert DOJO is the most active international early-stage startup accelerator in Southern California. We invest $100,000 in each of our startups and help them get traction and scale faster than they could ever do by themselves.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 35,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 5,
+     "score": 0.6615,
+     "id": "2879",
+     "name": "Katie Tyler",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "SaaS"
+     ],
+     "sectors_l2": [
+      "future of work",
+      "fintech",
+      "b2b saas",
+      "cpg"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "thesis",
+      "geo"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "dead_site",
+     "scrape_status_reason": "errors + empty",
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 6,
+     "score": 0.6614,
+     "id": "2703",
+     "name": "Michelle Drucker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech",
+      "DevTools",
+      "AI_ML",
+      "Cybersecurity"
+     ],
+     "sectors_l2": [
+      "Saas",
+      "fintech",
+      "data",
+      "AI",
+      "Cybersecurity",
+      "Big Data",
+      "Games & Gaming",
+      "eSports"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Sector-agnostic angel investor focused on SaaS, fintech, data, AI, and cybersecurity.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 7,
+     "score": 0.6579,
+     "id": "965",
+     "name": "Comet Labs",
+     "firm_name": "Comet Labs",
+     "investor_type": "vc_firm",
+     "website": "https://cometlabs.io/team",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "CN"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential.",
+     "background": "We're founders, investors, and advocates driving the AI ecosystem forward. We’re a venture capital fund, founded in 2015. We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humani… (+76 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 8,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries",
+      "AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 8,
+     "score": 0.6576,
+     "id": "2662",
+     "name": "Ben Broad",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "PropTech",
+      "FinTech",
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "architectural services",
+      "hospitality",
+      "lodging",
+      "real estate",
+      "climate",
+      "future-of-work"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 25000,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 26,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 9,
+     "score": 0.6573,
+     "id": "vcsheet_186-ventures",
+     "name": "186 Ventures",
+     "firm_name": "186 Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.186ventures.com/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "Fintech",
+      "AI",
+      "Web3 / Crypto",
+      "Future of Work"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Early-stage technology investors focusing on agile teams working on disruptive problems.",
+     "background": "186 Ventures is an early-stage technology investor that focuses on agile teams working on disruptive problems. The firm is led by operators who combine founder know-how and operational integrity with a huge vision and a willingness to bet on earth-shattering companies. They provide hands-on support … (+269 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 3,
+     "portfolio_count": 29,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 24,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vcsheet",
+     "from_vcsheet": true,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "Flagler",
+      "Sourgum",
+      "Asha Health",
+      "Vodera",
+      "Fallyx",
+      "Mythica",
+      "Beluga",
+      "Causal"
+     ]
+    },
+    {
+     "rank": 10,
+     "score": 0.655,
+     "id": "2746",
+     "name": "Ariana Thacker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": "https://conscience.vc/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "Consumer",
+      "BioTech",
+      "DeepTech",
+      "HealthTech",
+      "AgTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 250000,
+     "check_max_usd": 250000,
+     "thesis": "Solo-GP fund investing in science-led consumer products using a \"12+ months to replicate\" technical defensibility test, with ~80% of its portfolio led by underrepresented founders. Targets the intersection of consumer and science in health, climate, and life-quality categories.",
+     "background": "Solo-GP led by chemical engineer Ariana Thacker, investing in consumer-facing science companies (health, climate, life-quality) using a 12+ months-to-replicate defensibility test; ~80% portfolio led by underrepresented founders.",
+     "thesis_points_count": 4,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Solo-GP fund run by chemical engineer Ariana Thacker",
+      "Invests in science-led consumer products using a \"12+ months to replicate\" technical defensibility test",
+      "~80% of portfolio led by underrepresented founders",
+      "Focuses on consumer-facing applications in health, climate, and life-quality categories"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 11,
+     "score": 0.6547,
+     "id": "2801",
+     "name": "Justin Tsang",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Consumer",
+      "FinTech",
+      "Hardware",
+      "Robotics"
+     ],
+     "sectors_l2": [
+      "consumer",
+      "fintech",
+      "hardware",
+      "robotics",
+      "cpg/d2c"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Seven Seas Partners is a venture capital firm that primarily invests in Seed rounds in United States-based startups across a wide range of sectors from High Tech to Enterprise Applications and Consumer.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 12,
+     "score": 0.6522,
+     "id": "2624",
+     "name": "Mark Friday",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [
+      "agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Previously an electrical engineer, I now invest in early stage startups.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 18,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 13,
+     "score": 0.6521,
+     "id": "2616",
+     "name": "Shawn Cheng",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Crypto_Web3",
+      "Consumer",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "Blockchain",
+      "Crypto",
+      "Consumer",
+      "Frontier Tech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Consensys Mesh invests across web3, supporting founders and builders at every stage through investments and its Tachyon accelerator program.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 14,
+     "score": 0.65,
+     "id": "2904",
+     "name": "Olga Yermolenko",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "HealthTech",
+      "EdTech",
+      "FinTech",
+      "PropTech",
+      "DeepTech",
+      "ClimateTech"
+     ],
+     "sectors_l2": [
+      "healthcare",
+      "education",
+      "fintech",
+      "proptech",
+      "deeptech",
+      "sustainability",
+      "impact investing"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "I focus on sourcing and diligencing attractive opportunities for family offices, with a particular emphasis on impact investing in climate tech, sustainability, and deep tech. I am a partner in Portfolia's Green & Sustainability Fund, investing in sustainable startups across energy, real estate, mob… (+128 chars)",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 15,
+     "score": 0.6475,
+     "id": "2844",
+     "name": "David Yakobovitch",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "AI_ML",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "David Yakobovitch is General Partner at DataPower Capital (DPC), a firm that brings together operators, investors, and domain experts working across applied AI, infrastructure, and deep technology. He has built a career in All Things Data, having worked for 5 venture-backed startups from Seed throug… (+183 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 18,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 16,
+     "score": 0.6474,
+     "id": "2638",
+     "name": "Matt Knight",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed"
+     ],
+     "sectors_l1": [
+      "PropTech"
+     ],
+     "sectors_l2": [
+      "B2B software and hardware",
+      "PropTech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "PropTech Angel Group invests in the most dynamic PropTech Pre-Seed companies.",
+     "background": "PropTech Angel Group is a community of CRE professionals, PropTech CEOs, and Strategic Investors all focused on investing in the most dynamic PropTech Pre-Seed. He is the founder and owner of the largest angel group in the world focused exclusively on technology in real estate and apartments, the Pr… (+19 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Invests exclusively in PropTech Pre-Seed companies",
+      "Largest angel group focused on technology in real estate and apartments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 17,
+     "score": 0.6433,
+     "id": "175",
+     "name": "Shadow Ventures",
+     "firm_name": "Shadow Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://shadow.vc",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world.",
+     "background": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world. · Even in an industry with $300 trillion in assets and a vast a… (+437 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 20,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 18,
+     "score": 0.638,
+     "id": "2798",
+     "name": "David Teten",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": "https://foundersnextmove.com/",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "EdTech"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "salestech",
+      "edtech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "thesis",
+      "geo"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 19,
+     "score": 0.6374,
+     "id": "2574",
+     "name": "Thomas Sparico",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "PropTech",
+      "Consumer",
+      "Marketplace",
+      "FinTech",
+      "SaaS",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "Lodging/Hospitality",
+      "Travel",
+      "Insurance",
+      "Real Estate/PropTech",
+      "E-commerce",
+      "Logistics",
+      "Marketplaces",
+      "Enterprise"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 750000,
+     "thesis": "If you're building something interesting, I want to speak to you!",
+     "background": "Thomas Sparico is a former CEO and VC who currently serves as Managing Partner at Brand New Matter. He is based in New York, New York and focuses on early-stage investments across multiple sectors including hospitality, travel, insurance, real estate/proptech, e-commerce, logistics, marketplaces, en… (+200 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 5,
+     "portfolio_count": 8,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 48,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "Playground Network",
+      "Qonsent",
+      "lynQ",
+      "Futurestay",
+      "VenueBook",
+      "Wavesense.io",
+      "Bizly",
+      "Trym"
+     ]
+    },
+    {
+     "rank": 20,
+     "score": 0.6371,
+     "id": "2812",
+     "name": "Connie Deng",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "EdTech",
+      "HealthTech"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "edtech",
+      "digital health",
+      "future of work"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Emerson Collective invests in entrepreneurs and innovators driven by purpose and a sense of possibility, working to create a world of opportunity. It uses a range of tools and strategies to increase opportunity so that every person can make the most of their life. The organization invests in entrepr… (+110 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 25,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 21,
+     "score": 0.6368,
+     "id": "1863",
+     "name": "Allison Wood Ventures",
+     "firm_name": "Allison Wood Ventures",
+     "investor_type": "cvc",
+     "website": "http://allisonwoodventures.com",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Marketplace",
+      "Consumer",
+      "SaaS",
+      "AI_ML",
+      "Logistics",
+      "HealthTech",
+      "PropTech",
+      "EdTech",
+      "FinTech",
+      "Hardware",
+      "Other"
+     ],
+     "sectors_l2": [
+      "Local Personal Chefs",
+      "Automated, Scalable media content analysis on Cloud",
+      "NEMT dispatching and scheduling",
+      "Property management",
+      "Digital Manipulatives",
+      "International payments",
+      "Time-saving tool for paint contractors"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "A global investment company built on a culture of vision and value creation.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 7,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "geo"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment",
+      "missing_country"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "CookinGenie",
+      "Venera",
+      "Tobi Cloud",
+      "Innago",
+      "BrainingCamp",
+      "Paykii",
+      "Stak Rack"
+     ]
+    },
+    {
+     "rank": 22,
+     "score": 0.6358,
+     "id": "2845",
+     "name": "Steven Rosenblatt",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "ClimateTech",
+      "EdTech"
+     ],
+     "sectors_l2": [
+      "generalist with focus on future of work",
+      "digital heath",
+      "climate",
+      "education",
+      "financial access"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Oceans is a seed-stage VC based in New York City leading pre-seed & seed rounds.",
+     "background": "Steven Rosenblatt is Co-Founder and General Partner at Oceans Ventures. With more than 20 years of experience, he previously served as president of Foursquare. Oceans Ventures is a seed-stage VC firm based in New York City that leads pre-seed and seed rounds. The firm was founded by experienced part… (+88 chars)",
+     "thesis_points_count": 3,
+     "partners_count": 3,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Leads pre-seed and seed rounds",
+      "Based in New York City",
+      "Focuses on seed-stage investments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 23,
+     "score": 0.6333,
+     "id": "2753",
+     "name": "Simeon Iheagwam",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "FinTech",
+      "AI_ML"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "AI/machine learning"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "NOEMIS Ventures is a venture capital fund investing and partnering with early stage companies to empower and pursue growth.",
+     "background": "Simeon Iheagwam is the Founder and Managing Partner of NOEMIS Ventures, where he leads all aspects of investment strategy and fund management. NOEMIS Ventures is a venture capital fund investing and partnering with early stage companies to empower and pursue growth. Iheagwam is the founder and manag… (+114 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 30,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 24,
+     "score": 0.6317,
+     "id": "2604",
+     "name": "Dimitri Boguslavsky",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [
+      "sector agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 8,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 25,
+     "score": 0.631,
+     "id": "1309",
+     "name": "Invesco",
+     "firm_name": "Invesco",
+     "investor_type": "vc_firm",
+     "website": "https://www.invesco.fr/fr",
+     "hq_country": "US",
+     "countries_invest": [
+      "CA",
+      "IL",
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 8,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 26,
+     "score": 0.6307,
+     "id": "2670",
+     "name": "Kate Brodock",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Kate Brodock is Founding Partner of W Fund, a VC investing in underrepresented-led tech start ups and CEO of Women 2.0, a global ecosystem focused on gender. Kate is CEO of SWITCH and General Partner at the W Fund, a venture capital firm investing into women and underrepresented-led tech startups.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 10,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 27,
+     "score": 0.6302,
+     "id": "12",
+     "name": "RevTech Ventures",
+     "firm_name": "RevTech Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://revtechventures.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "CA"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a",
+      "series_b"
+     ],
+     "sectors_l1": [
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "Retail Technology"
+     ],
+     "check_min_usd": 100000,
+     "check_max_usd": null,
+     "thesis": "We invest in founders who are innovating ways for brands and retailers to better serve their customers.",
+     "background": "RevTech Ventures is a Dallas-based venture capital firm investing in early-stage retail technology. As thesis-driven investors, we currently focus on companies building cutting-edge technologies and concepts that will drastically transform the future of retail. We believe in the sharing of relevant … (+263 chars)",
+     "thesis_points_count": 5,
+     "partners_count": 4,
+     "portfolio_count": 2,
+     "portfolio_with_description": 2,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 73,
+     "missing_fields": [],
+     "quality_flags": [
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "We invest in founders who are innovating ways for brands and retailers to better serve their customers.",
+      "We lead or follow at the Pre-Seed and Seed Stage – usually as one of the first institutional investors.",
+      "We participate in Series A & B, but typically do not lead.",
+      "We believe that diversity drives the most capital-efficient, high-growth outcomes.",
+      "Our initial check size averages $100K at pre-seed and seed stage and larger for initial checks at later stages."
+     ],
+     "portfolio_preview": [
+      "Cooklist — A personal nutrition and grocery service that is on a mission to make groceries healthy and automatic for everyone.",
+      "Tastry — A sensory sciences company that uses advanced chemistry, machine learning, and artificial intelligence to match consumer… (+29 chars)"
+     ]
+    },
+    {
+     "rank": 28,
+     "score": 0.6299,
+     "id": "2314",
+     "name": "TechSquare Labs",
+     "firm_name": "TechSquare Labs",
+     "investor_type": "unknown",
+     "website": "https://techsquare.co",
+     "hq_country": null,
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 40,
+     "richness_score": 4,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 29,
+     "score": 0.6291,
+     "id": "2890",
+     "name": "Evan Hendrick",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "HealthTech",
+      "SaaS",
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "healthtech",
+      "saas",
+      "consumer"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 10000000,
+     "thesis": null,
+     "background": "Evan Hendrick is a Principal at AAF Management Ltd., an early-stage venture capital firm based in Washington, DC. He focuses on deal sourcing, research, and due diligence across all technology-driven sectors and assists with fund-to-fund processes.",
+     "thesis_points_count": 2,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 46,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Focuses on deal sourcing, research, and due diligence across all technology-driven sectors",
+      "Assists with fund-to-fund processes"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 30,
+     "score": 0.6275,
+     "id": "407",
+     "name": "Van Wickle Ventures",
+     "firm_name": "Van Wickle Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.vanwickleventures.com",
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 25000,
+     "check_max_usd": 50000,
+     "thesis": "We're a student-run venture fund investing across all stages in Brown-affiliated companies. Van Wickle Ventures's mission is to support entrepreneurs on College Hill and beyond while democratizing VC education. Inspired by the characteristically Brown spirit of innovation, VWV backs the university’s… (+51 chars)",
+     "background": "We're a student-run venture fund investing across all stages in Brown-affiliated companies. Van Wickle Ventures's mission is to support entrepreneurs on College Hill and beyond while democratizing VC education. Inspired by the characteristically Brown spirit of innovation, VWV backs the university’s… (+174 chars)",
+     "thesis_points_count": 4,
+     "partners_count": 2,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 41,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Student-run venture fund investing across all stages in Brown-affiliated companies",
+      "Supports entrepreneurs on College Hill and beyond while democratizing VC education",
+      "Backs the university’s most groundbreaking students, faculty, and alumni",
+      "Provides students with invaluable venture experience and jumpstarts connections with premier founders"
+     ],
+     "portfolio_preview": []
+    }
+   ]
+  },
+  "full_150k_to_500k": {
+   "query": {
+    "mode": "deck",
+    "pitch_length": 988,
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dim": 3072,
+    "embedded_text": "Background:\nQurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.\n\nTeam: Solo founder Konstantin Kaiser, based in Los Angeles.\n\nTraction: In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.\n\nSectors: AI_ML, DevTools, SaaS\n\nSector focus: AI agents, productivity and the future of work, developer tools for non-developers, prosumer to B2B SaaS\n\nStages: pre_seed\n\nHQ US"
+   },
+   "extracted": {
+    "stage": "pre_seed",
+    "ask_usd": null,
+    "hq_country": "US",
+    "geo_target": [],
+    "sectors_l1": [
+     "AI_ML",
+     "DevTools",
+     "SaaS"
+    ],
+    "sectors_l2": [
+     "AI agents",
+     "productivity and the future of work",
+     "developer tools for non-developers",
+     "prosumer to B2B SaaS"
+    ],
+    "product_summary": "Qurio is an AI canvas desktop workspace (Electron, Windows and macOS) for knowledge workers and non-engineers. It puts email, calendar, Slack, documents, a browser and terminals side by side on one canvas, keeps track of context across those apps, and turns it into daily briefs and tasks. Non-engineers can also steer coding agents like Claude Code from it: they build their own app windows and ship code changes without ever touching a terminal.",
+    "team_summary": "Solo founder Konstantin Kaiser, based in Los Angeles.",
+    "traction_summary": "In beta with early testers, and a signed letter of intent with the design studio Studio Hakuna for a pilot that onboards their design engineers, with a path to paid.",
+    "startup_theses": []
+   },
+   "extract_error": null,
+   "effective_filters": {
+    "stages": [
+     "pre_seed"
+    ],
+    "hq_country": "US"
+   },
+   "stats": {
+    "rows_scanned": 4378,
+    "rows_scored": 58,
+    "rows_missing_embedding": 4235,
+    "rows_wrong_model": 0,
+    "rows_filtered": 85
+   },
+   "score_distribution": {
+    "rank_1": 0.6625,
+    "rank_10": 0.6376,
+    "rank_50": 0.5673,
+    "rank_100": null,
+    "median": 0.6068,
+    "lowest": 0.5332
+   },
+   "probes": [
+    {
+     "id": "47",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2315",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "135",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1925",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_zeropearl-vc",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1387",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "99",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_south-park-commons",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_weekend-fund",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_conviction",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "170",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_village-global",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2493",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_boost-capital-partners",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_wischoff-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1260",
+     "rank": null,
+     "excluded": "missing_embedding"
+    }
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "score": 0.6625,
+     "id": "2802",
+     "name": "Rei Tran",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "AI_ML",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "We’re a venture capital fund and startup platform, supporting B2B SaaS founders from early-stage to scale through pre-seed and seed funding, programming, fractional co-foundership, customer introductions, and a forum to connect with other founders.",
+     "background": "Forum Ventures is a fund, program, and community for founders building B2B tech startups. Since 2014, Acceleprise has been known as an accelerator for early-stage B2B SaaS startups. Fast forward to 2021, we’ve evolved way past the accelerator model and now support pre-seed founders in a myriad of ne… (+462 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 2,
+     "score": 0.6558,
+     "id": "2784",
+     "name": "Yash Rohera",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [
+      "NG",
+      "KE",
+      "IN"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech"
+     ],
+     "sectors_l2": [
+      "b2b saas",
+      "b2b fintech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Investing in pre-seed/seed B2B software in US & Canada.",
+     "background": "Pre-Seed & Seed VC focused on B2B tech in NA at Surface Ventures. · Partner @ Surface Ventures | Investing in pre-seed/seed B2B software in US & Canada.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 26,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 3,
+     "score": 0.6521,
+     "id": "2550",
+     "name": "Shashank Pradhan",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 0,
+     "check_max_usd": 25000,
+     "thesis": "Building things. Backing people. Staying curious.",
+     "background": "I'm a product leader with 12+ years of experience across B2B and B2C companies - managing multiple teams, owning strategy, and seeing ideas through from 0→1 and 1→10. I've worked at companies like Datadog, WeWork, and Chief, and I'm currently at Honeycomb where I focus on making Agentic observabilit… (+283 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 31,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 4,
+     "score": 0.6504,
+     "id": "965",
+     "name": "Comet Labs",
+     "firm_name": "Comet Labs",
+     "investor_type": "vc_firm",
+     "website": "https://cometlabs.io/team",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "CN"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential.",
+     "background": "We're founders, investors, and advocates driving the AI ecosystem forward. We’re a venture capital fund, founded in 2015. We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humani… (+76 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 8,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries",
+      "AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 5,
+     "score": 0.6472,
+     "id": "vcsheet_186-ventures",
+     "name": "186 Ventures",
+     "firm_name": "186 Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.186ventures.com/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "Fintech",
+      "AI",
+      "Web3 / Crypto",
+      "Future of Work"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Early-stage technology investors focusing on agile teams working on disruptive problems.",
+     "background": "186 Ventures is an early-stage technology investor that focuses on agile teams working on disruptive problems. The firm is led by operators who combine founder know-how and operational integrity with a huge vision and a willingness to bet on earth-shattering companies. They provide hands-on support … (+269 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 3,
+     "portfolio_count": 29,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 24,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vcsheet",
+     "from_vcsheet": true,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "Flagler",
+      "Sourgum",
+      "Asha Health",
+      "Vodera",
+      "Fallyx",
+      "Mythica",
+      "Beluga",
+      "Causal"
+     ]
+    },
+    {
+     "rank": 6,
+     "score": 0.6445,
+     "id": "506",
+     "name": "Expert Dojo",
+     "firm_name": "Expert Dojo",
+     "investor_type": "vc_firm",
+     "website": "https://expertdojo.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "AR",
+      "AU",
+      "AT",
+      "BY",
+      "BE",
+      "BR",
+      "CA",
+      "CL",
+      "CN",
+      "CO",
+      "FR",
+      "US",
+      "FI",
+      "IN",
+      "NL",
+      "NG",
+      "JP",
+      "IT",
+      "IL",
+      "NZ",
+      "GB",
+      "ZA",
+      "NO",
+      "PE",
+      "SE",
+      "MX",
+      "RU",
+      "KR",
+      "PT"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "DeepTech",
+      "Hardware"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 50000,
+     "check_max_usd": 100000,
+     "thesis": "We invest globally in preseed companies trying to scale quickly.   Expert DOJO is the most active international early-stage startup accelerator in Southern California. We invest $100,000 in each of our startups and help them get traction and scale faster than they could ever do by themselves.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 35,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 7,
+     "score": 0.6408,
+     "id": "2703",
+     "name": "Michelle Drucker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech",
+      "DevTools",
+      "AI_ML",
+      "Cybersecurity"
+     ],
+     "sectors_l2": [
+      "Saas",
+      "fintech",
+      "data",
+      "AI",
+      "Cybersecurity",
+      "Big Data",
+      "Games & Gaming",
+      "eSports"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Sector-agnostic angel investor focused on SaaS, fintech, data, AI, and cybersecurity.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 8,
+     "score": 0.6403,
+     "id": "2879",
+     "name": "Katie Tyler",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "SaaS"
+     ],
+     "sectors_l2": [
+      "future of work",
+      "fintech",
+      "b2b saas",
+      "cpg"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "thesis",
+      "geo"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "dead_site",
+     "scrape_status_reason": "errors + empty",
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 9,
+     "score": 0.6382,
+     "id": "175",
+     "name": "Shadow Ventures",
+     "firm_name": "Shadow Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://shadow.vc",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world.",
+     "background": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world. · Even in an industry with $300 trillion in assets and a vast a… (+437 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 20,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 10,
+     "score": 0.6376,
+     "id": "2662",
+     "name": "Ben Broad",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "PropTech",
+      "FinTech",
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "architectural services",
+      "hospitality",
+      "lodging",
+      "real estate",
+      "climate",
+      "future-of-work"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 25000,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 26,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 11,
+     "score": 0.6368,
+     "id": "2746",
+     "name": "Ariana Thacker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": "https://conscience.vc/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "Consumer",
+      "BioTech",
+      "DeepTech",
+      "HealthTech",
+      "AgTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 250000,
+     "check_max_usd": 250000,
+     "thesis": "Solo-GP fund investing in science-led consumer products using a \"12+ months to replicate\" technical defensibility test, with ~80% of its portfolio led by underrepresented founders. Targets the intersection of consumer and science in health, climate, and life-quality categories.",
+     "background": "Solo-GP led by chemical engineer Ariana Thacker, investing in consumer-facing science companies (health, climate, life-quality) using a 12+ months-to-replicate defensibility test; ~80% portfolio led by underrepresented founders.",
+     "thesis_points_count": 4,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Solo-GP fund run by chemical engineer Ariana Thacker",
+      "Invests in science-led consumer products using a \"12+ months to replicate\" technical defensibility test",
+      "~80% of portfolio led by underrepresented founders",
+      "Focuses on consumer-facing applications in health, climate, and life-quality categories"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 12,
+     "score": 0.6311,
+     "id": "2616",
+     "name": "Shawn Cheng",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Crypto_Web3",
+      "Consumer",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "Blockchain",
+      "Crypto",
+      "Consumer",
+      "Frontier Tech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Consensys Mesh invests across web3, supporting founders and builders at every stage through investments and its Tachyon accelerator program.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 13,
+     "score": 0.631,
+     "id": "1863",
+     "name": "Allison Wood Ventures",
+     "firm_name": "Allison Wood Ventures",
+     "investor_type": "cvc",
+     "website": "http://allisonwoodventures.com",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Marketplace",
+      "Consumer",
+      "SaaS",
+      "AI_ML",
+      "Logistics",
+      "HealthTech",
+      "PropTech",
+      "EdTech",
+      "FinTech",
+      "Hardware",
+      "Other"
+     ],
+     "sectors_l2": [
+      "Local Personal Chefs",
+      "Automated, Scalable media content analysis on Cloud",
+      "NEMT dispatching and scheduling",
+      "Property management",
+      "Digital Manipulatives",
+      "International payments",
+      "Time-saving tool for paint contractors"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "A global investment company built on a culture of vision and value creation.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 7,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "geo"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment",
+      "missing_country"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "CookinGenie",
+      "Venera",
+      "Tobi Cloud",
+      "Innago",
+      "BrainingCamp",
+      "Paykii",
+      "Stak Rack"
+     ]
+    },
+    {
+     "rank": 14,
+     "score": 0.6295,
+     "id": "2801",
+     "name": "Justin Tsang",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Consumer",
+      "FinTech",
+      "Hardware",
+      "Robotics"
+     ],
+     "sectors_l2": [
+      "consumer",
+      "fintech",
+      "hardware",
+      "robotics",
+      "cpg/d2c"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Seven Seas Partners is a venture capital firm that primarily invests in Seed rounds in United States-based startups across a wide range of sectors from High Tech to Enterprise Applications and Consumer.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 15,
+     "score": 0.6264,
+     "id": "2904",
+     "name": "Olga Yermolenko",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "HealthTech",
+      "EdTech",
+      "FinTech",
+      "PropTech",
+      "DeepTech",
+      "ClimateTech"
+     ],
+     "sectors_l2": [
+      "healthcare",
+      "education",
+      "fintech",
+      "proptech",
+      "deeptech",
+      "sustainability",
+      "impact investing"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "I focus on sourcing and diligencing attractive opportunities for family offices, with a particular emphasis on impact investing in climate tech, sustainability, and deep tech. I am a partner in Portfolia's Green & Sustainability Fund, investing in sustainable startups across energy, real estate, mob… (+128 chars)",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 16,
+     "score": 0.6264,
+     "id": "2638",
+     "name": "Matt Knight",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed"
+     ],
+     "sectors_l1": [
+      "PropTech"
+     ],
+     "sectors_l2": [
+      "B2B software and hardware",
+      "PropTech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "PropTech Angel Group invests in the most dynamic PropTech Pre-Seed companies.",
+     "background": "PropTech Angel Group is a community of CRE professionals, PropTech CEOs, and Strategic Investors all focused on investing in the most dynamic PropTech Pre-Seed. He is the founder and owner of the largest angel group in the world focused exclusively on technology in real estate and apartments, the Pr… (+19 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Invests exclusively in PropTech Pre-Seed companies",
+      "Largest angel group focused on technology in real estate and apartments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 17,
+     "score": 0.6241,
+     "id": "2314",
+     "name": "TechSquare Labs",
+     "firm_name": "TechSquare Labs",
+     "investor_type": "unknown",
+     "website": "https://techsquare.co",
+     "hq_country": null,
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 40,
+     "richness_score": 4,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 18,
+     "score": 0.6226,
+     "id": "2624",
+     "name": "Mark Friday",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [
+      "agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Previously an electrical engineer, I now invest in early stage startups.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 18,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 19,
+     "score": 0.6218,
+     "id": "2844",
+     "name": "David Yakobovitch",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "AI_ML",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "David Yakobovitch is General Partner at DataPower Capital (DPC), a firm that brings together operators, investors, and domain experts working across applied AI, infrastructure, and deep technology. He has built a career in All Things Data, having worked for 5 venture-backed startups from Seed throug… (+183 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 18,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 20,
+     "score": 0.6199,
+     "id": "2845",
+     "name": "Steven Rosenblatt",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "ClimateTech",
+      "EdTech"
+     ],
+     "sectors_l2": [
+      "generalist with focus on future of work",
+      "digital heath",
+      "climate",
+      "education",
+      "financial access"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Oceans is a seed-stage VC based in New York City leading pre-seed & seed rounds.",
+     "background": "Steven Rosenblatt is Co-Founder and General Partner at Oceans Ventures. With more than 20 years of experience, he previously served as president of Foursquare. Oceans Ventures is a seed-stage VC firm based in New York City that leads pre-seed and seed rounds. The firm was founded by experienced part… (+88 chars)",
+     "thesis_points_count": 3,
+     "partners_count": 3,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Leads pre-seed and seed rounds",
+      "Based in New York City",
+      "Focuses on seed-stage investments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 21,
+     "score": 0.6191,
+     "id": "1309",
+     "name": "Invesco",
+     "firm_name": "Invesco",
+     "investor_type": "vc_firm",
+     "website": "https://www.invesco.fr/fr",
+     "hq_country": "US",
+     "countries_invest": [
+      "CA",
+      "IL",
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 8,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 22,
+     "score": 0.6189,
+     "id": "2812",
+     "name": "Connie Deng",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "EdTech",
+      "HealthTech"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "edtech",
+      "digital health",
+      "future of work"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Emerson Collective invests in entrepreneurs and innovators driven by purpose and a sense of possibility, working to create a world of opportunity. It uses a range of tools and strategies to increase opportunity so that every person can make the most of their life. The organization invests in entrepr… (+110 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 25,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 23,
+     "score": 0.6188,
+     "id": "2574",
+     "name": "Thomas Sparico",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "PropTech",
+      "Consumer",
+      "Marketplace",
+      "FinTech",
+      "SaaS",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "Lodging/Hospitality",
+      "Travel",
+      "Insurance",
+      "Real Estate/PropTech",
+      "E-commerce",
+      "Logistics",
+      "Marketplaces",
+      "Enterprise"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 750000,
+     "thesis": "If you're building something interesting, I want to speak to you!",
+     "background": "Thomas Sparico is a former CEO and VC who currently serves as Managing Partner at Brand New Matter. He is based in New York, New York and focuses on early-stage investments across multiple sectors including hospitality, travel, insurance, real estate/proptech, e-commerce, logistics, marketplaces, en… (+200 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 5,
+     "portfolio_count": 8,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 48,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "Playground Network",
+      "Qonsent",
+      "lynQ",
+      "Futurestay",
+      "VenueBook",
+      "Wavesense.io",
+      "Bizly",
+      "Trym"
+     ]
+    },
+    {
+     "rank": 24,
+     "score": 0.6164,
+     "id": "2753",
+     "name": "Simeon Iheagwam",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "FinTech",
+      "AI_ML"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "AI/machine learning"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "NOEMIS Ventures is a venture capital fund investing and partnering with early stage companies to empower and pursue growth.",
+     "background": "Simeon Iheagwam is the Founder and Managing Partner of NOEMIS Ventures, where he leads all aspects of investment strategy and fund management. NOEMIS Ventures is a venture capital fund investing and partnering with early stage companies to empower and pursue growth. Iheagwam is the founder and manag… (+114 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 30,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 25,
+     "score": 0.616,
+     "id": "610",
+     "name": "Innovation Works",
+     "firm_name": "Innovation Works",
+     "investor_type": "vc_firm",
+     "website": "https://www.innovationworks.org",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "IL",
+      "CA"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "DeepTech",
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Innovation Works is one of the most active early-stage investors in the country. We help tech entrepreneurs go further faster with our unique combination of capital and a continuum of resources tailored to each startup’s needs, led by experienced entrepreneurs.",
+     "background": "Innovation Works is one of the most active early-stage investors in the country. We help tech entrepreneurs go further faster with our unique combination of capital and a continuum of resources tailored to each startup’s needs, led by experienced entrepreneurs. We’ve been nurturing the region’s tech… (+279 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 26,
+     "score": 0.6136,
+     "id": "2798",
+     "name": "David Teten",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": "https://foundersnextmove.com/",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "EdTech"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "salestech",
+      "edtech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "thesis",
+      "geo"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 27,
+     "score": 0.6109,
+     "id": "2890",
+     "name": "Evan Hendrick",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "FinTech",
+      "HealthTech",
+      "SaaS",
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "healthtech",
+      "saas",
+      "consumer"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 10000000,
+     "thesis": null,
+     "background": "Evan Hendrick is a Principal at AAF Management Ltd., an early-stage venture capital firm based in Washington, DC. He focuses on deal sourcing, research, and due diligence across all technology-driven sectors and assists with fund-to-fund processes.",
+     "thesis_points_count": 2,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 46,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Focuses on deal sourcing, research, and due diligence across all technology-driven sectors",
+      "Assists with fund-to-fund processes"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 28,
+     "score": 0.6088,
+     "id": "817",
+     "name": "Rivas Capital",
+     "firm_name": "Rivas Capital",
+     "investor_type": "family_office",
+     "website": "http://www.rivascap.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "breakthrough technology businesses"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Rivas Capital is a private investment firm focused on long-term principal investments in breakthrough technology businesses, supporting entrepreneurs with patient capital and partnership.",
+     "background": "Rivas Capital LLC is a private investment firm focused on long-term principal investments in breakthrough technology businesses. We support entrepreneurs with patient capital and offer partnership built on a profound respect for the dedication and passion it takes to build a business.",
+     "thesis_points_count": 3,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 42,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "focused on long-term principal investments in breakthrough technology businesses",
+      "supports entrepreneurs with patient capital",
+      "offers partnership built on respect for dedication and passion to build a business"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 29,
+     "score": 0.607,
+     "id": "2187",
+     "name": "TEC Ventures",
+     "firm_name": "TEC Ventures",
+     "investor_type": "unknown",
+     "website": "http://www.tec.vc",
+     "hq_country": null,
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 40,
+     "richness_score": 4,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 30,
+     "score": 0.6068,
+     "id": "531",
+     "name": "Axilor Ventures",
+     "firm_name": "Axilor Ventures",
+     "investor_type": "vc_firm",
+     "website": "http://axilor.com",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "HealthTech",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "Enterprise SaaS",
+      "Healthcare",
+      "Supply Chain",
+      "Manufacturing"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Founded by some of the most respected entrepreneurs, Axilor helps early stage startups succeed. At Axilor, we go over and beyond to help our companies view us as partners who help create category leading start-ups. Axilor has 2 funds, ATF 1 & ATF 2, and has backed 60+ portfolio companies including 7… (+38 chars)",
+     "thesis_points_count": 3,
+     "partners_count": 0,
+     "portfolio_count": 3,
+     "portfolio_with_description": 3,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 45,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Helps early stage startups succeed",
+      "Views portfolio companies as partners to create category leading start-ups",
+      "Focuses on high-impact, research-oriented, IP-led ideas"
+     ],
+     "portfolio_preview": [
+      "Medfin — Online platform for listing medical procedures, hospitals and clinics",
+      "Capgrid — Integrated one stop platform for supply of precision components focused on Automotive and Industrial manufacturing",
+      "SwitchOn — Cloud-based vision inspection system for the manufacturing sector"
+     ]
+    }
+   ]
+  },
+  "short": {
+   "query": {
+    "mode": "fast",
+    "pitch_length": 83,
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dim": 3072,
+    "embedded_text": "AI workspace where non-engineers steer coding agents like Claude Code; pre-seed; LA"
+   },
+   "extracted": null,
+   "extract_error": null,
+   "effective_filters": {},
+   "stats": {
+    "rows_scanned": 4378,
+    "rows_scored": 143,
+    "rows_missing_embedding": 4235,
+    "rows_wrong_model": 0,
+    "rows_filtered": 0
+   },
+   "score_distribution": {
+    "rank_1": 0.621,
+    "rank_10": 0.5973,
+    "rank_50": 0.5709,
+    "rank_100": 0.5509,
+    "median": 0.5616,
+    "lowest": 0.4909
+   },
+   "probes": [
+    {
+     "id": "47",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2315",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "135",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1925",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_zeropearl-vc",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1387",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "99",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_south-park-commons",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_weekend-fund",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_conviction",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "170",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_abstract",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_village-global",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "2493",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_boost-capital-partners",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "vcsheet_wischoff-ventures",
+     "rank": null,
+     "excluded": "missing_embedding"
+    },
+    {
+     "id": "1260",
+     "rank": null,
+     "excluded": "missing_embedding"
+    }
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "score": 0.621,
+     "id": "2802",
+     "name": "Rei Tran",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "AI_ML",
+      "Logistics"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "We’re a venture capital fund and startup platform, supporting B2B SaaS founders from early-stage to scale through pre-seed and seed funding, programming, fractional co-foundership, customer introductions, and a forum to connect with other founders.",
+     "background": "Forum Ventures is a fund, program, and community for founders building B2B tech startups. Since 2014, Acceleprise has been known as an accelerator for early-stage B2B SaaS startups. Fast forward to 2021, we’ve evolved way past the accelerator model and now support pre-seed founders in a myriad of ne… (+462 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 2,
+     "score": 0.6209,
+     "id": "965",
+     "name": "Comet Labs",
+     "firm_name": "Comet Labs",
+     "investor_type": "vc_firm",
+     "website": "https://cometlabs.io/team",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "CN"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential.",
+     "background": "We're founders, investors, and advocates driving the AI ecosystem forward. We’re a venture capital fund, founded in 2015. We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries. Our thesis is that AI and Robotics are allowing humani… (+76 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 8,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "We invest in and support artificial intelligence and deep-technology companies transforming the world’s biggest industries",
+      "AI and Robotics are allowing humanity to rethink and rebuild traditional businesses, unlocking human potential"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 3,
+     "score": 0.6208,
+     "id": "1047",
+     "name": "Black Sheep Capital",
+     "firm_name": "Black Sheep Capital",
+     "investor_type": "family_office",
+     "website": "https://blacksheepcapital.com.au",
+     "hq_country": "AU",
+     "countries_invest": [
+      "AU"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "seed_plus",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "AI_ML",
+      "FinTech",
+      "Marketplace",
+      "DevTools"
+     ],
+     "sectors_l2": [
+      "regulatory tech",
+      "AI customer content",
+      "work design platform",
+      "voice AI",
+      "intellectual property licensing",
+      "marketplace",
+      "productivity",
+      "AI software for nonprofits"
+     ],
+     "check_min_usd": 100000,
+     "check_max_usd": 500000,
+     "thesis": "We are focused on identifying exceptional founders with deep domain expertise building scalable technology companies. We’re willing to provide hands on support from day one to day done – this is what sets us apart from the rest.",
+     "background": "Partnering with world leading founders to accelerate the transition of innovative ideas from concept to world leading companies. We believe in a “be the most helpful investor” approach to early stage technology investing, where it is our role to support founders through all stages of their journey a… (+350 chars)",
+     "thesis_points_count": 8,
+     "partners_count": 2,
+     "portfolio_count": 35,
+     "portfolio_with_description": 35,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 87,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Partnering with world leading founders to accelerate the transition of innovative ideas from concept to world leading companies",
+      "We are focused on identifying exceptional founders with deep domain expertise building scalable technology companies",
+      "We’re willing to provide hands on support from day one to day done",
+      "Pre-seed, Seed or Seed+ – we would love to hear more about your business",
+      "We love highly scalable tech driven companies solving problems in AUS and beyond",
+      "We've done this before. Our goal is to support you to hit your targets",
+      "We leverage our networks to place the right people and advisors around you as you scale",
+      "We commit time, energy and our combined knowledge to help accelerate the growth of our portfolio companies"
+     ],
+     "portfolio_preview": [
+      "Profit Peak — Key for profitable e-commerce scaling. Uniting the team in a single interface to understand and manage advertising, inve… (+60 chars)",
+      "Haast — Regulatory tech compliance startup, providing organisations with an AI powered marketing compliance ‘firewall’.",
+      "Brainfish — AI customer content engine that engages, answers and serves customers as a virtual product expert.",
+      "Appetise — Bridges the gap between consumers and FMCG brands by providing consumers with a seamless meal planning & grocery shoppin… (+44 chars)",
+      "Beamible — World’s first work design platform which provides unprecedented workforce visibility to uncover and solve efficiency, pr… (+46 chars)",
+      "Aerotruth — Secure and seamless cloud-based platform that provides an easy and efficient way for institutions to execute partnership… (+89 chars)",
+      "Modo — Mindful productivity app that helps you be present in the moment and frees you up to focus on what matters most.",
+      "Curious Thing — Voice AI for customer engagement. Built for warm calling with customers and having natural conversations with them."
+     ]
+    },
+    {
+     "rank": 4,
+     "score": 0.6175,
+     "id": "506",
+     "name": "Expert Dojo",
+     "firm_name": "Expert Dojo",
+     "investor_type": "vc_firm",
+     "website": "https://expertdojo.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "AR",
+      "AU",
+      "AT",
+      "BY",
+      "BE",
+      "BR",
+      "CA",
+      "CL",
+      "CN",
+      "CO",
+      "FR",
+      "US",
+      "FI",
+      "IN",
+      "NL",
+      "NG",
+      "JP",
+      "IT",
+      "IL",
+      "NZ",
+      "GB",
+      "ZA",
+      "NO",
+      "PE",
+      "SE",
+      "MX",
+      "RU",
+      "KR",
+      "PT"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "DeepTech",
+      "Hardware"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 50000,
+     "check_max_usd": 100000,
+     "thesis": "We invest globally in preseed companies trying to scale quickly.   Expert DOJO is the most active international early-stage startup accelerator in Southern California. We invest $100,000 in each of our startups and help them get traction and scale faster than they could ever do by themselves.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 35,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 5,
+     "score": 0.6115,
+     "id": "2550",
+     "name": "Shashank Pradhan",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 0,
+     "check_max_usd": 25000,
+     "thesis": "Building things. Backing people. Staying curious.",
+     "background": "I'm a product leader with 12+ years of experience across B2B and B2C companies - managing multiple teams, owning strategy, and seeing ideas through from 0→1 and 1→10. I've worked at companies like Datadog, WeWork, and Chief, and I'm currently at Honeycomb where I focus on making Agentic observabilit… (+283 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 31,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 6,
+     "score": 0.6059,
+     "id": "2703",
+     "name": "Michelle Drucker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech",
+      "DevTools",
+      "AI_ML",
+      "Cybersecurity"
+     ],
+     "sectors_l2": [
+      "Saas",
+      "fintech",
+      "data",
+      "AI",
+      "Cybersecurity",
+      "Big Data",
+      "Games & Gaming",
+      "eSports"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Sector-agnostic angel investor focused on SaaS, fintech, data, AI, and cybersecurity.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 7,
+     "score": 0.6041,
+     "id": "29",
+     "name": "Subvisual",
+     "firm_name": "Subvisual",
+     "investor_type": "pe_firm",
+     "website": "https://subvisual.com",
+     "hq_country": "PT",
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Crypto_Web3",
+      "AI_ML"
+     ],
+     "sectors_l2": [
+      "Web3",
+      "AI"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We build products and the companies behind them. Two paths: Product or Venture. Same senior team, tailored to you.",
+     "background": "Subvisual is a product and venture studio that builds software and helps build the companies around it. They specialize in Web3 and its intersection with AI. The firm offers two paths: Product (hands-on sprints for validation and building) and Venture (longer partnerships where they co-build compani… (+208 chars)",
+     "thesis_points_count": 4,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 38,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Specialize in Web3 and its intersection with AI",
+      "Offer hands-on sprints to validate and build products",
+      "Provide longer partnerships to co-build companies with capital, team, and equity",
+      "Work with founders, corporates, and newcos"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 8,
+     "score": 0.5996,
+     "id": "988",
+     "name": "Version One Ventures",
+     "firm_name": "Version One Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://versionone.vc",
+     "hq_country": "CA",
+     "countries_invest": [
+      "CA",
+      "US"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [],
+     "sectors_l2": [
+      "technology that will transform the world",
+      "new markets and categories"
+     ],
+     "check_min_usd": 500000,
+     "check_max_usd": 1500000,
+     "thesis": "We back bold founders building technology that will transform the world. We support founders building—and defining—new markets and categories. They’re committed to a vision of how the world should be, and they obsess about making it so.",
+     "background": "We back bold founders building technology that will transform the world. We support founders building—and defining—new markets and categories. They’re committed to a vision of how the world should be, and they obsess about making it so. To others, they’re the crazy, the wild, or the “out there.” To … (+391 chars)",
+     "thesis_points_count": 5,
+     "partners_count": 0,
+     "portfolio_count": 11,
+     "portfolio_with_description": 6,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 75,
+     "richness_score": 84,
+     "missing_fields": [
+      "sectors"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": true,
+     "thesis_points": [
+      "back bold founders building technology that will transform the world",
+      "support founders building—and defining—new markets and categories",
+      "stand with them at the earliest stages",
+      "invest in mission-driven founders with bold, insane, off-the-wall ideas—the ones meant to build companies with generational potential",
+      "commit to support these founders from Day 1, often before their solution is obvious, or their category is clear"
+     ],
+     "portfolio_preview": [
+      "Ada CX — Built for the digitally transforming enterprise, Ada’s AI-powered customer service automation platform helps companies e… (+72 chars)",
+      "Coinbase — Coinbase is a digital currency wallet and platform where merchants and consumers can transact with new digital currencie… (+2 chars)",
+      "Headout — Headout is home to the world’s best real-life experiences—from expert-led tours to incredible landmarks, activities, and… (+8 chars)",
+      "Jobber — Jobber’s home & commercial service software is the best way to organize your service business.",
+      "Shippo — Shippo lowers the barriers to shipping for businesses around the world.",
+      "Uniswap — Uniswap is an automated Ethereum-based crypto exchange with its own governance token, UNI.",
+      "Arctus Aerospace",
+      "Ether.Fi"
+     ]
+    },
+    {
+     "rank": 9,
+     "score": 0.5984,
+     "id": "vcsheet_186-ventures",
+     "name": "186 Ventures",
+     "firm_name": "186 Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.186ventures.com/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "Fintech",
+      "AI",
+      "Web3 / Crypto",
+      "Future of Work"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Early-stage technology investors focusing on agile teams working on disruptive problems.",
+     "background": "186 Ventures is an early-stage technology investor that focuses on agile teams working on disruptive problems. The firm is led by operators who combine founder know-how and operational integrity with a huge vision and a willingness to bet on earth-shattering companies. They provide hands-on support … (+269 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 3,
+     "portfolio_count": 29,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 24,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vcsheet",
+     "from_vcsheet": true,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "Flagler",
+      "Sourgum",
+      "Asha Health",
+      "Vodera",
+      "Fallyx",
+      "Mythica",
+      "Beluga",
+      "Causal"
+     ]
+    },
+    {
+     "rank": 10,
+     "score": 0.5973,
+     "id": "175",
+     "name": "Shadow Ventures",
+     "firm_name": "Shadow Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://shadow.vc",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world.",
+     "background": "We invest in ambitious founders solving the most difficult problems in Construction and Real Estate. Through their technology, these startups shape the future of the world's largest and oldest asset class: the $300 trillion built world. · Even in an industry with $300 trillion in assets and a vast a… (+437 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 20,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 11,
+     "score": 0.5938,
+     "id": "2616",
+     "name": "Shawn Cheng",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Crypto_Web3",
+      "Consumer",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "Blockchain",
+      "Crypto",
+      "Consumer",
+      "Frontier Tech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Consensys Mesh invests across web3, supporting founders and builders at every stage through investments and its Tachyon accelerator program.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 12,
+     "score": 0.5934,
+     "id": "610",
+     "name": "Innovation Works",
+     "firm_name": "Innovation Works",
+     "investor_type": "vc_firm",
+     "website": "https://www.innovationworks.org",
+     "hq_country": "US",
+     "countries_invest": [
+      "US",
+      "IL",
+      "CA"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "DeepTech",
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Innovation Works is one of the most active early-stage investors in the country. We help tech entrepreneurs go further faster with our unique combination of capital and a continuum of resources tailored to each startup’s needs, led by experienced entrepreneurs.",
+     "background": "Innovation Works is one of the most active early-stage investors in the country. We help tech entrepreneurs go further faster with our unique combination of capital and a continuum of resources tailored to each startup’s needs, led by experienced entrepreneurs. We’ve been nurturing the region’s tech… (+279 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 13,
+     "score": 0.5929,
+     "id": "2746",
+     "name": "Ariana Thacker",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": "https://conscience.vc/",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "Consumer",
+      "BioTech",
+      "DeepTech",
+      "HealthTech",
+      "AgTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 250000,
+     "check_max_usd": 250000,
+     "thesis": "Solo-GP fund investing in science-led consumer products using a \"12+ months to replicate\" technical defensibility test, with ~80% of its portfolio led by underrepresented founders. Targets the intersection of consumer and science in health, climate, and life-quality categories.",
+     "background": "Solo-GP led by chemical engineer Ariana Thacker, investing in consumer-facing science companies (health, climate, life-quality) using a 12+ months-to-replicate defensibility test; ~80% portfolio led by underrepresented founders.",
+     "thesis_points_count": 4,
+     "partners_count": 1,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Solo-GP fund run by chemical engineer Ariana Thacker",
+      "Invests in science-led consumer products using a \"12+ months to replicate\" technical defensibility test",
+      "~80% of portfolio led by underrepresented founders",
+      "Focuses on consumer-facing applications in health, climate, and life-quality categories"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 14,
+     "score": 0.5922,
+     "id": "2845",
+     "name": "Steven Rosenblatt",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "ClimateTech",
+      "EdTech"
+     ],
+     "sectors_l2": [
+      "generalist with focus on future of work",
+      "digital heath",
+      "climate",
+      "education",
+      "financial access"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Oceans is a seed-stage VC based in New York City leading pre-seed & seed rounds.",
+     "background": "Steven Rosenblatt is Co-Founder and General Partner at Oceans Ventures. With more than 20 years of experience, he previously served as president of Foursquare. Oceans Ventures is a seed-stage VC firm based in New York City that leads pre-seed and seed rounds. The firm was founded by experienced part… (+88 chars)",
+     "thesis_points_count": 3,
+     "partners_count": 3,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 57,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Leads pre-seed and seed rounds",
+      "Based in New York City",
+      "Focuses on seed-stage investments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 15,
+     "score": 0.5914,
+     "id": "2784",
+     "name": "Yash Rohera",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [
+      "NG",
+      "KE",
+      "IN"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS",
+      "FinTech"
+     ],
+     "sectors_l2": [
+      "b2b saas",
+      "b2b fintech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "Investing in pre-seed/seed B2B software in US & Canada.",
+     "background": "Pre-Seed & Seed VC focused on B2B tech in NA at Surface Ventures. · Partner @ Surface Ventures | Investing in pre-seed/seed B2B software in US & Canada.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 26,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 16,
+     "score": 0.5908,
+     "id": "1863",
+     "name": "Allison Wood Ventures",
+     "firm_name": "Allison Wood Ventures",
+     "investor_type": "cvc",
+     "website": "http://allisonwoodventures.com",
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "Marketplace",
+      "Consumer",
+      "SaaS",
+      "AI_ML",
+      "Logistics",
+      "HealthTech",
+      "PropTech",
+      "EdTech",
+      "FinTech",
+      "Hardware",
+      "Other"
+     ],
+     "sectors_l2": [
+      "Local Personal Chefs",
+      "Automated, Scalable media content analysis on Cloud",
+      "NEMT dispatching and scheduling",
+      "Property management",
+      "Digital Manipulatives",
+      "International payments",
+      "Time-saving tool for paint contractors"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "A global investment company built on a culture of vision and value creation.",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 7,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 15,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "geo"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment",
+      "missing_country"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": [
+      "CookinGenie",
+      "Venera",
+      "Tobi Cloud",
+      "Innago",
+      "BrainingCamp",
+      "Paykii",
+      "Stak Rack"
+     ]
+    },
+    {
+     "rank": 17,
+     "score": 0.5906,
+     "id": "2567",
+     "name": "Erik de Stefanis",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [
+      "seed"
+     ],
+     "sectors_l1": [
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "sector agnostic",
+      "but affinity for companies building for my (gen z) generation",
+      "retail/commerce-tech",
+      "etc"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 25000,
+     "thesis": "Investing in founders reimagining commerce.",
+     "background": "Partner at Interlace Ventures and Crescite Ventures. Swedish-American investor based in NYC and sometimes Stockholm. Focuses on North America and invests in founders reimagining commerce.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 52,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 18,
+     "score": 0.5905,
+     "id": "2904",
+     "name": "Olga Yermolenko",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "HealthTech",
+      "EdTech",
+      "FinTech",
+      "PropTech",
+      "DeepTech",
+      "ClimateTech"
+     ],
+     "sectors_l2": [
+      "healthcare",
+      "education",
+      "fintech",
+      "proptech",
+      "deeptech",
+      "sustainability",
+      "impact investing"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "I focus on sourcing and diligencing attractive opportunities for family offices, with a particular emphasis on impact investing in climate tech, sustainability, and deep tech. I am a partner in Portfolia's Green & Sustainability Fund, investing in sustainable startups across energy, real estate, mob… (+128 chars)",
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 15,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 19,
+     "score": 0.5901,
+     "id": "940",
+     "name": "PreeSeed Ventures",
+     "firm_name": "PreeSeed Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.psv.xyz/",
+     "hq_country": "DK",
+     "countries_invest": [
+      "DK",
+      "SE",
+      "NO",
+      "FI"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "DeepTech",
+      "DevTools"
+     ],
+     "sectors_l2": [
+      "Pre-seed software",
+      "Nordic deep-tech"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "An early-stage venture fund with two decades of experience getting behind Nordic tech founders’ vision before others. An early-stage venture fund taking bets on pioneering scientists, engineers and entrepreneurs in deep tech across the Nordics.",
+     "background": "PSV is a venture house built to clear the path for founders who build companies that matter. PSV Foundry, PSV Tech and PSV Hafnium operate independently, but are built on the same underlying way of thinking. Different mandates, same ambition: to help founders build companies that matter. PSV was fou… (+508 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 52,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment",
+      "missing_country"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 20,
+     "score": 0.5872,
+     "id": "1652",
+     "name": "IT-Translation",
+     "firm_name": "IT-Translation",
+     "investor_type": "vc_firm",
+     "website": "https://it-translation.fr/en",
+     "hq_country": "FR",
+     "countries_invest": [
+      "FR"
+     ],
+     "stages": [
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "digital technology start-ups",
+      "technology transfer",
+      "research spin-offs"
+     ],
+     "check_min_usd": 300000,
+     "check_max_usd": 300000,
+     "thesis": "IT-Translation is an investor and co-founder of digital technology start-ups spun off from public and private research. We seed start-ups from ideas, jointly set up the business and provide early-stage investment of up to 300,000 euros through the IT-Translation fund.",
+     "background": "IT-Translation is an investor and co-founder of digital technology start-ups spun off from both public and private research. We seed start-ups from ideas: we jointly set up the business and provide – at a very early stage - an investment of up to 300,000 euros through the IT-Translation fund. We loo… (+1271 chars)",
+     "thesis_points_count": 9,
+     "partners_count": 5,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 87,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Seed start-ups from ideas and jointly set up the business",
+      "Provide early-stage investment of up to 300,000 euros through the IT-Translation fund",
+      "Take a 15% stake at company incorporation time as founding partner",
+      "Commit to invest 300,000 euros within six to nine months once business plan is written",
+      "May increase stake to as much as 30% during follow-on capital raise",
+      "Trigger leveraged loans allowing total financing up to one million euros",
+      "Provide dedicated partner for everyday business development and operational support",
+      "Focus on translating technology into products or services and leading researchers into business world"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 21,
+     "score": 0.587,
+     "id": "vcsheet_luge-capital",
+     "name": "Luge Capital",
+     "firm_name": "Luge Capital",
+     "investor_type": "vc_firm",
+     "website": "https://www.luge.vc/",
+     "hq_country": "CA",
+     "countries_invest": [
+      "CA",
+      "US"
+     ],
+     "stages": [
+      "pre_seed",
+      "seed"
+     ],
+     "sectors_l1": [
+      "FinTech",
+      "AI_ML"
+     ],
+     "sectors_l2": [
+      "fintech",
+      "AI solutions applied to financial services"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "Focuses on fintech and AI solutions applied to financial services.",
+     "background": "Luge Capital is a fintech-focused venture capital fund that invests in early-stage companies in Canada and the United States. We’re on a mission to build fintech champions with amazing founders. Our team has 50+ years of operational, entrepreneurial, and investment expertise. We are software enginee… (+845 chars)",
+     "thesis_points_count": 5,
+     "partners_count": 0,
+     "portfolio_count": 2,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 73,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vcsheet",
+     "from_vcsheet": true,
+     "thesis_points": [
+      "fintech-focused venture capital fund that invests in early-stage companies in Canada and the United States",
+      "mission to build fintech champions with amazing founders",
+      "team has 50+ years of operational, entrepreneurial, and investment expertise",
+      "seek to partner with inspiring entrepreneurs who are eager to challenge the status quo of the financial industry",
+      "partner with large financial institutions to support our portfolio companies"
+     ],
+     "portfolio_preview": [
+      "finaeo.com",
+      "mycroft.io"
+     ]
+    },
+    {
+     "rank": 22,
+     "score": 0.5863,
+     "id": "2844",
+     "name": "David Yakobovitch",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "AI_ML",
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "industry agnostic"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "David Yakobovitch is General Partner at DataPower Capital (DPC), a firm that brings together operators, investors, and domain experts working across applied AI, infrastructure, and deep technology. He has built a career in All Things Data, having worked for 5 venture-backed startups from Seed throug… (+183 chars)",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 18,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 23,
+     "score": 0.5854,
+     "id": "1458",
+     "name": "TerraVC",
+     "firm_name": "TerraVC",
+     "investor_type": "vc_firm",
+     "website": "https://terra.vc",
+     "hq_country": "AE",
+     "countries_invest": [
+      "IL",
+      "US",
+      "CA"
+     ],
+     "stages": [
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": 500000,
+     "check_max_usd": 5000000,
+     "thesis": "Early investors in climate tech, life sciences and next-gen computing.",
+     "background": "Early investors in climate tech, life sciences and next-gen computing. We support disruptive ideas early. 24 investments in 9 countries. 8 university spin-offs backed. 65% of deals as a first institutional investor. 9 exits.",
+     "thesis_points_count": 3,
+     "partners_count": 0,
+     "portfolio_count": 5,
+     "portfolio_with_description": 5,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 61,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Early investors in climate tech, life sciences and next-gen computing",
+      "Support disruptive ideas early",
+      "65% of deals as a first institutional investor"
+     ],
+     "portfolio_preview": [
+      "ZeroAvia — hydrogen",
+      "Mentium — Chips",
+      "Arevo — 3D Printing",
+      "AI Driller — AI/ML",
+      "Cycuity — CyberSec"
+     ]
+    },
+    {
+     "rank": 24,
+     "score": 0.5851,
+     "id": "2688",
+     "name": "Marco Casas",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "seed"
+     ],
+     "sectors_l1": [
+      "SaaS",
+      "DevTools",
+      "FinTech",
+      "AI_ML",
+      "Cybersecurity",
+      "Crypto_Web3"
+     ],
+     "sectors_l2": [
+      "HR Tech",
+      "SaaS",
+      "Developer Tools",
+      "Payments",
+      "Enterprise Software",
+      "Blockchain",
+      "Cloud",
+      "AI and Machine Learning"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": "Marco Casas is an angel investor currently serving as Senior Director at Marqeta based in the United States.",
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 37,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 25,
+     "score": 0.5848,
+     "id": "2662",
+     "name": "Ben Broad",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": null,
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [
+      "PropTech",
+      "FinTech",
+      "Consumer"
+     ],
+     "sectors_l2": [
+      "architectural services",
+      "hospitality",
+      "lodging",
+      "real estate",
+      "climate",
+      "future-of-work"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": 25000,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 50,
+     "richness_score": 26,
+     "missing_fields": [
+      "thesis"
+     ],
+     "quality_flags": [
+      "angels_have_no_stage_info"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 26,
+     "score": 0.5847,
+     "id": "407",
+     "name": "Van Wickle Ventures",
+     "firm_name": "Van Wickle Ventures",
+     "investor_type": "vc_firm",
+     "website": "https://www.vanwickleventures.com",
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [],
+     "sectors_l1": [],
+     "sectors_l2": [],
+     "check_min_usd": 25000,
+     "check_max_usd": 50000,
+     "thesis": "We're a student-run venture fund investing across all stages in Brown-affiliated companies. Van Wickle Ventures's mission is to support entrepreneurs on College Hill and beyond while democratizing VC education. Inspired by the characteristically Brown spirit of innovation, VWV backs the university’s… (+51 chars)",
+     "background": "We're a student-run venture fund investing across all stages in Brown-affiliated companies. Van Wickle Ventures's mission is to support entrepreneurs on College Hill and beyond while democratizing VC education. Inspired by the characteristically Brown spirit of innovation, VWV backs the university’s… (+174 chars)",
+     "thesis_points_count": 4,
+     "partners_count": 2,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 41,
+     "missing_fields": [],
+     "quality_flags": [],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Student-run venture fund investing across all stages in Brown-affiliated companies",
+      "Supports entrepreneurs on College Hill and beyond while democratizing VC education",
+      "Backs the university’s most groundbreaking students, faculty, and alumni",
+      "Provides students with invaluable venture experience and jumpstarts connections with premier founders"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 27,
+     "score": 0.5846,
+     "id": "1801",
+     "name": "Gandyr Group",
+     "firm_name": "Gandyr Group",
+     "investor_type": "vc_firm",
+     "website": "http://www.gandyr.com/en/business",
+     "hq_country": "IL",
+     "countries_invest": [
+      "US",
+      "IL"
+     ],
+     "stages": [
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech",
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 65,
+     "richness_score": 20,
+     "missing_fields": [
+      "check_range",
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 28,
+     "score": 0.5836,
+     "id": "2314",
+     "name": "TechSquare Labs",
+     "firm_name": "TechSquare Labs",
+     "investor_type": "unknown",
+     "website": "https://techsquare.co",
+     "hq_country": null,
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [],
+     "sectors_l1": [
+      "SaaS"
+     ],
+     "sectors_l2": [],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": null,
+     "background": null,
+     "thesis_points_count": 0,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": false,
+      "linkedin": false,
+      "twitter": false
+     },
+     "completeness_score": 40,
+     "richness_score": 4,
+     "missing_fields": [
+      "stages",
+      "check_range",
+      "thesis"
+     ],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "partial",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 29,
+     "score": 0.5831,
+     "id": "2638",
+     "name": "Matt Knight",
+     "firm_name": null,
+     "investor_type": "angel",
+     "website": null,
+     "hq_country": "US",
+     "countries_invest": [],
+     "stages": [
+      "pre_seed"
+     ],
+     "sectors_l1": [
+      "PropTech"
+     ],
+     "sectors_l2": [
+      "B2B software and hardware",
+      "PropTech"
+     ],
+     "check_min_usd": 25000,
+     "check_max_usd": null,
+     "thesis": "PropTech Angel Group invests in the most dynamic PropTech Pre-Seed companies.",
+     "background": "PropTech Angel Group is a community of CRE professionals, PropTech CEOs, and Strategic Investors all focused on investing in the most dynamic PropTech Pre-Seed. He is the founder and owner of the largest angel group in the world focused exclusively on technology in real estate and apartments, the Pr… (+19 chars)",
+     "thesis_points_count": 2,
+     "partners_count": 0,
+     "portfolio_count": 0,
+     "portfolio_with_description": 0,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": false
+     },
+     "completeness_score": 100,
+     "richness_score": 40,
+     "missing_fields": [],
+     "quality_flags": [
+      "angels_have_no_stage_info",
+      "solo_check"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "angels_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Invests exclusively in PropTech Pre-Seed companies",
+      "Largest angel group focused on technology in real estate and apartments"
+     ],
+     "portfolio_preview": []
+    },
+    {
+     "rank": 30,
+     "score": 0.5829,
+     "id": "1807",
+     "name": "Bold Capital Partners",
+     "firm_name": "Bold Capital Partners",
+     "investor_type": "vc_firm",
+     "website": "https://www.boldcapitalpartners.com",
+     "hq_country": "US",
+     "countries_invest": [
+      "US"
+     ],
+     "stages": [
+      "seed",
+      "series_a"
+     ],
+     "sectors_l1": [
+      "DeepTech"
+     ],
+     "sectors_l2": [
+      "Artificial Intelligence",
+      "Biotechnology",
+      "Regenerative Medicine",
+      "Remote Sensing",
+      "Property Technology"
+     ],
+     "check_min_usd": null,
+     "check_max_usd": null,
+     "thesis": "BOLD is a venture capital firm that seeks entrepreneurs and companies who share a fierce vision for a brighter tomorrow. We identify emerging science and technologies that will disrupt and democratize massive markets, creating innovative solutions to humanity’s greatest challenges.",
+     "background": "BOLD Capital Partners is a venture capital firm that seeks entrepreneurs and companies who share a fierce vision for a brighter tomorrow. We identify emerging science and technologies that will disrupt and democratize massive markets, creating innovative solutions to humanity’s greatest challenges. … (+172 chars)",
+     "thesis_points_count": 4,
+     "partners_count": 0,
+     "portfolio_count": 8,
+     "portfolio_with_description": 5,
+     "has_contact": {
+      "email": true,
+      "linkedin": true,
+      "twitter": true
+     },
+     "completeness_score": 100,
+     "richness_score": 61,
+     "missing_fields": [],
+     "quality_flags": [
+      "needs_thesis_enrichment"
+     ],
+     "scrape_status": "complete",
+     "scrape_status_reason": null,
+     "has_embedding": true,
+     "source": "vc_firms_list",
+     "from_vcsheet": false,
+     "thesis_points": [
+      "Seeks entrepreneurs and companies who share a fierce vision for a brighter tomorrow",
+      "Identifies emerging science and technologies that will disrupt and democratize massive markets",
+      "Creates innovative solutions to humanity’s greatest challenges",
+      "Focuses on convergence of the physical, digital, virtual, and biological world"
+     ],
+     "portfolio_preview": [
+      "Hosta AI — Transforming property claims with breakthrough innovation using cutting-edge AI to turn simple photos into detailed asse… (+7 chars)",
+      "Centivax",
+      "Near Space Labs — Leader in stratospheric remote sensing, providing high-resolution, frequently updated aerial imagery through its nationw… (+27 chars)",
+      "ProRata.ai",
+      "Aqtual",
+      "Insilico Medicine — Utilizing and developing the latest innovations in artificial intelligence to bridge the gap between biomarker developme… (+21 chars)",
+      "Colossal — Developing gene editing software and tools to de-extinct animal species",
+      "Gallant Pet — Enables pet owners to preserve their pet's young stem and regenerative cells for use in regenerative medicine treatments… (+19 chars)"
+     ]
+    }
+   ]
+  }
+ }
+}

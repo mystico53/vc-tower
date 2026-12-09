@@ -1,0 +1,478 @@
+Root Ventures: tried 2, filled 1 | described 78 -> 79 of 80
+Haystack: tried 20, filled 17 | described 19 -> 36 of 39
+Refactor Capital: tried 40, filled 36 | described 44 -> 80 of 102
+1517 Fund: tried 17, filled 11 | described 11 -> 22 of 28
+Change Ventures: tried 40, filled 30 | described 19 -> 49 of 62
+NFX: tried 5, filled 4 | described 8 -> 12 of 13
+Cantos: tried 40, filled 27 | described 13 -> 40 of 54
+Homebrew: tried 40, filled 34 | described 98 -> 132 of 197
+SaaS Ventures: tried 2, filled 2 | described 11 -> 13 of 13
+Indicator Ventures: tried 40, filled 33 | described 9 -> 42 of 60
+Antler: tried 40, filled 32 | described 10 -> 42 of 113
+Lombardstreet Ventures: tried 40, filled 34 | described 15 -> 49 of 119
+AltaIR Capital: tried 40, filled 33 | described 11 -> 44 of 62
+6th Man Ventures (6MV): tried 20, filled 15 | described 13 -> 28 of 33
+AiSprouts VC: tried 26, filled 20 | described 34 -> 54 of 60
+Better Capital: tried 40, filled 29 | described 20 -> 49 of 222
+Bling Capital: tried 40, filled 31 | described 23 -> 54 of 158
+Cambrian Ventures: tried 8, filled 8 | described 8 -> 16 of 16
+Carbon Silicon Ventures: tried 9, filled 6 | described 13 -> 19 of 22
+Caruso Ventures: tried 25, filled 23 | described 12 -> 35 of 38
+Chapter One Ventures: tried 40, filled 33 | described 11 -> 44 of 103
+Chemistry: tried 12, filled 9 | described 16 -> 25 of 28
+Day One Ventures: tried 3, filled 3 | described 14 -> 17 of 18
+Flex Capital: tried 36, filled 31 | described 30 -> 61 of 66
+Form Capital: tried 20, filled 15 | described 15 -> 30 of 35
+GTMFund: tried 40, filled 35 | described 14 -> 49 of 109
+HubSpot Ventures: tried 8, filled 8 | described 8 -> 16 of 16
+irrvrntVC: tried 21, filled 15 | described 21 -> 36 of 42
+Jumpstart Nova: tried 9, filled 6 | described 9 -> 15 of 18
+Kearny Jackson: tried 9, filled 9 | described 9 -> 18 of 19
+Kindred Ventures: tried 16, filled 13 | described 10 -> 23 of 26
+Lattice: tried 40, filled 27 | described 11 -> 38 of 69
+MAGIC Fund: tried 40, filled 23 | described 67 -> 90 of 134
+Mischief: tried 28, filled 23 | described 16 -> 39 of 44
+Origin Ventures: tried 40, filled 32 | described 8 -> 40 of 52
+Overton Venture Capital: tried 24, filled 18 | described 27 -> 45 of 53
+Protagonist: tried 40, filled 34 | described 12 -> 46 of 71
+Rally Ventures: tried 40, filled 26 | described 16 -> 42 of 95
+Reciprocal Ventures: tried 39, filled 27 | described 12 -> 39 of 52
+Remote First Capital: tried 28, filled 24 | described 19 -> 43 of 47
+Riot Ventures: tried 25, filled 21 | described 27 -> 48 of 52
+SciFi VC: tried 18, filled 16 | described 20 -> 36 of 39
+Script Capital: tried 40, filled 30 | described 98 -> 128 of 164
+Socially Financed: tried 23, filled 20 | described 23 -> 43 of 46
+Studio VC: tried 28, filled 14 | described 33 -> 47 of 61
+Together Fund: tried 29, filled 27 | described 13 -> 40 of 44
+Triatomic Capital: tried 7, filled 4 | described 22 -> 26 of 31
+v1.vc: tried 40, filled 34 | described 14 -> 48 of 65
+Vibe Capital: tried 20, filled 10 | described 15 -> 25 of 36
+Weekend Fund: tried 26, filled 22 | described 26 -> 48 of 52
+West Capital Advisors: tried 13, filled 8 | described 0 -> 8 of 13
+Obvious Ventures: tried 35, filled 29 | described 1 -> 30 of 38
+Looking Glass Capital: tried 8, filled 7 | described 0 -> 7 of 8
+Sierra Ventures: tried 19, filled 16 | described 14 -> 30 of 33
+PSL Ventures: tried 40, filled 31 | described 0 -> 31 of 47
+Bloomberg Beta: tried 40, filled 29 | described 33 -> 62 of 191
+TenOneTen Ventures: tried 40, filled 27 | described 7 -> 34 of 108
+Emerson Collective: tried 40, filled 35 | described 0 -> 35 of 50
+Hi Inov - Dentressangle: tried 5, filled 3 | described 0 -> 3 of 6
+Primary Venture Partners: tried 40, filled 32 | described 0 -> 32 of 80
+Keiki Capital: tried 40, filled 30 | described 0 -> 30 of 50
+LDV Capital: tried 20, filled 15 | described 0 -> 15 of 20
+Perpetual Investment: tried 7, filled 7 | described 0 -> 7 of 7
+Red Bike Capital: tried 33, filled 30 | described 0 -> 30 of 33
+Chevron Technology Ventures: tried 40, filled 30 | described 0 -> 30 of 53
+Slow Ventures: tried 5, filled 4 | described 0 -> 4 of 5
+Nikon: tried 1, filled 1 | described 0 -> 1 of 2
+Compound: tried 40, filled 24 | described 0 -> 24 of 58
+Third Kind Venture Capital: tried 3, filled 2 | described 0 -> 2 of 3
+Max Ventures: tried 40, filled 32 | described 0 -> 32 of 48
+NextView Ventures: tried 21, filled 18 | described 0 -> 18 of 21
+Graph Ventures: tried 40, filled 31 | described 0 -> 31 of 158
+Rough Draft Ventures: tried 4, filled 3 | described 0 -> 3 of 4
+BootstrapLabs: tried 30, filled 22 | described 0 -> 22 of 30
+Greylock: tried 40, filled 32 | described 0 -> 32 of 171
+Creative Ventures: tried 27, filled 17 | described 0 -> 17 of 27
+The E14 Fund: tried 40, filled 36 | described 0 -> 36 of 100
+Amplify Partners: tried 40, filled 31 | described 0 -> 31 of 100
+Brandon Capital Partners: tried 1, filled 1 | described 7 -> 8 of 8
+GreenGage Capital: tried 16, filled 10 | described 0 -> 10 of 17
+KohFounders: tried 40, filled 35 | described 0 -> 35 of 47
+SuperAngel.Fund: tried 31, filled 27 | described 2 -> 29 of 34
+Yoni Rechtman: tried 40, filled 33 | described 0 -> 33 of 75
+Bowery Capital: tried 40, filled 30 | described 0 -> 30 of 47
+Susa Ventures: tried 33, filled 27 | described 0 -> 27 of 34
+Mayfield Fund: tried 40, filled 36 | described 0 -> 36 of 64
+The Fund: tried 40, filled 25 | described 0 -> 25 of 194
+bValue VC: tried 13, filled 0 | described 0 -> 0 of 13
+BlueYard Capital: tried 40, filled 33 | described 2 -> 35 of 61
+WOCstar Fund: tried 11, filled 6 | described 0 -> 6 of 18
+7percent Ventures: tried 40, filled 27 | described 0 -> 27 of 62
+3TS Capital Partners: tried 11, filled 10 | described 3 -> 13 of 14
+Backstage Capital: tried 40, filled 26 | described 0 -> 26 of 166
+HCV Half Court Ventures: tried 30, filled 25 | described 0 -> 25 of 30
+CRCM Ventures: tried 5, filled 4 | described 0 -> 4 of 5
+Ludlow Ventures: tried 40, filled 35 | described 0 -> 35 of 64
+Future\Perfect Ventures: tried 40, filled 30 | described 0 -> 30 of 51
+First Check Ventures: tried 40, filled 23 | described 0 -> 23 of 78
+27V (fka Twenty Seven Ventures): tried 17, filled 7 | described 0 -> 7 of 17
+3Lines: tried 18, filled 11 | described 0 -> 11 of 20
+A100x Ventures: tried 28, filled 25 | described 0 -> 25 of 28
+Abstract Ventures: tried 40, filled 28 | described 33 -> 61 of 220
+Adapt Ventures: tried 2, filled 1 | described 57 -> 58 of 59
+Adjacent: tried 1, filled 1 | described 0 -> 1 of 65
+Alt Capital: tried 12, filled 12 | described 0 -> 12 of 12
+ANIMO Ventures: tried 1, filled 1 | described 0 -> 1 of 48
+Asymmetric: tried 34, filled 28 | described 0 -> 28 of 34
+Atlassian Ventures: tried 40, filled 32 | described 0 -> 32 of 69
+Avid Ventures: tried 25, filled 17 | described 0 -> 17 of 25
+Axial VC: tried 40, filled 29 | described 0 -> 29 of 53
+Background Capital: tried 2, filled 2 | described 0 -> 2 of 2
+Banana Capital: tried 40, filled 36 | described 0 -> 36 of 42
+Better Tomorrow Ventures: tried 40, filled 34 | described 0 -> 34 of 102
+Black Operator Ventures: tried 15, filled 13 | described 0 -> 13 of 15
+Blank Ventures: tried 14, filled 11 | described 0 -> 11 of 14
+Boom Capital: tried 30, filled 20 | described 0 -> 20 of 33
+Break Trail Ventures: tried 40, filled 29 | described 0 -> 29 of 51
+Bright Ventures: tried 16, filled 12 | described 0 -> 12 of 17
+Buckley Ventures: tried 3, filled 3 | described 0 -> 3 of 3
+CapitalX: tried 40, filled 32 | described 0 -> 32 of 69
+Cascade Seed Fund: tried 40, filled 32 | described 0 -> 32 of 59
+Cervin Ventures : tried 8, filled 8 | described 0 -> 8 of 8
+Chingona Ventures: tried 40, filled 31 | described 0 -> 31 of 72
+Coelius Capital: tried 20, filled 16 | described 0 -> 16 of 24
+CoFound: tried 8, filled 7 | described 0 -> 7 of 9
+Comma Capital: tried 1, filled 1 | described 0 -> 1 of 1
+Context VC: tried 30, filled 27 | described 0 -> 27 of 30
+Copper Wire Ventures: tried 10, filled 5 | described 0 -> 5 of 10
+Coughdrop Capital: tried 1, filled 1 | described 0 -> 1 of 1
+Crossbeam Venture Partners: tried 8, filled 6 | described 0 -> 6 of 8
+Dune Ventures: tried 8, filled 6 | described 0 -> 6 of 10
+Dynamo Ventures: tried 20, filled 16 | described 0 -> 16 of 20
+Elad Gil: tried 5, filled 4 | described 0 -> 4 of 5
+Entourage: tried 40, filled 35 | described 0 -> 35 of 58
+Evening Fund: tried 1, filled 0 | described 0 -> 0 of 1
+f7 Ventures: tried 40, filled 32 | described 0 -> 32 of 47
+Faction: tried 40, filled 36 | described 0 -> 36 of 96
+Factorial Capital: tried 40, filled 35 | described 0 -> 35 of 68
+Footwork: tried 1, filled 1 | described 0 -> 1 of 22
+FPV Ventures: tried 29, filled 22 | described 1 -> 23 of 45
+Friale: tried 1, filled 0 | described 0 -> 0 of 1
+Fuel Capital: tried 38, filled 30 | described 0 -> 30 of 38
+FullCircle: tried 21, filled 20 | described 0 -> 20 of 21
+Geek Ventures: tried 40, filled 34 | described 1 -> 35 of 51
+Gold House Ventures: tried 32, filled 27 | described 0 -> 27 of 32
+Green Egg Ventures: tried 40, filled 29 | described 48 -> 77 of 99
+Hannah Grey: tried 38, filled 34 | described 0 -> 34 of 38
+Haven Ventures: tried 11, filled 6 | described 0 -> 6 of 11
+Highbury Group: tried 1, filled 1 | described 3 -> 4 of 4
+Humboldt Fund: tried 16, filled 8 | described 0 -> 8 of 18
+IDEO CoLab Ventures: tried 40, filled 32 | described 0 -> 32 of 44
+Inertia Ventures: tried 40, filled 29 | described 0 -> 29 of 51
+JAM Fund: tried 40, filled 22 | described 0 -> 22 of 58
+January Ventures: tried 14, filled 13 | described 0 -> 13 of 14
+Jazz Venture Partners: tried 40, filled 32 | described 0 -> 32 of 49
+Kokopelli Capital: tried 31, filled 21 | described 0 -> 21 of 31
+KPCB Edge: tried 1, filled 1 | described 0 -> 1 of 1
+Lattice Ventures: tried 8, filled 3 | described 0 -> 3 of 8
+LucidCloud: tried 3, filled 3 | described 0 -> 3 of 3
+Mango Capital: tried 40, filled 31 | described 0 -> 31 of 163
+MBX Capital: tried 40, filled 30 | described 0 -> 30 of 53
+Meridian Street Capital: tried 28, filled 24 | described 0 -> 24 of 28
+New North Ventures: tried 16, filled 15 | described 0 -> 15 of 16
+New Stack Ventures: tried 40, filled 32 | described 0 -> 32 of 52
+NOMO Ventures: tried 13, filled 13 | described 0 -> 13 of 13
+Oceans: tried 10, filled 0 | described 34 -> 34 of 44
+OpenAI Startup Fund: tried 3, filled 3 | described 0 -> 3 of 3
+Outset Capital: tried 2, filled 0 | described 14 -> 14 of 19
+Outside VC: tried 6, filled 5 | described 0 -> 5 of 6
+Pareto Holdings: tried 5, filled 5 | described 0 -> 5 of 5
+Peak State Ventures: tried 40, filled 27 | described 7 -> 34 of 74
+Picks &amp; Shovels: tried 16, filled 10 | described 0 -> 10 of 17
+Pioneer: tried 12, filled 9 | described 0 -> 9 of 12
+PLG Ventures: tried 40, filled 31 | described 0 -> 31 of 54
+Propel VC: tried 40, filled 31 | described 0 -> 31 of 97
+Range Ventures: tried 34, filled 30 | described 0 -> 30 of 34
+Redstick Ventures: tried 18, filled 14 | described 0 -> 14 of 18
+REFASHIOND Ventures: tried 40, filled 31 | described 0 -> 31 of 65
+Ride Ventures: tried 2, filled 2 | described 0 -> 2 of 2
+Robot Ventures : tried 40, filled 30 | described 0 -> 30 of 68
+Saga Ventures: tried 29, filled 25 | described 0 -> 25 of 29
+Schematic Ventures: tried 29, filled 22 | described 0 -> 22 of 29
+Secure Octane: tried 1, filled 1 | described 0 -> 1 of 1
+Selah VC: tried 37, filled 24 | described 0 -> 24 of 37
+SH Fund: tried 20, filled 17 | described 0 -> 17 of 20
+Slauson &amp; Co: tried 32, filled 26 | described 38 -> 64 of 70
+Soma Capital: tried 5, filled 4 | described 0 -> 4 of 5
+Super Ventures: tried 29, filled 21 | described 0 -> 21 of 29
+TechniVentures: tried 20, filled 15 | described 0 -> 15 of 20
+The Council Fund: tried 28, filled 22 | described 0 -> 22 of 29
+The Fintech Fund: tried 25, filled 19 | described 0 -> 19 of 25
+The New Normal Fund: tried 11, filled 9 | described 0 -> 9 of 13
+Todd and Rahul&#39;s Angel Fund: tried 38, filled 36 | described 0 -> 36 of 40
+Twine Ventures: tried 23, filled 15 | described 0 -> 15 of 24
+Village Global: tried 40, filled 36 | described 0 -> 36 of 80
+Visionaries Club: tried 40, filled 37 | described 0 -> 37 of 51
+Volt Capital: tried 16, filled 9 | described 0 -> 9 of 19
+Wischoff Ventures: tried 17, filled 17 | described 0 -> 17 of 17
+Zelda Ventures: tried 30, filled 23 | described 0 -> 23 of 30
+Pathbreaker Ventures: tried 34, filled 29 | described 18 -> 47 of 55
+Ruvento: tried 24, filled 16 | described 0 -> 16 of 25
+Right Click Capital: tried 34, filled 27 | described 0 -> 27 of 40
+Arbor Ventures: tried 2, filled 2 | described 34 -> 36 of 36
+MaC Venture Capital: tried 40, filled 31 | described 41 -> 72 of 180
+Anorak Ventures: tried 35, filled 26 | described 0 -> 26 of 35
+QED Investors: tried 40, filled 32 | described 3 -> 35 of 74
+Target Partners: tried 2, filled 2 | described 0 -> 2 of 33
+Glynn Capital Management: tried 40, filled 35 | described 0 -> 35 of 95
+Starvest Partners: tried 1, filled 1 | described 0 -> 1 of 25
+Hambro Perks: tried 6, filled 4 | described 0 -> 4 of 7
+RareBreed Ventures: tried 38, filled 25 | described 0 -> 25 of 39
+Javelin Venture Partners: tried 39, filled 31 | described 6 -> 37 of 74
+Volo Earth Ventures: tried 13, filled 10 | described 18 -> 28 of 32
+StartUp Health: tried 2, filled 2 | described 0 -> 2 of 2
+Congruent Ventures: tried 14, filled 10 | described 62 -> 72 of 76
+Corigin Ventures: tried 31, filled 24 | described 0 -> 24 of 32
+Hustle Fund: tried 11, filled 6 | described 0 -> 6 of 11
+BoxGroup: tried 40, filled 35 | described 0 -> 35 of 162
+Aster Capital: tried 40, filled 34 | described 0 -> 34 of 73
+Notation Capital: tried 1, filled 0 | described 77 -> 77 of 78
+Acequia Capital (AceCap): tried 40, filled 32 | described 0 -> 32 of 69
+VCCorp: tried 16, filled 10 | described 0 -> 10 of 16
+Valia Ventures: tried 7, filled 4 | described 42 -> 46 of 49
+Great Oaks Venture Capital: tried 40, filled 35 | described 0 -> 35 of 70
+Spacecadet Ventures: tried 12, filled 5 | described 98 -> 103 of 110
+K9 Ventures: tried 27, filled 20 | described 11 -> 31 of 38
+WndrCo: tried 23, filled 20 | described 0 -> 20 of 23
+Rizvi Traverse: tried 23, filled 16 | described 0 -> 16 of 26
+Act One Ventures: tried 16, filled 12 | described 28 -> 40 of 44
+The Venture Reality Fund/VRF: tried 40, filled 34 | described 0 -> 34 of 41
+Flybridge: tried 40, filled 23 | described 28 -> 51 of 116
+Shadow Ventures: tried 1, filled 0 | described 0 -> 0 of 32
+Bold Capital Partners: tried 1, filled 1 | described 5 -> 6 of 72
+First Star Ventures: tried 13, filled 11 | described 34 -> 45 of 47
+Redpoint: tried 2, filled 0 | described 0 -> 0 of 17
+Pear VC: tried 7, filled 4 | described 80 -> 84 of 87
+Phoenix Contact Innovation Ventures: tried 7, filled 3 | described 0 -> 3 of 9
+Xfund: tried 20, filled 17 | described 36 -> 53 of 56
+Vast Ventures: tried 1, filled 0 | described 4 -> 4 of 5
+Defy.vc: tried 6, filled 5 | described 4 -> 9 of 10
+SignalFire: tried 40, filled 36 | described 0 -> 36 of 101
+Future Ventures: tried 36, filled 29 | described 0 -> 29 of 39
+Okapi Venture Capital: tried 2, filled 1 | described 0 -> 1 of 43
+Trilogy Equity Partners: tried 3, filled 3 | described 25 -> 28 of 28
+Base Ventures: tried 40, filled 26 | described 31 -> 57 of 72
+Framework Ventures: tried 9, filled 7 | described 0 -> 7 of 9
+Fusion Fund: tried 40, filled 30 | described 0 -> 30 of 92
+Story Ventures: tried 1, filled 1 | described 35 -> 36 of 36
+Better Ventures: tried 33, filled 21 | described 19 -> 40 of 54
+Precursor Ventures: tried 14, filled 13 | described 0 -> 13 of 14
+Amino Capital: tried 40, filled 27 | described 0 -> 27 of 156
+Streamlined Ventures: tried 31, filled 22 | described 0 -> 22 of 31
+11.2 Capital: tried 1, filled 0 | described 4 -> 4 of 5
+Unshackled Ventures: tried 8, filled 2 | described 47 -> 49 of 55
+Air Street Capital: tried 1, filled 1 | described 57 -> 58 of 58
+Unusual Ventures: tried 33, filled 28 | described 30 -> 58 of 66
+KdT Ventures: tried 40, filled 26 | described 0 -> 26 of 77
+Resolute Ventures: tried 40, filled 31 | described 4 -> 35 of 94
+CRV: tried 8, filled 5 | described 7 -> 12 of 15
+Expa: tried 40, filled 29 | described 20 -> 49 of 90
+Differential Ventures: tried 1, filled 1 | described 6 -> 7 of 7
+Active Capital: tried 1, filled 0 | described 0 -> 0 of 1
+Cowboy Ventures: tried 4, filled 2 | described 1 -> 3 of 5
+Gradient Ventures: tried 9, filled 0 | described 147 -> 147 of 156
+Watertower Ventures: tried 26, filled 19 | described 0 -> 19 of 27
+Shine Capital: tried 40, filled 33 | described 0 -> 33 of 65
+Newark Venture Partners: tried 8, filled 7 | described 28 -> 35 of 37
+500 Global: tried 5, filled 5 | described 6 -> 11 of 12
+GSV Ventures: tried 40, filled 24 | described 20 -> 44 of 89
+Lightship Capital: tried 1, filled 1 | described 16 -> 17 of 17
+Ground Up Ventures: tried 30, filled 26 | described 15 -> 41 of 45
+GoAhead Ventures: tried 40, filled 30 | described 0 -> 30 of 108
+Progression Fund: tried 40, filled 32 | described 0 -> 32 of 52
+OVO Fund: tried 2, filled 2 | described 3 -> 5 of 16
+2048 Ventures: tried 22, filled 16 | described 68 -> 84 of 91
+Hummingbird VC: tried 40, filled 35 | described 22 -> 57 of 64
+XFactor Ventures: tried 1, filled 1 | described 3 -> 4 of 4
+Blue Collective: tried 40, filled 28 | described 0 -> 28 of 78
+Prelude Ventures: tried 8, filled 7 | described 5 -> 12 of 13
+Legal & General Capital: tried 1, filled 1 | described 0 -> 1 of 1
+CRE Venture Capital: tried 16, filled 16 | described 0 -> 16 of 17
+Greycroft: tried 40, filled 31 | described 38 -> 69 of 209
+Floodgate: tried 40, filled 34 | described 30 -> 64 of 122
+Entrepreneurs Roundtable Accelerator (ERA) : tried 40, filled 33 | described 35 -> 68 of 317
+Healthy Ventures: tried 1, filled 1 | described 25 -> 26 of 26
+645 Ventures: tried 1, filled 1 | described 70 -> 71 of 72
+AV8 Ventures: tried 35, filled 25 | described 4 -> 29 of 44
+Hack VC: tried 4, filled 3 | described 1 -> 4 of 5
+Slack Fund: tried 4, filled 4 | described 0 -> 4 of 63
+Fairhaven Capital: tried 4, filled 2 | described 0 -> 2 of 4
+Wing Venture Capital: tried 38, filled 29 | described 0 -> 29 of 62
+Amplify.LA: tried 25, filled 15 | described 62 -> 77 of 87
+Batshit Crazy Ventures: tried 22, filled 12 | described 0 -> 12 of 22
+Version One Ventures: tried 5, filled 3 | described 6 -> 9 of 11
+Afore Capital: tried 40, filled 33 | described 2 -> 35 of 99
+100 Black Angels &amp; Allies Fund: tried 8, filled 4 | described 0 -> 4 of 8
+1kx: tried 40, filled 26 | described 49 -> 75 of 96
+43: tried 3, filled 0 | described 28 -> 28 of 32
+8-Bit Capital: tried 8, filled 7 | described 26 -> 33 of 35
+AAF Management Ltd.: tried 40, filled 20 | described 35 -> 55 of 80
+Acadian Ventures: tried 7, filled 5 | described 41 -> 46 of 48
+Acurio Ventures: tried 40, filled 30 | described 2 -> 32 of 87
+AIX Ventures: tried 4, filled 0 | described 47 -> 47 of 55
+Allen Institute for AI (AI2) Incubator: tried 1, filled 0 | described 46 -> 46 of 47
+Alloy Fund: tried 3, filled 1 | described 12 -> 13 of 16
+Also Capital: tried 12, filled 3 | described 0 -> 3 of 35
+Aperture Venture Capital: tried 2, filled 1 | described 13 -> 14 of 15
+Archetype: tried 40, filled 29 | described 0 -> 29 of 50
+Argon Ventures: tried 4, filled 3 | described 40 -> 43 of 44
+Ascend: tried 40, filled 37 | described 0 -> 37 of 94
+Atento Capital: tried 40, filled 31 | described 0 -> 31 of 86
+Authentic Ventures: tried 40, filled 37 | described 0 -> 37 of 47
+Avalanche VC: tried 31, filled 29 | described 0 -> 29 of 47
+Basecamp Fund: tried 13, filled 13 | described 0 -> 13 of 84
+Baukunst: tried 12, filled 11 | described 32 -> 43 of 44
+Behind Genius Ventures: tried 18, filled 15 | described 15 -> 30 of 33
+Beta Boom: tried 3, filled 1 | described 30 -> 31 of 33
+Bigfoot Capital: tried 1, filled 0 | described 56 -> 56 of 57
+Boro Capital: tried 29, filled 20 | described 0 -> 20 of 31
+Buoyant Ventures: tried 3, filled 2 | described 15 -> 17 of 19
+Cake Ventures: tried 16, filled 14 | described 3 -> 17 of 28
+Calibrate Ventures: tried 28, filled 21 | described 0 -> 21 of 29
+Canvas Ventures: tried 13, filled 11 | described 52 -> 63 of 65
+Castle Island Ventures: tried 1, filled 1 | described 9 -> 10 of 10
+Cathexis Ventures: tried 27, filled 18 | described 89 -> 107 of 116
+Champion Hill Ventures: tried 40, filled 34 | described 0 -> 34 of 45
+Cleo Capital: tried 40, filled 31 | described 0 -> 31 of 66
+Climactic: tried 1, filled 1 | described 18 -> 19 of 19
+Coalition Operators: tried 18, filled 15 | described 45 -> 60 of 63
+Collide Capital: tried 11, filled 10 | described 3 -> 13 of 16
+Conviction: tried 38, filled 34 | described 0 -> 34 of 39
+Cortical Ventures: tried 18, filled 14 | described 0 -> 14 of 19
+Cosmic Venture Partners: tried 16, filled 14 | described 9 -> 23 of 26
+Counterview Capital: tried 29, filled 23 | described 0 -> 23 of 44
+Craft Ventures: tried 33, filled 29 | described 0 -> 29 of 34
+Crew Capital: tried 3, filled 3 | described 11 -> 14 of 39
+Data Tech Fund: tried 35, filled 31 | described 0 -> 31 of 35
+Decibel Partners: tried 20, filled 16 | described 21 -> 37 of 41
+Denver Ventures: tried 40, filled 33 | described 0 -> 33 of 53
+Early Light Ventures: tried 40, filled 33 | described 0 -> 33 of 61
+Elementum Ventures: tried 6, filled 4 | described 0 -> 4 of 6
+Engineering Capital: tried 1, filled 0 | described 0 -> 0 of 43
+Equal Opportunity (EO) Ventures: tried 14, filled 8 | described 6 -> 14 of 20
+Essence VC: tried 40, filled 33 | described 45 -> 78 of 114
+Fika Ventures: tried 40, filled 31 | described 38 -> 69 of 90
+Fin Capital: tried 5, filled 2 | described 0 -> 2 of 5
+Fintech Ventures Fund: tried 18, filled 13 | described 0 -> 13 of 18
+FirstMile Ventures: tried 16, filled 9 | described 48 -> 57 of 64
+focal: tried 18, filled 11 | described 30 -> 41 of 49
+Foundamental: tried 17, filled 9 | described 46 -> 55 of 63
+Function Investments: tried 10, filled 7 | described 0 -> 7 of 10
+GFR Fund: tried 19, filled 9 | described 41 -> 50 of 60
+GFT Ventures: tried 3, filled 2 | described 16 -> 18 of 19
+Glasswing Ventures: tried 9, filled 0 | described 45 -> 45 of 55
+Graham &amp; Walker: tried 25, filled 15 | described 5 -> 20 of 30
+Grand Ventures: tried 2, filled 2 | described 31 -> 33 of 33
+Greater Colorado Venture Fund: tried 40, filled 33 | described 0 -> 33 of 48
+Gutter Capital: tried 24, filled 21 | described 0 -> 21 of 24
+H20 Capital: tried 31, filled 20 | described 0 -> 20 of 39
+Hamilton Ventures: tried 1, filled 1 | described 12 -> 13 of 13
+Heavybit: tried 5, filled 5 | described 30 -> 35 of 38
+Hetz Ventures: tried 32, filled 21 | described 3 -> 24 of 35
+Hike Ventures: tried 4, filled 2 | described 57 -> 59 of 61
+Human Capital: tried 17, filled 15 | described 0 -> 15 of 20
+Infinity Ventures: tried 1, filled 1 | described 25 -> 26 of 26
+Innospark Ventures: tried 1, filled 0 | described 19 -> 19 of 49
+Inovo.vc: tried 6, filled 6 | described 41 -> 47 of 47
+Interlace Ventures: tried 2, filled 2 | described 32 -> 34 of 34
+Jovono: tried 1, filled 1 | described 23 -> 24 of 24
+K50 Ventures: tried 17, filled 16 | described 10 -> 26 of 27
+Kairos HQ: tried 2, filled 1 | described 5 -> 6 of 7
+Kickstart: tried 17, filled 15 | described 3 -> 18 of 25
+Kli Capital: tried 4, filled 4 | described 55 -> 59 of 59
+Knoll Ventures: tried 4, filled 1 | described 29 -> 30 of 34
+Kyber Knight Capital: tried 5, filled 2 | described 29 -> 31 of 34
+Lakehouse Ventures: tried 1, filled 1 | described 0 -> 1 of 1
+Latitud: tried 40, filled 24 | described 0 -> 24 of 143
+Laude Ventures: tried 3, filled 3 | described 20 -> 23 of 23
+LOI Venture: tried 9, filled 9 | described 23 -> 32 of 32
+Long Journey Ventures: tried 40, filled 33 | described 0 -> 33 of 72
+Long Term Impact: tried 4, filled 4 | described 0 -> 4 of 4
+Lorimer Ventures: tried 40, filled 33 | described 4 -> 37 of 58
+Luge Capital: tried 1, filled 0 | described 1 -> 1 of 2
+M13: tried 5, filled 3 | described 0 -> 3 of 5
+MANTIS Venture Capital: tried 40, filled 35 | described 29 -> 64 of 106
+Maple VC: tried 17, filled 14 | described 46 -> 60 of 63
+Material Impact Fund: tried 21, filled 14 | described 13 -> 27 of 35
+Mendoza Ventures: tried 10, filled 7 | described 0 -> 7 of 11
+Mission One Capital: tried 9, filled 7 | described 19 -> 26 of 28
+Mistral Venture Partners: tried 13, filled 10 | described 35 -> 45 of 49
+Moxxie Ventures: tried 40, filled 31 | described 8 -> 39 of 58
+Necessary Ventures: tried 2, filled 2 | described 35 -> 37 of 37
+Neo: tried 3, filled 3 | described 76 -> 79 of 79
+New Age Capital: tried 3, filled 1 | described 8 -> 9 of 11
+Next Play Ventures: tried 40, filled 37 | described 0 -> 37 of 66
+NOEMIS Ventures: tried 28, filled 19 | described 0 -> 19 of 34
+Offline Ventures: tried 3, filled 2 | described 14 -> 16 of 17
+Operator Collective: tried 40, filled 35 | described 0 -> 35 of 60
+OSS Capital L.P.: tried 25, filled 23 | described 0 -> 23 of 31
+Outlander VC: tried 6, filled 4 | described 0 -> 4 of 6
+Outsiders Fund: tried 3, filled 1 | described 29 -> 30 of 32
+Overwater Ventures: tried 1, filled 1 | described 16 -> 17 of 17
+Pebblebed: tried 1, filled 0 | described 30 -> 30 of 31
+Primetime Partners: tried 8, filled 3 | described 32 -> 35 of 40
+Quest Venture Partners: tried 1, filled 1 | described 4 -> 5 of 5
+Race Capital: tried 28, filled 18 | described 6 -> 24 of 35
+Rainfall Ventures: tried 40, filled 32 | described 0 -> 32 of 100
+Red Beard Ventures: tried 40, filled 20 | described 54 -> 74 of 122
+REMUS Capital: tried 7, filled 6 | described 15 -> 21 of 23
+Restive Ventures: tried 40, filled 37 | described 0 -> 37 of 78
+Redbud.vc: tried 33, filled 28 | described 3 -> 31 of 36
+ScOp Venture Capital: tried 2, filled 1 | described 39 -> 40 of 41
+Scout Ventures: tried 30, filled 22 | described 6 -> 28 of 37
+Sentiero Ventures: tried 19, filled 13 | described 0 -> 13 of 19
+Seven Seven Six: tried 40, filled 31 | described 0 -> 31 of 120
+Sfermion: tried 40, filled 31 | described 0 -> 31 of 48
+South Park Commons: tried 8, filled 7 | described 30 -> 37 of 39
+Spice Capital: tried 18, filled 8 | described 25 -> 33 of 43
+Squadra Ventures: tried 3, filled 3 | described 27 -> 30 of 30
+Stage Venture Partners: tried 29, filled 24 | described 0 -> 24 of 29
+Struck Capital: tried 21, filled 15 | described 43 -> 58 of 64
+Supermoon Capital: tried 4, filled 2 | described 14 -> 16 of 18
+Supernode Ventures: tried 19, filled 13 | described 23 -> 36 of 43
+Tapestry VC: tried 2, filled 2 | described 7 -> 9 of 9
+Ten VC: tried 16, filled 5 | described 0 -> 5 of 27
+Ten13 VC: tried 6, filled 3 | described 49 -> 52 of 56
+The Venture Collective (TVC): tried 6, filled 3 | described 57 -> 60 of 63
+TMV: tried 40, filled 29 | described 0 -> 29 of 74
+TQ Ventures: tried 40, filled 35 | described 12 -> 47 of 123
+Twelve Below: tried 10, filled 7 | described 22 -> 29 of 32
+Type One Ventures: tried 8, filled 8 | described 30 -> 38 of 42
+Uncommon Capital: tried 18, filled 14 | described 10 -> 24 of 28
+Undeterred Capital: tried 2, filled 2 | described 25 -> 27 of 27
+Unlock Venture Partners: tried 4, filled 1 | described 31 -> 32 of 35
+Upslope Ventures: tried 40, filled 28 | described 0 -> 28 of 59
+Variant: tried 40, filled 30 | described 0 -> 30 of 71
+Vertex Ventures: tried 7, filled 5 | described 8 -> 13 of 16
+Vestigo Ventures: tried 18, filled 16 | described 12 -> 28 of 30
+Virtue VC: tried 3, filled 1 | described 22 -> 23 of 25
+VITALIZE Venture Capital: tried 40, filled 33 | described 0 -> 33 of 66
+Voyager: tried 28, filled 19 | described 4 -> 23 of 33
+Wedbush Ventures: tried 10, filled 4 | described 34 -> 38 of 44
+Wonder Ventures: tried 17, filled 12 | described 72 -> 84 of 89
+Worklife: tried 7, filled 0 | described 28 -> 28 of 37
+Workshop Venture Partners: tried 30, filled 26 | described 5 -> 31 of 35
+Y Combinator: tried 5, filled 3 | described 0 -> 3 of 5
+YL Ventures: tried 10, filled 6 | described 16 -> 22 of 26
+Zero Prime Ventures: tried 31, filled 28 | described 12 -> 40 of 43
+Allison Wood Ventures: tried 7, filled 5 | described 0 -> 5 of 7
+Underscore VC: tried 40, filled 34 | described 0 -> 34 of 54
+Lumina Impact Ventures: tried 11, filled 8 | described 0 -> 8 of 11
+Scaleup Mediafund: tried 17, filled 14 | described 0 -> 14 of 17
+Gemme Venture: tried 16, filled 7 | described 2 -> 9 of 18
+97212 Ventures: tried 1, filled 0 | described 19 -> 19 of 20
+AI Fund: tried 34, filled 26 | described 4 -> 30 of 56
+Ardent Venture Partners: tried 1, filled 0 | described 3 -> 3 of 4
+Flucas Ventures: tried 40, filled 30 | described 0 -> 30 of 286
+Konvoy Ventures: tried 12, filled 7 | described 40 -> 47 of 52
+Operator Partners: tried 1, filled 0 | described 4 -> 4 of 5
+Illuminate Financial: tried 40, filled 36 | described 0 -> 36 of 41
+Samsung NEXT: tried 40, filled 34 | described 0 -> 34 of 89
+Qiming Venture Partners: tried 40, filled 16 | described 0 -> 16 of 379
+GV: tried 9, filled 7 | described 1 -> 8 of 112
+Cambridge Angels: tried 40, filled 28 | described 0 -> 28 of 66
+Broadhaven: tried 9, filled 7 | described 0 -> 7 of 9
+Bvlp: tried 1, filled 1 | described 21 -> 22 of 42
+Initialized Capital: tried 5, filled 1 | described 0 -> 1 of 5
+Panache Ventures: tried 40, filled 30 | described 50 -> 80 of 96
+Portland Seed Fund: tried 40, filled 31 | described 10 -> 41 of 116
+Preface Ventures: tried 40, filled 30 | described 1 -> 31 of 43
+Quiet Capital: tried 5, filled 3 | described 0 -> 3 of 165
+Scribble Ventures: tried 40, filled 32 | described 0 -> 32 of 109
+Sterling Road: tried 16, filled 10 | described 98 -> 108 of 114
+Verissimo Ventures: tried 2, filled 0 | described 0 -> 0 of 2
+Rockstart: tried 30, filled 23 | described 10 -> 33 of 54
+Capital Innovators: tried 40, filled 24 | described 5 -> 29 of 82
+Recursive Ventures: tried 2, filled 1 | described 0 -> 1 of 2
+wrote: 477 firms, 7814/10227 descriptions found

@@ -1,0 +1,26 @@
+[1/123] Acadian Ventures — 2 steps, 1¢ | richness 84→84 | points 5→5 | l2 5→5 | portfolio 39(0)→48(41) | partners 2→2
+      done firecrawl_website  merged=[sectors_l2,sectors_raw,portfolio_companies]
+      stopped   merged=[]
+[2/123] AAF Management Ltd. — 2 steps, 1¢ | richness 65→65 | points 3→3 | l2 4→4 | portfolio 80(0)→80(35) | partners 0→0
+      done firecrawl_website  merged=[portfolio_companies]
+      stopped   merged=[]
+[3/123] Acurio Ventures — 2 steps, 1¢ | richness 66→66 | points 0→0 | l2 10→10 | portfolio 87(0)→87(2) | partners 9→9
+      done firecrawl_website  merged=[sectors_raw,portfolio_companies]
+      stopped   merged=[]
+[4/123] Adjacent — 1 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 65(0)→65(0) | partners 1→1
+      stopped   merged=[]
+[5/123] AI Fund — 1 steps, 1¢ | richness 72→72 | points 5→5 | l2 0→0 | portfolio 43(4)→43(4) | partners 2→2
+      error firecrawl_website  merged=[] err=extract failed: extract dashscope 429: 429 "The model is currently at capacity d
+[6/123] Alloy Fund — 0 steps, 0¢ | richness 52→52 | points 0→0 | l2 6→6 | portfolio 16(0)→16(0) | partners 3→3
+[7/123] Alpine Ventures — 0 steps, 0¢ | richness 45→45 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[8/123] Alt Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 12(0)→12(0) | partners 3→3
+[9/123] ANIM Fund — 0 steps, 0¢ | richness 55→55 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[10/123] ANIMO Ventures — 0 steps, 0¢ | richness 76→76 | points 7→7 | l2 0→0 | portfolio 48(0)→48(0) | partners 3→3
+[11/123] Anti Fund — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 2→2
+[12/123] Adapt Ventures — 1 steps, 1¢ | richness 41→56 | points 0→0 | l2 0→10 | portfolio 59(0)→59(57) | partners 2→2
+      done firecrawl_website  merged=[sectors_l2,portfolio_companies]
+HALTED: the harness took no steps for 6 rows in a row (scraper paused? see scripts/system-state.mjs)
+STOPPED at spend cap: 111 row(s) not started
+
+12/12 ran | tool spend 5¢ | avg richness 55.6 → 56.8 | rows gaining thesis points 0 | rows gaining described portfolio 4
+snapshots: ../docs/match-audit/pf-out-r1.json

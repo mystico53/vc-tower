@@ -1,0 +1,239 @@
+"Qurio pre-seed: portfolio-aware, Dec 2026" jtuQi2xm9iQRULrZF8Dn | graded 238 | 65+ 107 | shortlisted 99 | keep 25 | excluded 11
+  1  94 keep     Neo [vcsheet_neo] top+comparable holds:Warp/Replit/Cursor/Cognition | Explicit pre-seed stage, check fits; backs Warp, Cursor, Cognition, Replit; US/US. | 
+  2  89 keep     AIX Ventures [vcsheet_aix-ventures] top+comparable holds:Lovable/Windsurf | Pre-seed stage, $100k-1M check fits; backs Lovable, Windsurf (vibe coding) and AI/devtools focus. | 
+  3  89 -        Abstract Ventures [vcsheet_abstract-ventures] top+comparable+portfolio holds:Lindy/Replit/Cognition | Pre-seed stage confirmed, $100k–$1M check fits, AI/devtools thesis, backs Lindy, Replit, Cognition. | 
+  4  89 -        Quiet Capital [vcsheet_quiet-capital] comparable holds:Coda/Lovable/Cursor/Cognition | Stage and check fit; backs Coda, Cursor, Lovable, Cognition (AI workspace/agent comparables). | 
+  5  88 keep     Todd and Rahul&#39;s Angel Fund [vcsheet_todd-and-rahul-s-angel-fund] top+comparable holds:Manifold | Stage pre-seed confirmed, check $250-750k fits, backs Manifold (comparable), sectors AI/SaaS. | 
+  6  88 keep     Bloomberg Beta [1260] top+comparable holds:Replit | Pre-seed stage and check fit; future-of-work/AI/devtools thesis; backs Replit. | 
+  7  88 -        Gradient Ventures [2998] top+portfolio | Stage pre-seed confirmed; check $100k-10M fits; AI-focused thesis; backs Reclaim, Chili Piper, Silverstream (AI agent/workspace tools); US HQ. | 
+  8  88 -        Craft Ventures [vcsheet_craft-ventures] top+comparable holds:Replit/Glean | Pre-seed confirmed, $50k-$50M check fits, backs Replit and Glean (AI workspace), metrics-driven SaaS playbook. | 
+  9  88 -        FPV Ventures [vcsheet_fpv-ventures] comparable holds:Manifold | Stage and check fit confirmed; backs Manifold; AI/SaaS overlap. | 
+ 10  88 -        Wing Venture Capital [83] portfolio | Pre-seed stage confirmed, $200k–$20M check fits, B2B AI/devtools thesis, portfolio has AI workspace tools. | 
+ 11  86 excluded Unusual Ventures [2473] top+comparable holds:Mem | Pre-seed stage, $100k-15M check fits; backs Mem (AI workspace) and AI/devtools focus. | 
+ 12  86 keep     Next Play Ventures [vcsheet_next-play-ventures] comparable holds:Notion/Warp/The Browser Company/Figma | Stage and check fit; backs Notion, Figma, The Browser Company (workspace/comparable tools). | 
+ 13  85 keep     Remote First Capital [vcsheet_remote-first-capital] top+portfolio | Explicit pre-seed stage, check fits; thesis on remote-work tools; Qatalog AI work hub in portfolio; US geography. | 
+ 14  85 keep     Worklife [vcsheet_worklife] top | Stage and check fit confirmed; thesis Future of Work/Devtools; portfolio includes Buildship (AI agents), voiceflow.com (AI agent platform). | 
+ 15  85 keep     AltaIR Capital [821] top+comparable holds:Miro/Anytype | Stage pre-seed confirmed; thesis explicitly names Productivity Tools, Future of Work, AI and SaaS; portfolio has Miro, Anytype, Taskade, Fibery, Sunsama, Hints—closest workspace/productivity comparables. | 
+ 16  85 -        Active Capital [2938] top | Explicit pre-seed stage, check fits, B2B SaaS/AI/devtools thesis, hands-on pre-seed lead. | 
+ 17  85 keep     BoxGroup [1407] top+comparable+portfolio holds:Warp/Cursor | Stage and check fit; backs Cursor and Warp (AI coding agents). | 
+ 18  84 keep     Chapter One Ventures [vcsheet_chapter-one-ventures] top+comparable+portfolio holds:Raycast/Superhuman | Explicit pre-seed stage, check fits; backs Raycast & Superhuman; US/US. | 
+ 19  84 excluded SHL Capital [vcsheet_shl-capital] round_fit | Stage pre-seed confirmed, check $100-250k fits, thesis explicitly B2B SaaS/future of work/developer tools. | 
+ 20  83 -        Operator Partners [vcsheet_operator-partners] top+comparable holds:Cognition | Stage pre-seed confirmed, check $250k-$300k fits, Devtools/future-of-work thesis, backs Cognition (AI coding agent). | 
+ 21  83 -        M13 [vcsheet_m13] portfolio | Stage pre-seed confirmed; check fits; Mosaic (AI desktop) in portfolio. | 
+ 22  82 keep     Kearny Jackson [vcsheet_kearny-jackson] top+comparable holds:Notion/Cognition/Figma | Stage pre-seed confirmed; check $200k–$400k fits; Notion, Figma, Cognition in portfolio. | 
+ 23  80 -        Abstraction Capital [170] top | Pre-seed stage and $50-400k check fit; explicit devtools thesis; portfolio includes Nozomio, Axiom, Jamsocket (context/browser tools). | 
+ 24  80 keep     Act One Ventures [1693] top | Pre-seed stage, $300k-1M check fits; AI-native OS thesis and AutoStep, Metatate, AG2 in portfolio. | 
+ 25  80 -        Boldstart Ventures [1378] top+comparable holds:Superhuman | Pre-seed stage; check fits as lead only; backs Superhuman (AI email); enterprise devtools thesis. | Minimum check equals round top.
+ 26  80 keep     Flybridge [1704] top | Pre-seed stage, $250k-3M check fits; AI agents thesis and talktastic.ai, Cohesive, Crew AI in portfolio. | 
+ 27  79 -        Array Ventures [vcsheet_array-ventures] top | Pre-seed stage confirmed, $250k–$3M check fits, AI agents & devtools thesis, portfolio has AI workflow agents. | 
+ 28  79 -        First Star Ventures [1812] top | Explicit pre-seed stage, check fits, AI/devtools thesis, Zep (AI agent memory) in portfolio. | 
+ 29  79 -        Outset Capital [vcsheet_outset-capital] top | Explicit pre-seed stage, AI/devtools/future-of-work thesis, Browserbase and Hedra in portfolio. | Check size unknown
+ 30  79 excluded Amino Capital [2320] top+comparable holds:Replit | Pre-seed stage confirmed; $100k–$10M check fits; AI/SaaS thesis; Replit comparable. | No workspace/productivity evidence; data-driven and crypto tilt.
+ 31  79 -        Form Capital [vcsheet_form-capital] comparable+portfolio holds:Linear | Stage/check fit; backs Linear; design-focused thesis; devtools/SaaS overlap. | 
+ 32  79 keep     Visionaries Club [vcsheet_visionaries-club] comparable holds:Miro/Lovable | Stage confirmed; check unknown; backs Miro and Lovable; portfolio has lovable.dev, miro.com, n8n.io (workflow automation). | Check size unknown.
+ 33  78 -        Glasswing Ventures [vcsheet_glasswing-ventures] top | Stage pre-seed confirmed; check fits; samepage.inc (human+agent workspace) in portfolio. | 
+ 34  78 keep     Fuel Capital [vcsheet_fuel-capital] comparable holds:Figma | Stage fit; backs Figma; devtools/SaaS overlap; minimum equals round top. | Must lead to fit $500k minimum.
+ 35  78 -        Valia Ventures [156] portfolio | Pre-seed stage and check fit; AI/SaaS thesis; portfolio includes Yutori, graphlit.com (AI agents, context sync). | 
+ 36  78 keep     Long Journey Ventures [vcsheet_long-journey-ventures] comparable holds:Notion | Stage pre-seed confirmed; check fits; Notion (context workspace) in portfolio. | 
+ 37  78 -        WndrCo [1626] comparable holds:Figma | Stage likely (seed listed); check fits; future-of-work/AI thesis; backs Figma. | Stage not explicitly pre-seed.
+ 38  78 -        CRV [249] comparable holds:Cursor | Stage pre-seed confirmed; backs Cursor (AI coding comparable); AI/SaaS overlap; US HQ. | Minimum check equals round top.
+ 39  77 keep     base case capital [vcsheet_base-case-capital] top+comparable+portfolio holds:Windsurf | Likely pre-seed; $100k–$5M check fits; backs Windsurf (AI code editor). | Stage not explicit.
+ 40  77 -        Homebrew [2461] top+portfolio | Stage likely, check fits, AI/SaaS thesis, Cove (AI workspace) and Scuba (context engine) in portfolio. | Stage not explicitly pre-seed.
+ 41  77 keep     S &amp; R Angel Fund [vcsheet_s-r-angel-fund] comparable holds:Replit | Explicit pre-seed stage; check fits; backs Replit (dev tools). | Generalist thesis.
+ 42  76 -        43 [vcsheet_43] top | Explicit pre-seed stage, check fits; thesis day-0 pre-product; US/US. | 
+ 43  75 -        FullCircle [vcsheet_fullcircle] top+portfolio | Pre-seed stage confirmed, $500k check fits as lead, thesis on Future of Work and AI agents, portfolio has mixus.ai (email agents) and suits.ai (agency AI agents). | Minimum check equals top of round; would need to lead.
+ 44  75 -        Sterling Road [vcsheet_sterling-road] top | Explicit pre-seed stage, check fits, AI_ML/SaaS/devtools thesis, Novl (AI OS) in portfolio. | 
+ 45  75 -        Hannah Grey [vcsheet_hannah-grey] portfolio | Stage pre-seed confirmed; check $350k–$1M fits; mixus.ai (email agents) in portfolio. | 
+ 46  75 keep     Script Capital [vcsheet_script-capital] comparable holds:Anytype | Stage pre-seed confirmed, check $500k equals round top (lead only), backs Anytype (workspace), sectors AI/SaaS/devtools. | Must lead entire round.
+ 47  75 keep     LAUNCH [1356] comparable holds:Superhuman | Pre-seed stage and check fit; backs Superhuman; AI/SaaS overlap. | Angel group, limited fund capacity.
+ 48  74 -        TwentyTwo VC [vcsheet_twentytwo-vc] top | Stage likely (seed listed), check $50-250k fits, thesis explicitly pre-launch devtools, portfolio Cron (calendar), BuildBuddy (dev infra). | 
+ 49  74 excluded Mango Capital [vcsheet_mango-capital] top | Stage pre-seed confirmed; check fits; thesis on agent/infra tools; Novu, Clutch, Moderne in portfolio. | 
+ 50  74 -        Essence VC [vcsheet_essence-vc] top+comparable+portfolio holds:Warp | Pre-seed confirmed, $10k-$10M check fits, AI/devtools thesis, backs Warp (AI coding infra), Cline (AI coding agent). | Infra-focused thesis; workspace product is application layer.
+ 51  74 -        Factorial Capital [vcsheet_factorial-capital] top+portfolio | Pre-seed confirmed, $500k check fits as lead, AI/B2B productivity thesis, portfolio has GitButler (AI coding), Factory AI (coding agents), Flora (AI canvas). | Minimum check equals round top
+ 52  74 -        Race Capital [vcsheet_race-capital] top | Stage and check fit; productivity and devtools in thesis; getunbound.ai (AI governance for coding agents) in portfolio. | 
+ 53  74 -        8-Bit Capital [vcsheet_8-bit-capital] top | Pre-seed stage confirmed, $100k–$1M check fits, AI/SaaS thesis, portfolio has AI agent tools. | 
+ 54  74 -        SaaS Ventures [315] top | Pre-seed stage, $75-200k check fits; AI/devtools/SaaS thesis and Courier, Trelent, UpTime in portfolio. | 
+ 55  74 excluded Defy.vc [1971] top | Stage pre-seed confirmed, check $100k-$10M fits, SaaS/Enterprise/AI thesis, Town (AI assistant) in portfolio. | No direct devtools or productivity comparables.
+ 56  74 excluded Beta Boom [vcsheet_beta-boom] round_fit | Pre-seed stage, $150k–$350k check fits; Agentic AI and Future-of-Work thesis. | 
+ 57  74 -        Unshackled Ventures [241] round_fit | Pre-seed confirmed, $200k–$500k check fits, AI/SaaS thesis, portfolio includes Luminai (enterprise automation). | Thesis is immigrant-founder visa sponsorship; founder not immigrant.
+ 58  74 -        Recursive Ventures [vcsheet_recursive-ventures] round_fit | Pre-seed confirmed, AI/data/SaaS thesis, portfolio includes Placer.ai (location-intel SaaS). | Check size unknown
+ 59  74 -        Floodgate [696] comparable holds:Mem | Stage fit; backs Mem; AI/SaaS overlap; minimum equals round top. | Must lead to fit $500k minimum.
+ 60  74 -        Slack Fund [819] comparable+portfolio holds:Lovable/Glean | Stage fit likely (seed/growth); thesis targets enterprise tech; backs Glean and Lovable (AI workspace/agent comparables); US HQ. | Pre-seed not explicitly listed; check size unknown.
+ 61  73 -        Heavybit [vcsheet_heavybit] top | Stage pre-seed confirmed; check $500k equals round top (lead only); Netlify, Continue in portfolio. | Check size requires leading the round
+ 62  73 -        Ardent Venture Partners [vcsheet_ardent-venture-partners] top | Explicit pre-seed stage, check fits, AI-native/SaaS thesis, Drillbit (AI receptionist) in portfolio. | 
+ 63  73 -        Antler [377] top+comparable holds:Lovable | Stage pre-seed confirmed; check $100k fits; backs Lovable (AI full-stack engineer comparable); AI/SaaS overlap. | HQ Asia-Pacific; invests globally.
+ 64  73 -        Concrete Rose Capital [vcsheet_concrete-rose-capital] comparable holds:Notion/The Browser Company/Figma | Explicit pre-seed stage; check fits; backs Notion, Figma. | Under-represented-founder focus.
+ 65  72 -        Chingona Ventures [vcsheet_chingona-ventures] top | Pre-seed stage, $250k-2M check fits; future-of-work thesis and hoop.app, outrival.com in portfolio. | 
+ 66  72 keep     The 20VC Fund [vcsheet_the-20vc-fund] comparable holds:Cognition | Stage/check fit; backs Cognition; AI/SaaS overlap. | 
+ 67  72 -        Pear VC [1925] comparable+portfolio holds:Cognition | Stage likely (seed fund); $250k–$3M check fits; AI/SaaS thesis; Cognition (AI coding agent) comparable. | Stage not explicitly pre-seed.
+ 68  71 excluded Redbud.vc [vcsheet_scale-vc] top | Explicit pre-seed stage, check fits, AI/SaaS thesis, operator-led early-stage focus. | 
+ 69  71 -        Underscore VC [1955] comparable+portfolio holds:Coda | Pre-seed stage confirmed; check size unknown; AI/SaaS thesis; Coda, macro.com (email+tasks+agents) comparables. | Check size unknown.
+ 70  70 -        focal [vcsheet_focal] top | Pre-seed confirmed, $100k+ check fits, AI/devtools thesis, portfolio has easycode.ai (AI coding), technical founders focus. | 
+ 71  70 -        Notation Capital [1469] top | Pre-seed stage and check fit; devtools thesis; portfolio includes Duckly, QA Wolf. | Web3/crypto tilt, no AI workspace evidence.
+ 72  70 excluded Authentic Ventures [vcsheet_authentic-ventures] top+portfolio | Pre-seed stage, $100k-1M check fits; AI/SaaS focus and Adapt, Alterion, Cerebrium in portfolio. | 
+ 73  70 -        Dropbox Ventures [vcsheet_dropbox-ventures] top | Stage likely (seed listed), check $100k-$1M fits, Future of Work/AI thesis, Bardeen.ai in portfolio. | Stage not explicitly confirmed for pre-seed.
+ 74  70 -        Zero Prime Ventures [vcsheet_zero-prime-ventures] top+portfolio | Pre-seed stage confirmed; check unknown; portfolio includes qontext.ai (context repo) and agno.com (agent platform) matching AI canvas workspace. | Check size unknown.
+ 75  70 -        Cortical Ventures [vcsheet_cortical-ventures] top+portfolio | Explicit pre-seed stage, check fits as lead, AI/devtools thesis, E2B (AI agent cloud) in portfolio. | Must lead entire $500k round
+ 76  70 -        Amplify.LA [920] top+comparable holds:Figma | Pre-seed stage confirmed, $500k lead-only check equals round top, backs Figma, AI/SaaS overlap. | Lead-only at round maximum.
+ 77  70 -        Aurelia Ventures [vcsheet_aurelia-ventures] top | Stage and check fit; general B2B SaaS/AI thesis, no comparable portfolio. | No direct evidence of similar product focus.
+ 78  70 -        Moxxie Ventures [vcsheet_moxxie-ventures] comparable holds:Rewind | Stage likely (seed); check $250k–$1.5M fits; Rewind (context AI) in portfolio. | Stage not explicitly pre-seed.
+ 79  70 -        Greylock [2360] comparable holds:Coda/Bolt/Figma | Stage likely; backs Coda, Figma; AI/SaaS overlap; minimum equals round top. | Minimum check $500,000 is the whole of the $500,000 round.
+ 80  70 -        Browder Capital [vcsheet_browder-capital] round_fit | Pre-seed stage confirmed; $100k–$10M check fits; thesis targets under-25 founders. | Founder age focus may not match.
+ 81  70 -        Spark Capital [1277] comparable holds:Granola | Stage likely; check fits; backs Granola; AI-native/future-of-work thesis. | Stage not explicitly pre-seed.
+ 82  69 excluded Surface Ventures [vcsheet_surface-ventures] top | Stage pre-seed confirmed, check $500k equals round top (lead only), sectors AI/devtools/SaaS/futureofwork. | Must lead entire round.
+ 83  69 -        Lombardstreet Ventures [670] top+comparable holds:Notion | Explicit pre-seed stage; backs Notion; check size unknown. | Check size unknown
+ 84  69 -        Charge Ventures [2510] top | Pre-seed stage, $500k lead-only check; AI/SaaS/future-of-work thesis and HeyBoss AI, Rella in portfolio. | Minimum check equals round top.
+ 85  69 -        Ascend [vcsheet_ascend] top | Explicit pre-seed stage, $250k–$750k check fits, AI/SaaS thesis, portfolio includes solo-AI tools. | Seattle-focused fund; LA startup.
+ 86  69 -        Cowboy Ventures [2971] top | Stage pre-seed confirmed, check $500k equals round top, AI/devtools/future-of-work thesis, Mintive (AI agents) in portfolio. | Minimum check equals round top.
+ 87  69 -        Pioneer [vcsheet_pioneer] portfolio | Stage fits; AI_ML/DevTools sectors; E2B, Roboflow, Railway in portfolio. | Stopped new investments in 2024
+ 88  69 keep     NextView Ventures [2138] comparable holds:The Browser Company | Pre-seed stage confirmed; $400k–$4M check fits; AI/SaaS thesis; Arc (browser workspace) comparable. | Consumer focus; no explicit productivity/workspace evidence.
+ 89  69 -        Reach Capital [1495] comparable holds:Replit | Stage likely; check fits; backs Replit; future-of-work overlap. | Education thesis, no direct workspace comparables.
+ 90  68 keep     Afore Capital [99] top+portfolio | Explicit pre-seed stage, check fits; thesis pre-traction; check size equals round top so must lead. | Minimum check equals round top
+ 91  68 -        Pebblebed [vcsheet_pebblebed] top | Stage and check fit; AI systems/developer platforms thesis; no comparable portfolio companies. | 
+ 92  68 keep     Weekend Fund [vcsheet_weekend-fund] top | Stage and check fit confirmed; portfolio includes voiceflow.com (AI agents) and Limrun (cloud devices for AI agents). | Thesis leans consumer/weird B2B, not productivity
+ 93  68 -        Bling Capital [vcsheet_bling-capital] top+portfolio | Pre-seed stage, $400k–$3M check fits; AI/SaaS thesis; portfolio has AI agent tools. | 
+ 94  68 -        Geek Ventures [vcsheet_geek-ventures] top | Stage pre-seed confirmed, check $200k-$800k fits, AI/SaaS thesis, Zencoder (AI coding agent) in portfolio. | No direct productivity or workspace evidence.
+ 95  68 -        Coalition Operators [vcsheet_coalition-operators] round_fit+portfolio | Pre-seed stage confirmed; AI/SaaS thesis; portfolio includes agent and dev-tool companies. | Check size unknown.
+ 96  68 -        TMV [vcsheet_tmv] comparable holds:Lovable | Stage pre-seed confirmed, check unknown, sectors AI, backs Lovable (AI workspace). | Check size unknown.
+ 97  68 -        Calibrate Ventures [vcsheet_calibrate-ventures-a2bfa] comparable holds:Manifold | Likely pre-seed; backs Manifold (comparable); AI/enterprise thesis. | Stage not explicitly confirmed.
+ 98  67 -        Precursor Ventures [2315] top+comparable holds:Superhuman | Pre-seed stage confirmed; $250k–$500k check fits; SaaS thesis; Superhuman (AI productivity) comparable. | Generalist; no explicit AI or workspace focus.
+ 99  67 -        Flucas Ventures [vcsheet_flucas-ventures] comparable+portfolio holds:Miro/Rewind | Pre-seed confirmed, $250k-$5M check fits, backs Miro and Rewind (comparables), AI sector overlap. | Generalist thesis, less specific sector evidence.
+100  67 -        Khosla Ventures [591] comparable holds:Replit/Cognition/Glean | Stage likely; check equals round top; backs Replit, Cognition. | Minimum check $500,000 is the whole of the $500,000 round.
+101  66 -        Watertower Ventures [3081] top | Explicit pre-seed stage, check fits, AI/SaaS thesis, DocJuris and Built in portfolio. | No workspace or productivity comparables.
+102  65 -        OVO Fund [447] top | Pre-seed stage, $250-500k check fits; general AI/SaaS thesis but no comparable portfolio evidence. | Thin evidence of thesis fit.
+103  65 -        Pathbreaker Ventures [1020] top+comparable holds:Superhuman | Pre-seed stage, $250k-1M check fits; backs Superhuman (AI productivity) but robotics/hardware focus. | Hardware/robotics thesis mismatch.
+104  65 -        Rainfall Ventures [vcsheet_rainfall-ventures] top | Explicit pre-seed stage, check fits as lead, AI/devtools/SaaS thesis, Any.do and Adalo in portfolio. | Must lead entire round
+105  65 -        Seven Seven Six [vcsheet_seven-seven-six] comparable holds:Linear/Rewind | Stage fit; backs Linear, Rewind; SaaS overlap; minimum equals round top. | Must lead to fit $500k minimum.
+106  65 -        Abstract [vcsheet_abstract] comparable holds:Lindy/Replit/Cognition | Stage fit likely, backs Lindy/Replit/Cognition, AI/devtools overlap, but check size unknown. | Check size unknown.
+107  65 -        A.Capital Ventures [vcsheet_a-capital-ventures] comparable holds:Notion/Replit | Stage unknown, backs Notion/Replit, AI/devtools overlap, but no stage or check data. | Stage and check unknown.
+108  64 -        Offline Ventures [vcsheet_offline-ventures] top+comparable holds:Notion | Stage and check fit; backs Notion; thesis on offline-born ideas. | Thesis mismatch
+109  64 excluded Operator Collective [vcsheet_operator-collective] top+comparable+portfolio holds:Lovable | Stage likely (seed listed), check $500k equals round top, AI/devtools/future-of-work thesis, Lovable in portfolio. | Minimum check $500,000 is the whole of the $500,000 round.
+110  64 -        v1.vc [vcsheet_v1-vc] top | Stage likely, check fits, AI/devtools/SaaS overlap, Builder.io in portfolio. | 
+111  64 -        New Stack Ventures [vcsheet_new-stack-ventures] top | Stage and check fit; general AI/SaaS thesis, no comparable portfolio. | No direct evidence of similar product focus.
+112  64 -        Cubit Capital [vcsheet_cubit-capital] comparable holds:Superhuman | Explicit pre-seed stage; backs Superhuman; Future of Work overlap. | Check equals round top; must lead.
+113  64 -        Contrary Capital [vcsheet_contrary-capital] comparable holds:Warp/Replit | Generalist US AI/SaaS/Devtools thesis; backs Replit and Warp; no stage or check data. | Stage and check size unknown.
+114  63 -        Leadout Capital [vcsheet_leadout-capital] top | Stage pre-seed confirmed, check $250k-$1.5M fits, Devtools/SaaS thesis. | No portfolio evidence of productivity or AI canvas tools.
+115  63 -        MAGIC Fund [vcsheet_magic-fund] top | Stage likely (seed listed), check fits, AI/SaaS thesis, RETOOL and Draftbit in portfolio. | 
+116  63 -        Green Egg Ventures [vcsheet_green-egg-ventures] top+portfolio | Explicit pre-seed stage, check fits, AI/SaaS thesis, Kiwi for Gmail in portfolio. | 
+117  63 -        HubSpot Ventures [vcsheet_hubspot-ventures] comparable holds:Lovable | Stage likely (seed); check $500k equals round top (lead only); Lovable in portfolio. | Minimum check $500,000 is the whole of the $500,000 round.
+118  63 -        GV [1428] comparable holds:Bolt | Stage likely; check fits; backs Bolt; AI/devtools overlap. | Corporate VC, stage not explicitly pre-seed.
+119  63 -        Shrug Capital [1575] comparable holds:Mem | Explicit pre-seed stage; check fits; backs Mem (AI notes). | Consumer thesis, thin sector evidence.
+120  62 -        Impatient Ventures [vcsheet_impatient-ventures] top+comparable holds:Cognition | Stage pre-seed confirmed; check unknown; Cognition in portfolio. | Check size unknown
+121  62 -        Oceans [vcsheet_oceans] top | Stage fits; AI/SaaS/future-of-work thesis; no comparable portfolio companies. | Check size unknown
+122  61 -        The Fund [386] round_fit | Pre-seed confirmed, $50k–$250k check fits, sector overlap SaaS, 194 portfolio companies. | Generalist thesis; no AI or workspace evidence.
+123  61 -        Daft Capital [vcsheet_daft-capital] comparable holds:Lovable/Rewind | Stage fit is 'likely' (seed only stored), backs Lovable and Rewind (comparables). | No check size stored; generalist thesis.
+124  60 -        1517 Fund [1720] top | Pre-seed stage and $50-400k check fit; AI/SaaS thesis; portfolio includes nTopology, FOSSA, Deepgram (devtools/SaaS). | 
+125  60 -        Basecamp Fund [vcsheet_basecamp-fund] top | Stage pre-seed confirmed, check $250k-$1M fits, generalist AI/SaaS thesis. | No specific devtools or productivity portfolio evidence.
+126  60 -        SuperAngel.Fund [257] top | Stage pre-seed confirmed, check $25k-$250k fits, Future of Work/SaaS thesis. | Consumer/CPG focus; no devtools or productivity evidence.
+127  60 -        Picks &amp; Shovels [vcsheet_picks-shovels] top | Stage fits; AI infra & devtools thesis; Mastra (AI agents) in portfolio. | Check size unknown.
+128  60 -        Zelda Ventures [vcsheet_zelda-ventures] top+portfolio | Stage likely (seed/series-a); check fits; portfolio has questionbase.com, octagonfi.com, pullflow.com (AI workspace tools). | Stage not explicitly pre-seed
+129  60 -        KohFounders [2511] top | Explicit pre-seed stage, future-of-work thesis, check unknown. | Check size unknown
+130  60 -        Lorimer Ventures [vcsheet_lorimer-ventures] top | Stage and check fit; general AI/SaaS thesis, no comparable portfolio companies. | No direct evidence of similar product focus.
+131  60 -        Alloy Fund [vcsheet_alloy-fund] top | Stage and check fit; Vellum (AI agents), Basis (AI agents for accountants) in portfolio. | Thesis focus on regulated verticals.
+132  60 -        Decibel Partners [vcsheet_decibel-partners] portfolio | Stage fit is 'likely' (seed only stored), $100k-$10M check fits, AI/devtools sectors. | Cybersecurity-focused thesis; no productivity/workspace evidence.
+133  60 -        MANTIS Venture Capital [vcsheet_mantis-venture-capital] comparable holds:Superhuman/Bolt | Stage likely (seed); check $500k equals round top (lead only); Superhuman, Stackblitz in portfolio. | Minimum check $500,000 is the whole of the $500,000 round.
+134  60 -        Yes VC [vcsheet_yes-vc] comparable holds:Superhuman | Stage and check fit confirmed; backs Superhuman; thesis is social/culture-tech, sector overlap only AI. | Thesis is social/culture-tech, not productivity
+135  60 -        Bain Capital Ventures [665] comparable holds:Cognition | Check size fits; sector overlap in AI, SaaS, Future of Work; backs Cognition. | Stage listed as seed/series-a only; pre-seed is neighbouring.
+136  60 -        Kleiner Perkins [1425] comparable holds:Glean/Figma | Stage likely; check fits as lead only; backs Glean, Figma. | Minimum check $500,000 is the whole of the $500,000 round.
+137  59 -        RTP Global [1904] comparable holds:Miro | Stage likely (seed fund); check size unknown; AI/SaaS thesis; Miro comparable. | Check size unknown; stage not explicitly pre-seed.
+138  59 -        Western Technology Investment [1512] comparable holds:Manifold | Stage likely; check fits; backs Manifold. | Acquisition-finance focus, generalist.
+139  58 -        Banana Capital [vcsheet_banana-capital] top+portfolio | Explicit pre-seed stage, check fits; generalist AI/SaaS thesis; US/US. | 
+140  58 -        Baukunst [vcsheet_baukunst] top | Pre-seed stage, $500k lead-only check; AI/devtools thesis and portfolio includes gNucleus, OBELLO, Dobby. | Must lead and take whole round.
+141  58 -        Argon Ventures [vcsheet_argon-ventures] top+portfolio | Pre-seed stage confirmed, US geography, AI/SaaS thesis, portfolio has Topogy (AI context for Claude Code). | Check size unknown.
+142  58 keep     Flex Capital [vcsheet_flex-capital] top+comparable holds:Superhuman/Replit/Bolt | Stage fit is 'likely' (seed only stored), $500k check fits as lead, backs Replit/Superhuman (devtools), AI/SaaS overlap. | Minimum check $500,000 is the whole of the $500,000 round.
+143  58 -        Immad Akhund Fund [vcsheet_immad-akhund-fund] round_fit | Pre-seed confirmed, $50k–$100k check fits, SaaS overlap, portfolio includes Airtable/Substack. | 
+144  58 -        A* Capital [vcsheet_a-capital] comparable holds:Notion | Pre-seed stage confirmed, backs Notion, AI overlap, but check size unknown. | Check size unknown.
+145  58 -        Dorm Room Fund [604] comparable holds:Cursor | Stage pre-seed confirmed; US HQ; AI/SaaS overlap; backs Cursor. | Thesis and portfolio lean consumer/health; no workspace or productivity evidence.
+146  57 -        Gelt VC [2087] top | Explicit pre-seed stage, check fits, AI/SaaS thesis. | Small portfolio, no comparable companies
+147  55 -        Alpine Ventures [vcsheet_alpine-ventures] top | Explicit pre-seed stage, check fits; consumer/prosumer focus; US/US. | Consumer thesis mismatch
+148  55 -        Early Light Ventures [vcsheet_early-light-ventures] top | Stage pre-seed confirmed, check $100k-$500k fits, AI/SaaS thesis. | No portfolio evidence of devtools or productivity tools.
+149  55 excluded SignalFire [1983] top+comparable holds:Superhuman | Stage only likely (seed/series-A stored); no comparable portfolio. | Stage not confirmed for pre-seed.
+150  55 -        TQ Ventures [vcsheet_tq-ventures] comparable holds:Manifold | Stage and check unknown; backs Manifold; AI/SaaS overlap. | Missing stage/check data.
+151  55 -        Wedbush Ventures [vcsheet_wedbush-ventures] portfolio | Stage and check unknown; portfolio has spext.co (video agents), CTO.New (AI code gen), Quarter20 (CAD docs). | Stage and check size unknown
+152  55 -        Cosmic Venture Partners [vcsheet_cosmic-venture-partners] comparable holds:Lovable | Pre-seed confirmed, $100k-$5M check fits, backs Lovable (comparable), AI sector overlap. | Consumer/media thesis; limited B2B/devtools evidence.
+153  55 -        Saga Ventures [vcsheet_saga-ventures] comparable holds:Superhuman | AI thesis; backs Superhuman (AI productivity). | Stage and check unknown.
+154  55 -        Designer Fund [vcsheet_designer-fund] comparable holds:Notion/Linear | Backs Notion, Linear; AI + SaaS overlap. | Stage and check unknown.
+155  55 -        BoxOne Ventures [vcsheet_boxone-ventures] comparable holds:Manifold | Likely pre-seed; backs Manifold; AI/deeptech focus; HQ Canada. | Stage not explicit; geography Canada.
+156  55 -        The General Partnership [vcsheet_the-general-partnership] comparable holds:Coda | AI/devtools/SaaS overlap; backs Coda; stage/check unknown. | Stage and check size unknown.
+157  55 -        Swish Ventures [vcsheet_swish-ventures] comparable holds:Cognition | AI/SaaS overlap; backs Cognition; stage/check unknown. | Stage and check size unknown.
+158  54 -        GoAhead Ventures [402] top | Explicit pre-seed stage, check fits, generalist AI/SaaS thesis. | No comparable portfolio companies
+159  54 -        NOEMIS Ventures [vcsheet_noemis-ventures] top | Stage and check fit; AI/SaaS thesis but portfolio is fintech/media heavy. | No comparable AI workspace or agent tooling.
+160  54 -        Overton Venture Capital [vcsheet_overton-venture-capital] round_fit | Stage fits; SaaS thesis; no check size stored; no comparable portfolio companies. | Check size unknown
+161  54 -        8VC [2058] comparable holds:Cognition | Pre-seed stage confirmed; lead-only $500k check equals round top; SaaS thesis; Cognition comparable. | Must lead the round; enterprise/defense focus dominates.
+162  53 -        Visible Hands [vcsheet_visible-hands] top | Stage and check fit confirmed; thesis pre-seed underrepresented founders; no AI/productivity portfolio evidence. | Thin evidence of thesis fit.
+163  53 -        PSL Ventures [113] top | Explicit pre-seed stage, check fits as lead, AI/SaaS overlap, Read.ai in portfolio. | Must lead entire $500k round
+164  53 -        AI Fund [vcsheet_ai-fund] top | Stage likely, check fits, AI/devtools thesis, Rypple and Workhelix in portfolio. | Venture-studio model mismatch.
+165  53 -        South Park Commons [vcsheet_south-park-commons] top+comparable holds:Replit/Cognition | Stage pre-seed confirmed, backs Replit/Cognition (comparables), sectors AI/SaaS. | Minimum check $1,000,000 is above the $500,000 round.
+166  53 -        27V (fka Twenty Seven Ventures) [vcsheet_27v-fka-twenty-seven-ventures] top | Pre-seed stage confirmed, $25k–$250k check fits, AI/future-of-work overlap, but thesis is EdTech. | EdTech thesis mismatch.
+167  53 -        Base10 Partners [vcsheet_base10-partners] comparable holds:Notion/Figma | Likely pre-seed; backs Notion and Figma; SaaS/enterprise focus. | Stage not explicit.
+168  53 -        Index Ventures [1766] comparable holds:Figma | Stage likely (seed fund); lead-only $500k check equals round top; SaaS thesis; Figma comparable. | Minimum check $500,000 is the whole of the $500,000 round.
+169  50 -        2048 Ventures [479] top | Stage pre-seed confirmed, check $500k equals round top, AI/SaaS thesis, Loci (desktop AI) in portfolio. | Thesis and portfolio focus on bio/deeptech; no workspace or productivity evidence; minimum check equals round top.
+170  50 -        RareBreed Ventures [124] top | Stage pre-seed confirmed, check $50k-$250k fits, SaaS thesis, but consumer/CPG focus. | Thesis targets consumer/CPG, not devtools or productivity.
+171  50 -        The E14 Fund [2472] comparable holds:Replit | Stage/check fit; backs Replit; AI overlap. | MIT-founder focus only.
+172  50 -        Zeropearl VC [vcsheet_zeropearl-vc] round_fit | Stage and check fit confirmed; thesis is D2C/consumer India-focused with no AI or productivity evidence. | Thesis mismatch: Indian D2C focus
+173  50 -        Lakehouse Ventures [vcsheet_lakehouse-ventures] round_fit | Stage pre-seed confirmed; check fits; consumer-focused thesis. | Consumer focus, not devtools/productivity
+174  50 -        Earl Grey Capital [vcsheet_earl-grey-capital] comparable holds:Anytype | Backs Anytype (local AI workspace). | Stage and check unknown.
+175  50 -        Menlo Ventures [1002] comparable holds:Lindy | AI sector; backs Lindy; stage likely; check fits. | Thesis is security/vertical SaaS, not productivity canvas.
+176  50 -        Tola Capital [vcsheet_tola-capital] comparable holds:Tana | Stage/check unknown, backs Tana (comparable), sectors AI/SaaS. | Stage and check size unknown.
+177  50 -        Dreamers VC [158] comparable holds:Mem | Stage likely; check fits as lead only; backs Mem. | Minimum check $500,000 is the whole of the $500,000 round.
+178  50 -        Betaworks [vcsheet_betaworks] comparable holds:The Browser Company/Granola | AI sector; backs The Browser Company/Granola; stage/check unknown. | Stage and check size unknown; thesis is social/media.
+179  49 -        Stage Venture Partners [vcsheet_stage-venture-partners] top | Stage pre-seed confirmed, check $250-500k fits, sectors Enterprise/AI. | Focus on deep-tech B2B (space/defense).
+180  49 -        Fusion Fund [2175] top | Pre-seed stage confirmed; lead-only $500k check equals round top; AI/SaaS thesis. | Must lead the round; healthcare/industrial tilt dominates.
+181  49 -        TechniVentures [vcsheet_techniventures] portfolio | Stage and check fit; AI overlap; portfolio is Eastern Europe focused. | Eastern Europe focus
+182  48 -        Volt Capital [vcsheet_volt-capital] top+comparable holds:Replit | Stage fits; check minimum equals top of round; thesis is crypto/Web3; backs Replit. | Crypto thesis; lead-only check size
+183  48 -        Denver Ventures [vcsheet_denver-ventures] portfolio | Pre-seed confirmed, $250-800k check fits, SaaS sector overlap. | Thesis on deeptech/hardware/CPG; no AI/devtools evidence.
+184  48 -        Background Capital [vcsheet_background-capital] round_fit | Likely pre-seed; $100k–$250k check fits; no sector data. | Stage not explicit; thin record.
+185  48 -        Hack VC [772] portfolio | Stage pre-seed confirmed; US HQ; AI/SaaS overlap. | Thesis and portfolio focused on Web3/crypto; no workspace or productivity comparables.
+186  47 -        The Council Fund [vcsheet_the-council-fund] top | Pre-seed stage and $10-100k check fit; AI/SaaS overlap but thesis focuses on essential industries and healthcare. | Thesis mismatch with productivity workspace.
+187  47 -        NOMO Ventures [vcsheet_nomo-ventures] top | Explicit pre-seed stage, check fits as lead, AI/SaaS overlap. | Must lead entire $500k round
+188  45 -        Protagonist [vcsheet_protagonist] top | Stage and check fit; AI thesis but crypto-heavy; no comparable portfolio companies. | Crypto-heavy focus
+189  45 -        The Fintech Fund [vcsheet_the-fintech-fund] round_fit | Stage pre-seed confirmed, check $150-200k fits, sectors AI/SaaS but fintech-focused. | Thesis is fintech-specific.
+190  45 -        Black Operator Ventures [vcsheet_black-operator-ventures] round_fit | Stage likely seed only; thesis targets Black founders. | Stage not confirmed; founder fit unclear.
+191  45 -        Evening Fund [vcsheet_evening-fund] round_fit | Stage fit is 'likely' (seed only stored), $50-100k check fits, generalist thesis. | Very thin record (one portfolio company), no sector evidence.
+192  45 -        ZhenFund [2068] comparable holds:Manus | Stage likely (seed fund); $250k–$3M check fits; AI/SaaS thesis; Manus comparable. | HQ Asia-Pacific; invests primarily in Asia-Pacific.
+193  43 -        Bee Partners [2082] top | Stage pre-seed confirmed, check $300k-$500k fits, but thesis is deep-tech/hardware/robotics. | Sector mismatch: hardware/robotics focus.
+194  43 -        Restive Ventures [vcsheet_restive-ventures] top | Stage and check fit; AI/SaaS thesis but portfolio is fintech-focused. | Fintech-only thesis
+195  43 -        97212 Ventures [vcsheet_97212-ventures] top | Stage fits; thin record, no check size stored, no comparable portfolio. | Record too thin to judge.
+196  43 -        Refactor Capital [1706] round_fit | Stage likely (seed listed); check fits; AI overlap but hard-tech thesis and portfolio (Solugen, Astranis) are distant. | Hard-tech/biotech thesis mismatch.
+197  41 -        OSS Capital L.P. [vcsheet_oss-capital-l-p] top | Stage is only likely (seed/series-A stored); no comparable portfolio. | Stage not confirmed for pre-seed.
+198  40 -        Cambrian Ventures [vcsheet_cambrian-ventures-ec833] top | Pre-seed stage, $300k–$1M check fits; fintech/HR focus, no direct AI workspace evidence. | Sector mismatch.
+199  38 -        Better Capital [vcsheet_better-capital] top | Stage likely, check fits, AI/SaaS overlap, Cubyts and ToolJet in portfolio. | Geography India; stage likely seed.
+200  38 -        Anti Fund [vcsheet_anti-fund] round_fit | Pre-seed stage and check fit, but thesis is consumer/creator economy, only generic AI overlap. | Consumer thesis mismatch.
+201  38 -        H20 Capital [vcsheet_h20-capital] portfolio | Stage likely (seed); HQ LatAm; invests 80% LatAm. | Geography mismatch (LatAm focus)
+202  37 -        Socially Financed [vcsheet_socially-financed] round_fit | Stage pre-seed confirmed, check $100-250k fits, sectors SaaS. | Thesis is fintech-specific.
+203  35 -        Cleo Capital [vcsheet_cleo-capital] top | Explicit pre-seed stage, check fits as lead, SaaS overlap. | No AI/devtools thesis, female-founder focus
+204  34 -        Portland Seed Fund [vcsheet_portland-seed-fund] round_fit | Stage only likely; no check size; generalist SaaS thesis. | Record too thin to judge.
+205  33 -        irrvrntVC [vcsheet_irrvrntvc] top | Explicit pre-seed stage, check fits, AI/SaaS overlap. | Ecomm/AdTech thesis, no devtools focus
+206  33 -        Dash Fund [vcsheet_dash-fund] round_fit | Pre-seed confirmed, $100k-$1M check fits, US geography. | Fintech-only mandate; no AI/productivity fit.
+207  31 -        Hummingbird VC [50] comparable holds:Lovable | HQ Europe; invests Europe-first. | Geography mismatch.
+208  30 -        Canonical Crypto [vcsheet_canonical-crypto] top | Explicit pre-seed stage, check fits; thesis crypto/web3 infra; US/US. | Crypto/web3 thesis mismatch
+209  28 -        Better Tomorrow Ventures [vcsheet_better-tomorrow-ventures] top | Pre-seed stage confirmed; $500k minimum equals top of round; fintech focus. | Must lead and take whole round; fintech thesis.
+210  28 -        Geodesic Capital [vcsheet_geodesic-capital] comparable holds:Glean/Figma | Stage unknown; check unknown; mid/late-stage thesis. | Stage unknown, mid/late focus
+211  26 -        Selah VC [vcsheet_selah-vc] round_fit | Stage pre-seed confirmed, check $500k equals round top (lead only), sectors fintech/cyber/AI. | Thesis is fintech-infrastructure specific.
+212  25 -        Conviction [vcsheet_conviction] top+comparable holds:Cognition | Stage pre-seed confirmed, but minimum check $1M exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+213  24 -        Ariana Thacker [2746] round_fit | Stage pre-seed confirmed; US HQ; check fits. | Thesis and sectors focus on consumer/bio/health; no AI/SaaS/workspace evidence.
+214  23 -        Vol.1 Ventures [vcsheet_vol-1-ventures] round_fit | Pre-seed confirmed, $50k–$500k check fits, but thesis strictly regulated fintech/crypto. | Fintech/crypto thesis mismatch.
+215  21 -        Overwater Ventures [vcsheet_overwater-ventures] round_fit | Stage and check fit but thesis is health/biotech/climate only. | Sector mismatch: health/biotech focus.
+216  20 -        Looking Glass Capital [104] round_fit | Pre-seed stage; check fits as lead only. | Health/climate thesis, no AI workspace evidence.
+217  20 -        Fintech Ventures Fund [vcsheet_fintech-ventures-fund] round_fit | Pre-seed confirmed, $250k-$1M check fits, but thesis and portfolio are fintech-focused only. | Sector mismatch: fintech focus.
+218  20 -        Cyphr [vcsheet_cyphr] round_fit | Stage fit is 'likely' (seed only stored), $250k-$10M check fits. | Regulated fintech/compliance focus; no AI/productivity fit.
+219  20 -        Fifty Years [1364] comparable holds:Manifold | Backs Manifold. | Biotech / climate focus; wrong sector.
+220  19 -        Cantos [2419] top | Stage and check fit but thesis is deeptech/physical world only. | Sector mismatch: deeptech/hardware focus.
+221  16 -        Max Ventures [2025] top | Pre-seed stage confirmed; AI/SaaS thesis. | Minimum check $1,000,000 is above the $500,000 round.
+222  15 -        Mischief [vcsheet_mischief] comparable holds:Warp | $1M minimum exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+223  14 -        Madrona Venture Group [193] comparable holds:Coda/Bolt | Stage includes pre-seed. | Minimum check $1,000,000 is above the $500,000 round.
+224  13 -        Shine Capital [327] comparable holds:Notion | $1M minimum exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+225  13 -        GTMFund [vcsheet_gtmfund] portfolio | Minimum check $1M exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+226  13 -        First Round Capital [2127] comparable holds:Notion | Stage likely. | Minimum check $750,000 is above the $500,000 round.
+227  13 -        a16z crypto [vcsheet_a16z-crypto] comparable holds:Manifold | Stage unknown, thesis crypto-only, only Manifold overlap. | Crypto-only thesis mismatch.
+228  11 -        Space.VC [vcsheet_space-vc] round_fit | Stage and geography fit but thesis is space/defense/hardware only. | Minimum check $1,000,000 is above the $500,000 round.
+229  10 -        Haystack [1696] comparable holds:Granola/Figma | $1M minimum exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+230  10 -        Atlassian Ventures [vcsheet_atlassian-ventures] comparable+portfolio holds:Miro/The Browser Company/Lovable/Figma | Stage fit likely but check minimum $1M exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+231   8 -        Wischoff Ventures [vcsheet_wischoff-ventures] top | Stage and geography fit; check minimum $750k exceeds entire round. | Minimum check $750,000 is above the $500,000 round.
+232   8 -        Scribble Ventures [vcsheet_scribble-ventures] comparable holds:Superhuman/Figma | Stage fit but $750k minimum exceeds entire round. | Minimum check $750,000 is above the $500,000 round.
+233   8 -        Preface Ventures [vcsheet_preface-ventures] portfolio | Minimum check $750k exceeds entire round. | Minimum check $750,000 is above the $500,000 round.
+234   8 -        Long Term Impact [vcsheet_long-term-impact] round_fit | Stage pre-seed confirmed; check fits; EdTech-only thesis. | Sector mismatch (EdTech only)
+235   8 -        AF Ventures [vcsheet_af-ventures] round_fit | Stage fit likely but thesis is CPG/D2C consumer brands, no AI/devtools focus. | Consumer CPG thesis mismatch.
+236   8 -        Sequoia Capital [2271] comparable holds:Linear/Figma | Stage likely. | Minimum check $1,000,000 is above the $500,000 round.
+237   0 -        Initialized Capital [839] comparable holds:Manifold/Miro | $1M minimum exceeds entire round. | Minimum check $1,000,000 is above the $500,000 round.
+238   0 -        Coatue [vcsheet_coatue] comparable holds:Notion/Glean/Figma | Stage likely. | Minimum check $1,000,000 is above the $500,000 round.

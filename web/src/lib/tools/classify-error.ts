@@ -15,6 +15,12 @@ export function classifyUpstreamError(
       msg,
     );
   if (looksLikeCredit) return "credit";
+  // Firecrawl returns 403 with "we do not support this site" for per-URL
+  // refusals (blocked domains, anti-bot sites). Per-URL, not account-wide —
+  // must NOT trip the global pause, otherwise one bad URL halts every row.
+  if (status === 403 && /do not support this site|unsupported.*site|site.*not supported/i.test(msg)) {
+    return "other";
+  }
   if (status === 401 || status === 403) return "auth";
   if (status === 402) return "credit";
   if (status === 429) return "rate_limit";

@@ -1,0 +1,13 @@
+[
+ {"firm":"BoxGroup","status":"keep","note":"Backs Cursor and Warp."},
+ {"firm":"Next Play Ventures","status":"keep","note":"Backs Notion, Figma, The Browser Company and Warp."},
+ {"firm":"Flex Capital","status":"keep","note":"Backs Replit, Bolt and Superhuman. Caveat: $500K minimum cheque."},
+ {"firm":"Fuel Capital","status":"keep","note":"Backs Figma. Caveat: $500K minimum cheque."},
+ {"firm":"Script Capital","status":"keep","note":"Backs Anytype. Caveat: $500K minimum cheque."},
+ {"firm":"Long Journey Ventures","status":"keep","note":"Backs Notion."},
+ {"firm":"LAUNCH","status":"keep","note":"Backs Superhuman."},
+ {"firm":"NextView Ventures","status":"keep","note":"Backs The Browser Company."},
+ {"firm":"S&R Angel Fund","status":"keep","note":"Backs Replit."},
+ {"firm":"The 20VC Fund","status":"keep","note":"Backs Cognition. Caveat: Europe HQ."},
+ {"firm":"Visionaries Club","status":"keep","note":"Backs Miro and Lovable. Caveat: Europe HQ."}
+]

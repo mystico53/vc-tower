@@ -3,10 +3,26 @@ import type { DocumentSnapshot, Firestore } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { verifyDevHarnessAuth } from "@/lib/firebase/dev-auth";
 import { env } from "@/lib/env";
-import { DEFAULT_PROJECT_ID, InvestorType, paths, type Row } from "@/lib/firestore/schema";
-import { computeCompletenessScore, computeMissingFields } from "@/lib/firestore/missing-fields";
+import {
+  DEFAULT_PROJECT_ID,
+  InvestorType,
+  paths,
+  ScrapePhase,
+  type Row,
+  type ScrapePhase as ScrapePhaseT,
+} from "@/lib/firestore/schema";
+import {
+  computeCompletenessScore,
+  computeMissingFields,
+  computeRichnessScore,
+} from "@/lib/firestore/missing-fields";
 import { BudgetExceededError } from "@/lib/firestore/step-writer";
 import { PreCheckError, runOneStep, type StepOutcome } from "@/lib/orchestrator/step-runner";
+import {
+  newActivityId,
+  startActivity,
+  updateActivity,
+} from "@/lib/activity/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +51,19 @@ type HarnessBody = {
   // want to see how the orchestrator recovers from mid-run failures instead
   // of having the whole batch truncate at the first bad step.
   continue_on_error?: boolean;
+  // Which enrichment phase to run. Defaults to phase_1; pass "phase_2" to
+  // drive a deep-enrichment pass against a row whose Phase 1 already
+  // completed. The orchestrator enforces that precondition.
+  phase?: ScrapePhaseT;
+  // Only read the firm's portfolio page (linked from its already-scraped
+  // homepage); do nothing else for the row.
+  portfolio_only?: boolean;
+  // With portfolio_only: read the page even if the row has enough described companies.
+  portfolio_force?: boolean;
+  // Read pages again whose earlier scrape failed (not dead hosts). Use with steps: 1.
+  retry_failed?: boolean;
+  // Read web pages with the free direct reader (no Firecrawl, no JavaScript).
+  direct_reader?: boolean;
 };
 
 type ExtractedReport = {
@@ -85,6 +114,15 @@ function parseBody(raw: unknown): HarnessBody | { error: string } {
   if (typeof b.steps === "number") out.steps = b.steps;
   if (typeof b.reset === "boolean") out.reset = b.reset;
   if (typeof b.continue_on_error === "boolean") out.continue_on_error = b.continue_on_error;
+  if (typeof b.portfolio_only === "boolean") out.portfolio_only = b.portfolio_only;
+  if (typeof b.portfolio_force === "boolean") out.portfolio_force = b.portfolio_force;
+  if (typeof b.retry_failed === "boolean") out.retry_failed = b.retry_failed;
+  if (typeof b.direct_reader === "boolean") out.direct_reader = b.direct_reader;
+  if (typeof b.phase === "string") {
+    const parsed = ScrapePhase.safeParse(b.phase);
+    if (!parsed.success) return { error: `invalid phase: ${b.phase}` };
+    out.phase = parsed.data;
+  }
   if (!out.rowId && !out.filter) {
     return { error: "one of `rowId` or `filter` must be provided" };
   }
@@ -152,6 +190,8 @@ async function resetRow(db: Firestore, projectId: string, rowId: string): Promis
     sectors_l1: [],
     sectors_l2: [],
     thesis: null,
+    background: null,
+    thesis_points: [],
     check_min_usd: null,
     check_max_usd: null,
     check_bands: [],
@@ -164,6 +204,22 @@ async function resetRow(db: Firestore, projectId: string, rowId: string): Promis
     portfolio_companies: [],
     scrape_status: null,
     scrape_status_reason: null,
+    // Phase counters reset alongside the legacy ones — otherwise the next
+    // runOneStep sees a pre-capped phase_1_budget_cents_used and throws
+    // budget_exhausted before any work can happen.
+    phase_1_status: null,
+    phase_2_status: "not_started",
+    phase_1_budget_cents_used: 0,
+    phase_2_budget_cents_used: 0,
+    phase_1_completed_at: null,
+    phase_2_started_at: null,
+    phase_2_completed_at: null,
+    // Embedding fields: null them out so the next Phase 1 finalize triggers
+    // a fresh embed against the reset narrative.
+    embedding: null,
+    embedding_text_hash: null,
+    embedding_model: null,
+    embedding_updated_at: null,
   };
   const row = rowSnap.data() as Row;
   const merged = { ...row, ...cleared };
@@ -175,6 +231,7 @@ async function resetRow(db: Firestore, projectId: string, rowId: string): Promis
     last_enriched_at: null,
     missing_fields: recomputed,
     completeness_score: computeCompletenessScore(recomputed),
+    richness_score: computeRichnessScore(merged),
   });
 }
 
@@ -255,6 +312,10 @@ function summarizeInitialRow(row: Row) {
     missing_fields: row.missing_fields,
     total_steps: row.total_steps,
     tool_budget_cents_used: row.tool_budget_cents_used,
+    phase_1_status: row.phase_1_status ?? null,
+    phase_2_status: row.phase_2_status ?? "not_started",
+    phase_1_budget_cents_used: row.phase_1_budget_cents_used ?? 0,
+    phase_2_budget_cents_used: row.phase_2_budget_cents_used ?? 0,
     scrape_status: row.scrape_status ?? null,
     scrape_status_reason: row.scrape_status_reason ?? null,
   };
@@ -325,18 +386,56 @@ export async function POST(req: Request) {
   const stepReports: StepReport[] = [];
   let finalRow: Row = initialRow;
 
+  // One ScrapeActivity doc per harness run so the dashboard's Activity tab
+  // shows it alongside Play / Drawer activity. Failures inside the helpers
+  // are logged but not thrown — losing the activity update never blocks the
+  // harness from returning its real diagnostic payload.
+  const phase = body.phase ?? "phase_1";
+  const activityId = newActivityId(rowId);
+  try {
+    await startActivity(db, projectId, {
+      id: activityId,
+      rowId,
+      rowName: initialRow.name ?? initialRow.firm_name ?? rowId,
+      source: "harness",
+      triggeredBy: null,
+      total: desiredSteps,
+      phase,
+    });
+  } catch (e) {
+    console.warn("[harness] startActivity failed", e);
+  }
+  let activityTerminal: "done" | "error" | "skipped" | "stopped" | "cap" | null = null;
+  let activityDetail: string | null = null;
+
   for (let i = 0; i < desiredSteps; i++) {
     let outcome: StepOutcome;
     try {
-      outcome = await runOneStep(db, projectId, rowId);
+      outcome = await runOneStep(db, projectId, rowId, phase, {
+        portfolioOnly: body.portfolio_only === true,
+        portfolioForce: body.portfolio_force === true,
+        retryFailed: body.retry_failed === true,
+        directReader: body.direct_reader === true,
+      });
     } catch (e) {
       if (e instanceof PreCheckError) {
-        // Budget / step cap / system paused — stop the loop rather than
-        // erroring the whole harness response.
+        activityTerminal = "skipped";
+        activityDetail = e.code;
         break;
       }
       if (e instanceof BudgetExceededError) {
+        activityTerminal = "skipped";
+        activityDetail = e.reason;
         break;
+      }
+      try {
+        await updateActivity(db, projectId, activityId, {
+          status: "error",
+          step: stepReports.length,
+          detail: (e as Error).message,
+        });
+      } catch {
+        // ignore
       }
       return NextResponse.json(
         { error: `harness step failed: ${(e as Error).message}`, completed_steps: stepReports.length },
@@ -356,13 +455,43 @@ export async function POST(req: Request) {
       row_diff: buildRowDiff(outcome.row_before, outcome.row_after),
     });
     finalRow = outcome.row_after;
+    try {
+      await updateActivity(db, projectId, activityId, { step: stepReports.length });
+    } catch {
+      // ignore
+    }
 
     // Stop loop on terminal statuses. "stopped" always terminates (the
     // orchestrator explicitly chose to stop). "error" terminates by default —
     // callers opt into continue_on_error for diagnosis runs where the point is
     // to watch how the orchestrator recovers from mid-run failures.
-    if (outcome.status === "stopped") break;
-    if (outcome.status === "error" && !body.continue_on_error) break;
+    if (outcome.status === "stopped") {
+      activityTerminal = "done";
+      activityDetail = "orchestrator stopped";
+      break;
+    }
+    if (outcome.status === "error" && !body.continue_on_error) {
+      activityTerminal = "error";
+      activityDetail = outcome.tool_error ?? "error";
+      break;
+    }
+    if (outcome.status === "skipped") {
+      activityTerminal = "skipped";
+      activityDetail = "budget";
+      break;
+    }
+  }
+  if (activityTerminal === null) {
+    activityTerminal = stepReports.length >= desiredSteps ? "cap" : "done";
+  }
+  try {
+    await updateActivity(db, projectId, activityId, {
+      status: activityTerminal,
+      step: stepReports.length,
+      detail: activityDetail,
+    });
+  } catch (e) {
+    console.warn("[harness] updateActivity terminal failed", e);
   }
 
   return NextResponse.json({

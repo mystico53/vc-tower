@@ -1,0 +1,109 @@
+[1/106] The New Normal Fund — 0 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 13(0)→13(0) | partners 1→1
+[2/106] The Venture Collective (TVC) — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 52(0)→52(0) | partners 2→2
+[3/106] TMV — 0 steps, 0¢ | richness 69→69 | points 4→4 | l2 3→3 | portfolio 67(0)→67(0) | partners 2→2
+[4/106] Todd and Rahul&#39;s Angel Fund — 0 steps, 0¢ | richness 72→72 | points 7→7 | l2 0→0 | portfolio 40(0)→40(0) | partners 2→2
+[5/106] TQ Ventures — 0 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 115(0)→115(0) | partners 1→1
+[6/106] Trailyn VC — 0 steps, 0¢ | richness 87→87 | points 7→7 | l2 5→5 | portfolio 1(1)→1(1) | partners 1→1
+[7/106] Twelve Below — 0 steps, 0¢ | richness 67→67 | points 3→3 | l2 0→0 | portfolio 32(0)→32(0) | partners 2→2
+[8/106] Twine Ventures — 0 steps, 0¢ | richness 62→62 | points 0→0 | l2 3→3 | portfolio 24(0)→24(0) | partners 1→1
+[9/106] Type One Ventures — 0 steps, 0¢ | richness 72→72 | points 3→3 | l2 6→6 | portfolio 56(0)→56(0) | partners 3→3
+[10/106] Uncommon Capital — 0 steps, 0¢ | richness 26→26 | points 0→0 | l2 0→0 | portfolio 24(0)→24(0) | partners 2→2
+[11/106] Underdog Labs — 0 steps, 0¢ | richness 62→62 | points 0→0 | l2 4→4 | portfolio 4(4)→4(4) | partners 2→2
+[12/106] Undeterred Capital — 0 steps, 0¢ | richness 72→72 | points 6→6 | l2 0→0 | portfolio 23(0)→23(0) | partners 1→1
+[13/106] Unlock Venture Partners — 0 steps, 0¢ | richness 59→59 | points 5→5 | l2 1→1 | portfolio 35(0)→35(0) | partners 0→0
+[14/106] Upslope Ventures — 0 steps, 0¢ | richness 87→87 | points 7→7 | l2 8→8 | portfolio 59(0)→59(0) | partners 4→4
+[15/106] Variant — 0 steps, 0¢ | richness 62→62 | points 0→0 | l2 3→3 | portfolio 71(0)→71(0) | partners 2→2
+[16/106] Verissimo Ventures — 0 steps, 0¢ | richness 30→30 | points 0→0 | l2 0→0 | portfolio 2(0)→2(0) | partners 0→0
+[17/106] Vertex Ventures — 0 steps, 0¢ | richness 60→60 | points 0→0 | l2 9→9 | portfolio 12(0)→12(0) | partners 17→17
+[18/106] Vestigo Ventures — 0 steps, 0¢ | richness 55→55 | points 0→0 | l2 2→2 | portfolio 54(0)→54(0) | partners 4→4
+[19/106] Virtue VC — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 25(0)→25(0) | partners 1→1
+[20/106] Village Global — 0 steps, 0¢ | richness 70→70 | points 0→0 | l2 8→8 | portfolio 80(0)→80(0) | partners 4→4
+[21/106] Visible Hands — 0 steps, 0¢ | richness 80→80 | points 6→6 | l2 2→2 | portfolio 1(1)→1(1) | partners 3→3
+[22/106] Visionaries Club — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 3→3 | portfolio 51(0)→51(0) | partners 0→0
+[23/106] VITALIZE Venture Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 66(0)→66(0) | partners 2→2
+[24/106] Volt Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 19(0)→19(0) | partners 1→1
+[25/106] Voyager — 0 steps, 0¢ | richness 56→56 | points 0→0 | l2 6→6 | portfolio 33(0)→33(0) | partners 3→3
+[26/106] Wedbush Ventures — 0 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 44(0)→44(0) | partners 0→0
+[27/106] Wischoff Ventures — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 17(0)→17(0) | partners 1→1
+[28/106] Women&#39;s Venture Capital Fund — 0 steps, 0¢ | richness 47→47 | points 2→2 | l2 0→0 | portfolio 12(0)→12(0) | partners 2→2
+[29/106] Wonder Ventures — 0 steps, 0¢ | richness 67→67 | points 4→4 | l2 0→0 | portfolio 61(0)→61(0) | partners 2→2
+[30/106] Workshop Venture Partners — 0 steps, 0¢ | richness 36→36 | points 0→0 | l2 0→0 | portfolio 29(0)→29(0) | partners 2→2
+[31/106] WXR Fund — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 14(0)→14(0) | partners 4→4
+[32/106] Y Combinator — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 5(0)→5(0) | partners 3→3
+[33/106] YL Ventures — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 26(0)→26(0) | partners 3→3
+[34/106] z21 Ventures — 0 steps, 0¢ | richness 33→33 | points 0→0 | l2 0→0 | portfolio 11(0)→11(0) | partners 4→4
+[35/106] Zelda Ventures — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 30(0)→30(0) | partners 1→1
+[36/106] Zenda — 0 steps, 0¢ | richness 81→81 | points 5→5 | l2 7→7 | portfolio 6(0)→6(0) | partners 1→1
+[37/106] Zero Prime Ventures — 0 steps, 0¢ | richness 45→45 | points 0→0 | l2 4→4 | portfolio 43(0)→43(0) | partners 2→2
+[38/106] Zeropearl VC — 0 steps, 0¢ | richness 83→83 | points 8→8 | l2 3→3 | portfolio 4(4)→4(4) | partners 1→1
+[39/106] 360 Capital — 0 steps, 0¢ | richness 61→61 | points 4→4 | l2 3→3 | portfolio 22(4)→22(4) | partners 7→7
+[40/106] Longworth Venture Partners — 0 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[41/106] Mirae Asset Venture Investments — 0 steps, 0¢ | richness 42→42 | points 3→3 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[42/106] Stanley Park Ventures — 0 steps, 0¢ | richness 34→34 | points 3→3 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[43/106] YJ Capital — 0 steps, 0¢ | richness 49→49 | points 3→3 | l2 6→6 | portfolio 0(0)→0(0) | partners 0→0
+[44/106] Glynn Capital Management — 0 steps, 0¢ | richness 61→61 | points 8→8 | l2 0→0 | portfolio 95(0)→95(0) | partners 0→0
+[45/106] Hambro Perks — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 4→4 | portfolio 7(0)→7(0) | partners 0→0
+[46/106] OATV - O'Reilly AlphaTech Ventures — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 3→3
+[47/106] CMB Capital — 0 steps, 0¢ | richness 77→77 | points 5→5 | l2 8→8 | portfolio 0(0)→0(0) | partners 4→4
+[48/106] Luminar Ventures — 0 steps, 0¢ | richness 43→43 | points 0→0 | l2 2→2 | portfolio 8(0)→8(0) | partners 2→2
+[49/106] Hardware Club VC — 0 steps, 0¢ | richness 24→24 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[50/106] Pegasus Tech Ventures — 0 steps, 0¢ | richness 55→55 | points 4→4 | l2 7→7 | portfolio 0(0)→0(0) | partners 0→0
+[51/106] New Venture Partners — 0 steps, 0¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[52/106] VCCorp — 0 steps, 0¢ | richness 19→19 | points 0→0 | l2 5→5 | portfolio 16(0)→16(0) | partners 1→1
+[53/106] Cambridge Angels — 0 steps, 0¢ | richness 61→61 | points 9→9 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[54/106] Far East Holding Group — 0 steps, 0¢ | richness 4→4 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[55/106] G+J Digital Ventures — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[56/106] Singularity University Ventures — 0 steps, 0¢ | richness 20→20 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[57/106] Darling Ventures — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[58/106] Mobius Venture Capital — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[59/106] Tamarisc Ventures — 0 steps, 0¢ | richness 80→80 | points 6→6 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+[60/106] Underscore VC — 0 steps, 0¢ | richness 51→51 | points 0→0 | l2 6→6 | portfolio 54(0)→54(0) | partners 0→0
+[61/106] Jopeko Capital — 0 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[62/106] 39 North Capital — 0 steps, 0¢ | richness 57→57 | points 6→6 | l2 2→2 | portfolio 0(0)→0(0) | partners 0→0
+[63/106] Turn8 — 0 steps, 0¢ | richness 45→45 | points 0→0 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+[64/106] Nate cooper — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 4→4
+[65/106] Ariana Thacker — 0 steps, 0¢ | richness 57→57 | points 4→4 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[66/106] Active Capital — 0 steps, 0¢ | richness 62→62 | points 0→0 | l2 5→5 | portfolio 1(0)→1(0) | partners 2→2
+[67/106] Legal & General Capital — 0 steps, 0¢ | richness 46→46 | points 0→0 | l2 4→4 | portfolio 1(0)→1(0) | partners 0→0
+[68/106] Sandusky Ventures — 0 steps, 0¢ | richness 14→14 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[69/106] Fairhaven Capital — 0 steps, 0¢ | richness 70→70 | points 7→7 | l2 6→6 | portfolio 4(0)→4(0) | partners 3→3
+[70/106] Reaktor Ventures — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[71/106] Engineering Capital — 0 steps, 0¢ | richness 62→62 | points 6→6 | l2 0→0 | portfolio 43(0)→43(0) | partners 1→1
+[72/106] FAST — by GETTYLAB — 0 steps, 0¢ | richness 30→30 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+[73/106] Impatient Ventures — 0 steps, 0¢ | richness 72→72 | points 4→4 | l2 4→4 | portfolio 23(0)→23(0) | partners 1→1
+[74/106] Konvoy Ventures — 0 steps, 0¢ | richness 52→52 | points 0→0 | l2 3→3 | portfolio 39(0)→39(0) | partners 3→3
+[75/106] Smash Ventures — 0 steps, 0¢ | richness 31→31 | points 0→0 | l2 1→1 | portfolio 5(0)→5(0) | partners 2→2
+[76/106] Allison Wood Ventures — 0 steps, 0¢ | richness 15→15 | points 0→0 | l2 7→7 | portfolio 7(0)→7(0) | partners 0→0
+[77/106] Volvo Group Venture Capital — 0 steps, 0¢ | richness 50→50 | points 0→0 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+[78/106] Giant Leap Fund — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 3(0)→3(0) | partners 3→3
+[79/106] Jacob Peters — 0 steps, 0¢ | richness 38→38 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 0→0
+[80/106] David Teten — 0 steps, 0¢ | richness 15→15 | points 0→0 | l2 3→3 | portfolio 0(0)→0(0) | partners 0→0
+[81/106] Redswan — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[82/106] Bvlp — 0 steps, 0¢ | richness 38→38 | points 0→0 | l2 3→3 | portfolio 28(0)→28(0) | partners 0→0
+[83/106] Camdenpartners — 0 steps, 0¢ | richness 35→35 | points 0→0 | l2 1→1 | portfolio 7(0)→7(0) | partners 0→0
+[84/106] Lumina Impact Ventures — 0 steps, 0¢ | richness 15→15 | points 0→0 | l2 4→4 | portfolio 11(0)→11(0) | partners 4→4
+[85/106] Scaleup Mediafund — 0 steps, 0¢ | richness 16→16 | points 0→0 | l2 0→0 | portfolio 17(0)→17(0) | partners 1→1
+[86/106] TDK Ventures — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[87/106] H Capital — 0 steps, 0¢ | richness 46→46 | points 0→0 | l2 4→4 | portfolio 27(0)→27(0) | partners 0→0
+[88/106] FLSmidth — 0 steps, 0¢ | richness 0→0 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[89/106] Gemme Venture — 0 steps, 0¢ | richness 72→72 | points 4→4 | l2 4→4 | portfolio 18(2)→18(2) | partners 2→2
+[90/106] Version One Ventures — 0 steps, 0¢ | richness 84→84 | points 5→5 | l2 2→2 | portfolio 11(6)→11(6) | partners 0→0
+[91/106] Ardent Venture Partners — 0 steps, 0¢ | richness 62→62 | points 0→0 | l2 5→5 | portfolio 4(3)→4(3) | partners 2→2
+[92/106] Operator Partners — 0 steps, 0¢ | richness 62→62 | points 7→7 | l2 0→0 | portfolio 5(4)→5(4) | partners 5→5
+[93/106] Illuminate Financial — 0 steps, 0¢ | richness 70→70 | points 0→0 | l2 6→6 | portfolio 41(0)→41(0) | partners 4→4
+[94/106] BayWa r.e. Energy Ventures — 0 steps, 0¢ | richness 35→35 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[95/106] Invesco — 0 steps, 0¢ | richness 8→8 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 0→0
+[96/106] Qiming Venture Partners — 0 steps, 0¢ | richness 47→47 | points 0→0 | l2 0→0 | portfolio 379(0)→379(0) | partners 18→18
+[97/106] Alchemy Ventures — 0 steps, 0¢ | richness 42→42 | points 0→0 | l2 4→4 | portfolio 0(0)→0(0) | partners 0→0
+[98/106] Edition Capital — 0 steps, 0¢ | richness 31→31 | points 0→0 | l2 2→2 | portfolio 0(0)→0(0) | partners 0→0
+[99/106] Apex Ventures — 0 steps, 0¢ | richness 39→39 | points 0→0 | l2 2→2 | portfolio 40(0)→40(0) | partners 16→16
+[100/106] Rooks Nest Ventures — 0 steps, 0¢ | richness 35→35 | points 0→0 | l2 1→1 | portfolio 0(0)→0(0) | partners 3→3
+[101/106] Sprint Ventures — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 0→0 | portfolio 18(0)→18(0) | partners 4→4
+[102/106] FunCubator by FunCorp — 0 steps, 0¢ | richness 35→35 | points 0→0 | l2 4→4 | portfolio 6(0)→6(0) | partners 3→3
+[103/106] Broadhaven — 0 steps, 0¢ | richness 27→27 | points 0→0 | l2 5→5 | portfolio 9(0)→9(0) | partners 22→22
+[104/106] Invus — 0 steps, 0¢ | richness 74→74 | points 4→4 | l2 6→6 | portfolio 0(0)→0(0) | partners 0→0
+[105/106] Capital Innovators — 0 steps, 0¢ | richness 60→60 | points 4→4 | l2 2→2 | portfolio 5(5)→5(5) | partners 4→4
+[106/106] SHL Capital — 0 steps, 0¢ | richness 37→37 | points 0→0 | l2 0→0 | portfolio 0(0)→0(0) | partners 1→1
+
+106/106 ran | tool spend 0¢ | avg richness 43.8 → 43.8 | rows gaining thesis points 0 | rows gaining described portfolio 0
+snapshots: ../docs/match-audit/pf-out-5.json

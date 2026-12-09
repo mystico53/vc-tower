@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { DEFAULT_PROJECT_ID, paths, type Row } from "@/lib/firestore/schema";
-import { computeCompletenessScore, computeMissingFields } from "@/lib/firestore/missing-fields";
+import {
+  computeCompletenessScore,
+  computeMissingFields,
+  computeRichnessScore,
+} from "@/lib/firestore/missing-fields";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,6 +67,8 @@ export async function POST(req: Request) {
     sectors_l2: [],
     sectors_raw: null,
     thesis: null,
+    background: null,
+    thesis_points: [],
     notes: null,
     check_min_usd: null,
     check_max_usd: null,
@@ -79,8 +85,46 @@ export async function POST(req: Request) {
     x_recent_posts: [],
     scrape_status: null,
     scrape_status_reason: null,
+    // Phase tracking reset alongside the legacy counters — otherwise the
+    // next runOneStep sees phase_1_budget_cents_used pinned at the cap and
+    // throws budget_exhausted before any work can happen.
+    phase_1_status: null,
+    phase_2_status: "not_started",
+    phase_1_budget_cents_used: 0,
+    phase_2_budget_cents_used: 0,
+    phase_1_budget_cents_override: null,
+    phase_2_budget_cents_override: null,
+    phase_1_completed_at: null,
+    phase_2_started_at: null,
+    phase_2_completed_at: null,
+    // Embedding fields: null them out so the next Phase 1 finalize triggers
+    // a fresh embed against the reset narrative. Leaving a stale vector in
+    // place would pollute /api/match results.
+    embedding: null,
+    embedding_text_hash: null,
+    embedding_model: null,
+    embedding_updated_at: null,
   };
   const row = rowSnap.data() as Row;
+
+  // Snapshot the current values of everything we're about to clear so a redo
+  // doesn't destroy the prior scrape outright. One rollback slot per row —
+  // each reset overwrites the previous snapshot.
+  const snapshotFields = [
+    ...Object.keys(cleared),
+    "total_steps",
+    "tool_budget_cents_used",
+    "last_enriched_at",
+  ];
+  const rowRecord = row as unknown as Record<string, unknown>;
+  const previous_scrape: Record<string, unknown> = {
+    snapshot_at: new Date().toISOString(),
+  };
+  for (const field of snapshotFields) {
+    const value = rowRecord[field];
+    previous_scrape[field] = value === undefined ? null : value;
+  }
+
   const merged = { ...row, ...cleared };
   const recomputed = computeMissingFields(merged);
   await rowRef.update({
@@ -90,6 +134,8 @@ export async function POST(req: Request) {
     last_enriched_at: null,
     missing_fields: recomputed,
     completeness_score: computeCompletenessScore(recomputed),
+    richness_score: computeRichnessScore(merged),
+    previous_scrape,
   });
 
   return NextResponse.json({ ok: true });

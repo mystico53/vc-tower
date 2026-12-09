@@ -27,6 +27,27 @@ service cloud.firestore {
         allow read: if request.auth != null;
         allow write: if false;
       }
+
+      // Dashboard activity feed. Cosmetic only — every doc just describes
+      // a scrape batch shown in the Activity tab; no row data depends on
+      // it. Client writes are allowed (PlayScrapeButton, drawer Deep
+      // Enrich, × dismiss) so progress updates don't have to round-trip
+      // through an Admin-SDK endpoint per step. Server-side writers
+      // (harness route) use Admin SDK and bypass rules anyway.
+      match /scrape_activity/{activityId} {
+        allow read, write: if request.auth != null;
+      }
+
+      // Saved match runs. Written by /api/match (Admin SDK). The client
+      // reads via /api/match/history and /api/match/run, which both verify
+      // ownership against the bearer token, so direct client reads aren't
+      // required — but we still allow owner-scoped reads as defense in
+      // depth in case future UI binds to the doc directly.
+      match /match_runs/{runId} {
+        allow read: if request.auth != null
+          && resource.data.ownerUid == request.auth.uid;
+        allow write: if false;
+      }
     }
 
     // Required for collectionGroup('steps') queries (e.g. the dashboard

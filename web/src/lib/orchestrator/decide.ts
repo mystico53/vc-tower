@@ -1,12 +1,16 @@
 import OpenAI from "openai";
 import { env } from "@/lib/env";
-import type { MissingField, Row } from "@/lib/firestore/schema";
+import type { MissingField, Row, ScrapePhase } from "@/lib/firestore/schema";
 import { decideByRules } from "./decide-rules";
 import { rethrowIfUpstream } from "./llm-error";
 import { DECIDE_SYSTEM_PROMPT } from "./prompts";
 import { enabledTools } from "./tools-catalog";
 
 export type OrchestratorInput = {
+  // Which enrichment phase this step is running in. Phase 1 = basic firm
+  // info (firecrawl + web_search); Phase 2 = deep enrichment (LinkedIn,
+  // Grok, VCSheet). Rules + catalog both filter by this.
+  phase: ScrapePhase;
   row: Pick<
     Row,
     | "name"
@@ -17,6 +21,7 @@ export type OrchestratorInput = {
     | "twitter"
     | "email"
     | "x_voice_summary"
+    | "stages"
   >;
   missingFields: MissingField[];
   stepsTaken: Array<{
@@ -31,6 +36,19 @@ export type OrchestratorInput = {
     error_kind?: string | null;
   }>;
   urlsScraped: string[];
+  // How much portfolio data the row already has. Drives the Phase 1 portfolio
+  // page step (see decide-rules.ts); omitted by callers that don't know.
+  portfolio?: { count: number; described: number };
+  // When true the run may only read the firm's portfolio page: no homepage
+  // scrape, no web search, no LLM-chosen subpages. Used to add portfolio data
+  // to rows that were already scraped without continuing their enrichment.
+  portfolioOnly?: boolean;
+  // Portfolio page addresses found outside the scraped pages (sitemap, usual
+  // paths) when no scraped page linked to one. See probePortfolioUrl.
+  extraLinks?: string[];
+  // Read the portfolio page even when the row already has enough described
+  // companies (used to redo firms whose page was never read).
+  portfolioForce?: boolean;
   // Hostnames proven unreachable on a prior step (DNS failure or equivalent).
   // The decider must not pick a firecrawl_website url on one of these hosts —
   // every subpath will DNS-fail too. Prefer a non-web tool or stop.
@@ -48,9 +66,11 @@ export type OrchestratorOutput = {
 };
 
 function buildClient(): OpenAI {
+  // DECIDE_BASE_URL / DECIDE_API_KEY default to xAI (matching DECIDE_MODEL's
+  // Grok default); override via env to run decide on Gemini instead.
   return new OpenAI({
-    apiKey: env.GEMINI_API_KEY,
-    baseURL: env.GEMINI_BASE_URL,
+    apiKey: env.DECIDE_API_KEY,
+    baseURL: env.DECIDE_BASE_URL,
   });
 }
 
@@ -79,6 +99,7 @@ function buildUserMessage(input: OrchestratorInput): string {
   };
   return JSON.stringify(
     {
+      phase: input.phase,
       row: sanitizedRow,
       missing_fields: input.missingFields,
       steps_taken: input.stepsTaken,
@@ -134,13 +155,14 @@ async function decideByLLM(input: OrchestratorInput, ruleHint: string): Promise<
       const res = await client.chat.completions.create({
         model: env.DECIDE_MODEL,
         temperature: 0,
-        tools: enabledTools(),
+        tools: enabledTools(input.phase),
         // Gemini's OpenAI-compat layer documents only "auto"; the retry-with-
         // nudge below covers the rare case where the model returns no tool call.
         tool_choice: "auto",
         messages: [
           { role: "system", content: DECIDE_SYSTEM_PROMPT },
           { role: "user", content: buildUserMessage(input) },
+          { role: "user", content: `Phase: ${input.phase}. Only tools tagged for this phase are available.` },
           { role: "user", content: `Rule hint: ${ruleHint}` },
           ...(extraNudge
             ? [{ role: "user" as const, content: extraNudge }]
@@ -165,7 +187,19 @@ async function decideByLLM(input: OrchestratorInput, ruleHint: string): Promise<
     toolCall = res.choices[0]?.message.tool_calls?.[0];
   }
   if (!toolCall || toolCall.type !== "function") {
-    throw new Error("orchestrator returned no tool_call after retry");
+    // The LLM declined to pick a tool even after the explicit nudge to call
+    // 'stop'. Treat that as an implicit stop/no_useful_tools instead of
+    // throwing — when this happens the row is often already enriched (e.g.
+    // LinkedIn merged on a prior step) and surfacing it as a hard error marks
+    // the activity card with a skull when there is nothing actionable left.
+    return {
+      reasoning: "[llm] no tool_call after retry; treating as stop/no_useful_tools",
+      next_action: "stop",
+      tool: null,
+      tool_args: {},
+      stop_reason: "no_useful_tools",
+      raw_response: res,
+    };
   }
 
   let args: Record<string, unknown> = {};
