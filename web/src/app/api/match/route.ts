@@ -239,6 +239,8 @@ export async function POST(req: Request) {
     imported_from: null,
     comparables: body.comparables ?? [],
     marks: {},
+    averaged_runs: null,
+    shortlist_min_runs: null,
   };
   try {
     await db.doc(paths.matchRun(DEFAULT_PROJECT_ID, runId)).set(runDoc);

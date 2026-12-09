@@ -4,6 +4,7 @@ import { cosineSim, embedTexts, type EmbedResult } from "@/lib/embed";
 import { bm25Scorer, buildBm25Index, type Bm25Index } from "@/lib/match/bm25";
 import { buildDeckEmbeddingText, extractDeckQuery, type DeckQuery } from "@/lib/match/deck-extract";
 import {
+  comparableLookalikes,
   comparableMatchers,
   comparablesHeld,
   describeHeld,
@@ -474,6 +475,7 @@ export async function runMatch(input: {
         profile,
         portfolio: new Map(graded.map((s) => [s.row.id, orderPortfolio(s.row, heldByRow.get(s.row.id) ?? [], evidence)])),
         comparablesHeld: new Map(graded.map((s) => [s.row.id, describeHeld(heldByRow.get(s.row.id) ?? [])])),
+        lookalikes: new Map(graded.map((s) => [s.row.id, comparableLookalikes(s.row, matchers)])),
       },
     );
     rerankErrors = res.errors;

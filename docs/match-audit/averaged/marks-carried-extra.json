@@ -1,0 +1,6 @@
+[
+ {"firm":"AI2) Incubator","status":"excluded","note":"Incubates companies from scratch; Qurio already exists."},
+ {"firm":"Jacob Peters","status":"excluded","note":"Angel with no portfolio stored; nothing to judge."},
+ {"firm":"Origin Ventures","status":"excluded","note":"Seed/Series A, $500K+ cheques."},
+ {"firm":"Rei Tran","status":"excluded","note":"No website and no data."}
+]

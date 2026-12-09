@@ -1,0 +1,184 @@
+{
+ "id": "manual_superset",
+ "firm_name": "super{set}",
+ "name": "super{set}",
+ "investor_type": "studio",
+ "website": "https://www.superset.com/",
+ "linkedin": "https://www.linkedin.com/company/superset-studio/",
+ "twitter": "https://x.com/supersetstudio",
+ "email": "contact@superset.com",
+ "hq_address": "San Francisco, California",
+ "hq_country": "US",
+ "countries_invest": [
+  "US"
+ ],
+ "stages": [
+  "pre_seed",
+  "seed"
+ ],
+ "stages_raw": "Co-founds companies from the idea and funds them from pre-seed to exit.",
+ "check_raw": "Not published. Studio model: funds the companies it co-founds from a $200M fund; directories disagree ($100K-$500K to $500K-$2M) and one says it writes no cheques to outside startups.",
+ "sectors_l1": [
+  "AI_ML",
+  "SaaS"
+ ],
+ "sectors_l2": [
+  "data and AI",
+  "enterprise B2B",
+  "applied AI",
+  "developer tools",
+  "AdTech and MarTech",
+  "privacy"
+ ],
+ "sectors_raw": "Complete focus on AI and data-centric solutions; enterprise, B2B.",
+ "thesis": "super{set} is a data+AI startup studio in San Francisco that founds, funds and scales enterprise B2B companies together with co-founders it brings in, from idea to exit.",
+ "background": "super{set} is a startup studio in San Francisco founded by Tom Chavez and Vivek Vaidya, operators whose earlier companies (Krux, Rapt) were acquired by Salesforce and Microsoft. It does not act like a conventional fund: it ideates, co-founds, funds and scales data and AI companies, working shoulder-to-shoulder with product-centric co-founders from day one. Its Signal programme is a three-month, one-on-one collaboration with founders (with a monthly stipend) to decide whether there is a company to build, backed by a $200 million fund.\n\nThe focus is enterprise and B2B: AI-native business solutions built on data and systems engineering. The model is deliberately low-volume. Companies are co-founded inside the studio rather than picked from outside pitches, and the studio says its companies will not die from lack of capital. Portfolio includes Ketch, Habu (acquired by LiveRamp), Spectrum Labs (acquired), Checksum, Rembrand, Kana, Boombox and Moneyball.ai.",
+ "thesis_points": [
+  "Co-founds data and AI companies from the idea, rather than investing in existing startups",
+  "Enterprise and B2B focus; AI-native business solutions",
+  "Pre-seed to exit: funds its own companies through every stage from a $200M fund",
+  "Signal: three-month one-on-one collaboration with a founder to test whether there is a company to build",
+  "Highly selective and low volume; operators who build alongside the co-founders"
+ ],
+ "partners": [
+  {
+   "name": "Tom Chavez",
+   "title": "Co-Founder & General Partner"
+  },
+  {
+   "name": "Vivek Vaidya",
+   "title": "Co-Founder & General Partner"
+  }
+ ],
+ "portfolio_companies": [
+  {
+   "name": "Moneyball.ai",
+   "url": "https://moneyball.ai/",
+   "fund": "Pre-Seed",
+   "logo_url": null,
+   "description": "Moneyball.ai builds an AI agent for boutique investment banks & SPV sponsors that does cap intro, matches deals, and drives checks."
+  },
+  {
+   "name": "Eubrics",
+   "url": "https://www.eubrics.com/",
+   "fund": "Pre-Seed",
+   "logo_url": null,
+   "description": "Eubrics AI helps sales teams train faster with AI roleplay simulations, live coaching, and performance analytics."
+  },
+  {
+   "name": "Bigged",
+   "url": "https://www.bigged.com/",
+   "fund": "Pre-Seed",
+   "logo_url": null,
+   "description": "Bigged scales and optimizes social media ads for DTC and ecommerce brands spending between $1M and $100M annually."
+  },
+  {
+   "name": "Parallel Distribution",
+   "url": "https://www.paralleldistribution.com/",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Parallel Distribution engineers distribution systems for autonomous customer acquisition at internet scale."
+  },
+  {
+   "name": "Habu",
+   "url": null,
+   "fund": "Acquired",
+   "logo_url": null,
+   "description": "Habu clean room software makes collaboration across decentralized data safe, simple, scalable, and smart."
+  },
+  {
+   "name": "Spectrum Labs",
+   "url": null,
+   "fund": "Acquired",
+   "logo_url": null,
+   "description": "Spectrum Labs uses AI to detect toxic content and promote healthy online communities at scale."
+  },
+  {
+   "name": "Checksum",
+   "url": "http://checksum.ai",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Checksum automates full-stack tests so devs ship high-quality software with confidence and ease."
+  },
+  {
+   "name": "Headlamp Health",
+   "url": "https://www.headlamp.com",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "AI-powered platform transforming precision psychiatry and derisking drug discovery through real-world data."
+  },
+  {
+   "name": "Zig",
+   "url": "https://zig.ai/",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "The AI layer built around B2B sales reps - not on top of them"
+  },
+  {
+   "name": "Boombox",
+   "url": "https://boombox.io",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Boombox is an all-in-one artist collaboration platform built for today’s producers, engineers, and songwriters. With seamless file sharing & collaboration, AI-powered creative tools, and DIY distribution, Boombox helps artists organize and streamline their workflow so they can focus on making great music."
+  },
+  {
+   "name": "Ketch",
+   "url": "http://ketch.com",
+   "fund": "Series B",
+   "logo_url": null,
+   "description": "Ketch is a complete data control platform simplifying the complexity of privacy and data governance for businesses."
+  },
+  {
+   "name": "Rembrand",
+   "url": "https://www.rembrand.com",
+   "fund": "Series A",
+   "logo_url": null,
+   "description": "Rembrand boosts ad visibility with high-impact impressions that seamlessly fit consumer experiences."
+  },
+  {
+   "name": "Mazlo",
+   "url": "https://www.mazlo.com",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Mazlo empowers nonprofits with the technology to maximize their ability to do good."
+  },
+  {
+   "name": "Kana",
+   "url": "https://www.kana.ai",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "From targeting and analytics to brand visibility and churn prevention, Kana reveals hidden opportunities, eliminates wasted ad spend, and turns every customer moment into intelligent, compounding growth."
+  },
+  {
+   "name": "Nurdle AI",
+   "url": "https://nurdle.ai",
+   "fund": "Closed",
+   "logo_url": null,
+   "description": "Nurdle accelerates AI deployment with fast, low-cost, use-case-specific datasets via NurdleGPT tech."
+  },
+  {
+   "name": "Eskalera",
+   "url": "http://eskalera.com",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Eskalera is data-driven employee engagement software technology for the next generation of mid to large companies to optimize their talent."
+  },
+  {
+   "name": "PointHealth",
+   "url": "https://www.pointhealth.ai/",
+   "fund": "Pre-Seed",
+   "logo_url": null,
+   "description": "Pointhealth connects healthcare orgs via a secure data vault, using AI/genomics to optimize prescriptions."
+  },
+  {
+   "name": "Inflow",
+   "url": "https://inflowpay.ai/",
+   "fund": "Seed",
+   "logo_url": null,
+   "description": "Frictionless Payments for Agentic Commerce"
+  }
+ ],
+ "notes": "Added by hand on 2026-12-08 from superset.com (home, portfolio, approach, Signal pages).",
+ "phase_1_status": "complete",
+ "scrape_status": "complete"
+}

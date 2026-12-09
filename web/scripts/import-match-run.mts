@@ -115,6 +115,7 @@ const results: MatchRunResult[] = ordered.map((r, i) => {
     check_max_usd: typeof row?.check_max_usd === "number" ? row.check_max_usd : null,
     comparables_held: [],
     lanes: [],
+    run_scores: [],
   };
 });
 
@@ -152,6 +153,8 @@ const run: MatchRun = {
   imported_from: path.basename(file),
   comparables: existing?.comparables ?? [],
   marks: existing?.marks ?? {},
+  averaged_runs: null,
+  shortlist_min_runs: null,
 };
 
 const bytes = Buffer.byteLength(JSON.stringify(run));

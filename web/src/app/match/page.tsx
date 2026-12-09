@@ -216,6 +216,8 @@ type PastRun = {
   stats: MatchResult["stats"];
   title: string;
   marks?: Record<string, ShortlistMark>;
+  averaged_runs?: number | null;
+  shortlist_min_runs?: number | null;
   imported_from?: string | null;
   excluded_by_reason?: Record<string, number>;
 };
@@ -1078,6 +1080,8 @@ export default function MatchPage() {
               results={pastRun.results}
               marks={pastRun.marks ?? {}}
               live={pastLive}
+              averagedRuns={pastRun.averaged_runs ?? null}
+              minRuns={pastRun.shortlist_min_runs ?? null}
               onResults={(results) => setPastRun((p) => (p ? { ...p, results } : p))}
               onMarks={(marks) => setPastRun((p) => (p ? { ...p, marks } : p))}
               onLive={setPastLive}

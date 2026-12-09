@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { DEFAULT_PROJECT_ID, paths, type MatchRun } from "@/lib/firestore/schema";
-import { SHORTLIST_MIN_GRADE } from "@/lib/match/shortlist";
+import { isShortlisted } from "@/lib/match/shortlist-rule";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -67,11 +67,7 @@ export async function GET(req: Request) {
       result_count: Array.isArray(d.results) ? d.results.length : 0,
       rows_scored: d.stats?.rows_scored ?? 0,
       graded_count: results.filter((r) => r.fit_score != null).length,
-      shortlisted: results.filter(
-        (r) =>
-          marks[r.rowId]?.status === "keep" ||
-          ((r.fit_score ?? 0) >= SHORTLIST_MIN_GRADE && marks[r.rowId]?.status !== "excluded"),
-      ).length,
+      shortlisted: results.filter((r) => isShortlisted(r, marks[r.rowId], d.shortlist_min_runs)).length,
     };
   });
 

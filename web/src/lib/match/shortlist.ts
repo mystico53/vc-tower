@@ -6,7 +6,7 @@ import { UNRELIABLE_SPREAD, type RerankFit } from "@/lib/match/rerank";
 // /api/match, the re-grade route and the import script all store the same
 // shape (see MatchRunResult in lib/firestore/schema.ts).
 
-export const SHORTLIST_MIN_GRADE = 65;
+export { SHORTLIST_MIN_GRADE, isShortlisted } from "@/lib/match/shortlist-rule";
 
 type PortfolioCompany = { name?: unknown; description?: unknown };
 
@@ -101,5 +101,6 @@ export function toRunResult(input: {
     check_max_usd: check.max,
     comparables_held: input.comparablesHeld ?? [],
     lanes: input.lanes ?? [],
+    run_scores: [],
   };
 }

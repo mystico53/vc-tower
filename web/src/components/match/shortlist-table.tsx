@@ -14,6 +14,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { SHORTLIST_MIN_GRADE, isShortlisted } from "@/lib/match/shortlist-rule";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -36,7 +37,7 @@ import {
 // / keep. Paid actions (enrich, re-grade) always show a cost estimate and
 // wait for confirmation first.
 
-export const SHORTLIST_MIN_GRADE = 65;
+export { SHORTLIST_MIN_GRADE };
 
 export type ShortlistResult = {
   rowId: string;
@@ -62,6 +63,8 @@ export type ShortlistResult = {
   stages?: string[];
   check_min_usd?: number | null;
   check_max_usd?: number | null;
+  // Averaged runs: the grade from each run that graded the firm.
+  run_scores?: number[];
 };
 
 export type ShortlistMark = {
@@ -83,7 +86,7 @@ export type ShortlistLive = {
   check_max_usd?: number | null;
 };
 
-type SortKey = "rank" | "firm" | "grade" | "check" | "flags" | "data" | "review";
+type SortKey = "rank" | "firm" | "grade" | "range" | "check" | "flags" | "data" | "review";
 
 type Pending =
   | { kind: "enrich"; rowIds: string[]; estimate: CostEstimate }
@@ -121,6 +124,8 @@ export function ShortlistTable({
   results,
   marks,
   live,
+  averagedRuns,
+  minRuns,
   onResults,
   onMarks,
   onLive,
@@ -131,6 +136,10 @@ export function ShortlistTable({
   results: ShortlistResult[];
   marks: Record<string, ShortlistMark>;
   live: Record<string, ShortlistLive>;
+  // Set on an averaged run: how many match runs were averaged, and how many
+  // must have graded a firm for its mean to count for the shortlist.
+  averagedRuns?: number | null;
+  minRuns?: number | null;
   onResults: (next: ShortlistResult[]) => void;
   onMarks: (next: Record<string, ShortlistMark>) => void;
   onLive: (next: Record<string, ShortlistLive>) => void;
@@ -159,6 +168,10 @@ export function ShortlistTable({
           return (r.firm_name ?? r.name ?? "").toLowerCase();
         case "grade":
           return r.fit_score ?? -1;
+        case "range": {
+          const s = r.run_scores ?? [];
+          return s.length ? Math.max(...s) - Math.min(...s) : -1;
+        }
         case "check":
           return live[r.rowId]?.check_min_usd ?? r.check_min_usd ?? -1;
         case "flags":
@@ -172,33 +185,24 @@ export function ShortlistTable({
     return results
       .filter((r) => !minGrade || (r.fit_score ?? 0) >= SHORTLIST_MIN_GRADE)
       .filter((r) => !hideFlagged || (r.flags ?? []).length === 0)
-      .filter(
-        (r) =>
-          !onlyShortlisted ||
-          marks[r.rowId]?.status === "keep" ||
-          ((r.fit_score ?? 0) >= SHORTLIST_MIN_GRADE && marks[r.rowId]?.status !== "excluded"),
-      )
+      .filter((r) => !onlyShortlisted || isShortlisted(r, marks[r.rowId], minRuns))
       .sort((a, b) => {
         const va = value(a);
         const vb = value(b);
         const cmp = typeof va === "string" || typeof vb === "string" ? String(va).localeCompare(String(vb)) : va - vb;
         return cmp * sort.dir || (a.rank ?? 1e9) - (b.rank ?? 1e9);
       });
-  }, [results, marks, live, minGrade, hideFlagged, onlyShortlisted, sort]);
+  }, [results, marks, live, minGrade, hideFlagged, onlyShortlisted, sort, minRuns]);
 
   const counts = useMemo(
     () => ({
       total: results.length,
       graded: results.filter((r) => r.fit_score != null).length,
-      shortlisted: results.filter(
-        (r) =>
-          marks[r.rowId]?.status === "keep" ||
-          ((r.fit_score ?? 0) >= SHORTLIST_MIN_GRADE && marks[r.rowId]?.status !== "excluded"),
-      ).length,
+      shortlisted: results.filter((r) => isShortlisted(r, marks[r.rowId], minRuns)).length,
       flagged: results.filter((r) => (r.flags ?? []).length > 0).length,
       reviewed: results.filter((r) => marks[r.rowId]?.status).length,
     }),
-    [results, marks],
+    [results, marks, minRuns],
   );
 
   async function post<T>(path: string, body: unknown): Promise<T> {
@@ -334,7 +338,11 @@ export function ShortlistTable({
         </label>
         <label
           className="flex items-center gap-1.5"
-          title={`Marked Keep, or graded ${SHORTLIST_MIN_GRADE}+ and not marked Excluded`}
+          title={
+            minRuns
+              ? `Marked Keep, or a mean grade of ${SHORTLIST_MIN_GRADE}+ over at least ${minRuns} of the ${averagedRuns ?? "averaged"} runs and not marked Excluded`
+              : `Marked Keep, or graded ${SHORTLIST_MIN_GRADE}+ and not marked Excluded`
+          }
         >
           <input type="checkbox" checked={onlyShortlisted} onChange={(e) => setOnlyShortlisted(e.target.checked)} />
           Only shortlisted
@@ -379,7 +387,8 @@ export function ShortlistTable({
               </th>
               {header("rank", "#", "w-10")}
               {header("firm", "Firm", "w-44")}
-              {header("grade", "Grade", "w-24")}
+              {header("grade", averagedRuns ? "Mean grade" : "Grade", "w-24")}
+              {averagedRuns ? header("range", "Range · runs", "w-28") : null}
               {plainHeader("Stages", "w-28")}
               {header("check", "Check", "w-24")}
               {plainHeader("Why")}
@@ -394,7 +403,7 @@ export function ShortlistTable({
           <tbody>
             {visible.length === 0 && (
               <tr>
-                <td colSpan={13} className="px-3 py-6 text-center text-muted-foreground">
+                <td colSpan={averagedRuns ? 14 : 13} className="px-3 py-6 text-center text-muted-foreground">
                   No firms match these filters.
                 </td>
               </tr>
@@ -408,6 +417,7 @@ export function ShortlistTable({
               const checkMax = l?.exists ? l.check_max_usd : r.check_max_usd;
               const flags = r.flags ?? [];
               const passes = r.pass_scores ?? [];
+              const runScores = r.run_scores ?? [];
               const working = busy[r.rowId];
               const note = notes[r.rowId] ?? mark?.note ?? "";
               return (
@@ -462,6 +472,7 @@ export function ShortlistTable({
                     >
                       {r.fit_score ?? "–"}
                     </span>
+                    {!(averagedRuns && runScores.length > 0) && (
                     <div
                       className="mt-0.5 text-[10px] tabular-nums text-muted-foreground"
                       title={
@@ -476,6 +487,7 @@ export function ShortlistTable({
                           ? `passes ±${r.pass_spread}`
                           : "passes not saved"}
                     </div>
+                    )}
                     {r.capped_from != null && (
                       <div className="text-[10px] text-amber-700 dark:text-amber-300">capped from {r.capped_from}</div>
                     )}
@@ -483,6 +495,29 @@ export function ShortlistTable({
                       <div className="text-[10px] text-muted-foreground">was {r.prev_fit_score}</div>
                     )}
                   </td>
+                  {averagedRuns ? (
+                    <td
+                      className="px-2 py-2 tabular-nums"
+                      title={runScores.length > 0 ? `Grade in each run: ${runScores.join(", ")}` : undefined}
+                    >
+                      {runScores.length === 0 ? (
+                        <span className="text-muted-foreground">–</span>
+                      ) : (
+                        <>
+                          {Math.min(...runScores)}–{Math.max(...runScores)}
+                          <div
+                            className={`text-[10px] ${
+                              minRuns && runScores.length < minRuns
+                                ? "text-amber-700 dark:text-amber-300"
+                                : "text-muted-foreground"
+                            }`}
+                          >
+                            graded in {runScores.length} of {averagedRuns} runs
+                          </div>
+                        </>
+                      )}
+                    </td>
+                  ) : null}
                   <td className="px-2 py-2 text-muted-foreground">{stages.join(", ") || "–"}</td>
                   <td className="px-2 py-2 tabular-nums">
                     {checkMin == null && checkMax == null ? "–" : `${usd(checkMin)}–${usd(checkMax)}`}

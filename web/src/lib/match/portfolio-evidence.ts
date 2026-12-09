@@ -30,7 +30,18 @@ const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 // domains only, the others also match a website whose first label is the name
 // (anytype.com as well as anytype.io). A product missing from this table is matched on its
 // squashed name against the stored name or the first label of its domain.
-const KNOWN_PRODUCTS: { label: string; aliases: string[]; domains: string[]; names: string[]; ambiguous?: boolean }[] = [
+//
+// `describedAs` is for a name shared by many companies where the product's own
+// domain is not known: an entry stored without a website then only counts
+// when its description reads like the product.
+const KNOWN_PRODUCTS: {
+  label: string;
+  aliases: string[];
+  domains: string[];
+  names: string[];
+  ambiguous?: boolean;
+  describedAs?: RegExp;
+}[] = [
   { label: "Notion", aliases: ["notion"], domains: ["notion.so", "notion.com"], names: ["notion", "notionlabs"] },
   { label: "Miro", aliases: ["miro"], domains: ["miro.com", "realtimeboard.com"], names: ["miro", "realtimeboard"] },
   { label: "Anytype", aliases: ["anytype"], domains: ["anytype.io"], names: ["anytype"] },
@@ -80,9 +91,21 @@ const KNOWN_PRODUCTS: { label: string; aliases: string[]; domains: string[]; nam
   { label: "Glean", ambiguous: true, aliases: ["glean"], domains: ["glean.com"], names: ["glean"] },
   { label: "Rewind", ambiguous: true, aliases: ["rewind", "rewindai"], domains: ["rewind.ai", "limitless.ai"], names: ["rewindai"] },
   { label: "Figma", aliases: ["figma"], domains: ["figma.com"], names: ["figma"] },
+  // The comparable is the canvas workbench for AI coding agents. The stored
+  // portfolios hold six other Manifolds (manifold.xyz NFT tools, manifold.bio,
+  // manifold.ai life sciences, manifold.markets, manifold.co, Manifold
+  // Freight); none of them is it, so every stored website is rejected.
+  {
+    label: "Manifold",
+    ambiguous: true,
+    aliases: ["manifold"],
+    domains: [],
+    names: ["manifold"],
+    describedAs: /\b(canvas|workbench|workspace|coding agents?|ai agents?)\b/i,
+  },
 ];
 
-type Matcher = { label: string; domains: string[]; names: Set<string>; strict: boolean };
+type Matcher = { label: string; domains: string[]; names: Set<string>; strict: boolean; describedAs?: RegExp };
 
 // Turn comparable names ("Notion", "Browser Company/Arc/Dia") into matchers.
 export function comparableMatchers(names: string[]): Matcher[] {
@@ -99,6 +122,7 @@ export function comparableMatchers(names: string[]): Matcher[] {
           domains: known.domains,
           names: new Set(known.names),
           strict: known.ambiguous === true,
+          describedAs: known.describedAs,
         });
       } else if (part === raw && !raw.includes("/")) {
         out.set(raw.trim(), { label: raw.trim(), domains: [], names: new Set([key]), strict: false });
@@ -131,7 +155,9 @@ function matches(c: Company, m: Matcher): boolean {
   if (m.strict && host && !/(linkedin|crunchbase|twitter|x|ycombinator)\.[a-z.]+$/.test(host)) {
     return false;
   }
-  if (!DOMAIN_LIKE.test(name) && m.names.has(squash(name))) return true;
+  if (!DOMAIN_LIKE.test(name) && m.names.has(squash(name))) {
+    return !m.describedAs || m.describedAs.test(typeof c.description === "string" ? c.description : "");
+  }
   return !m.strict && host !== null && m.names.has(squash(host.split(".")[0]));
 }
 
@@ -145,6 +171,33 @@ export function comparablesHeld(row: Row, matchers: Matcher[]): { label: string;
     if (company) out.push({ label: m.label, company });
   }
   return out;
+}
+
+// Portfolio companies that share an ambiguous comparable's name but are a
+// different company (manifold.xyz, Manifold Bio, Manifold Freight for the
+// comparable "Manifold"). The grader is shown these as NOT comparables: the
+// pitch names the comparable, so it otherwise takes the namesake as evidence.
+export function comparableLookalikes(row: Row, matchers: Matcher[]): string[] {
+  const list = Array.isArray(row.portfolio_companies) ? row.portfolio_companies : [];
+  const out: string[] = [];
+  // A company stored with the investor's own website as its link (a portfolio
+  // page that links back to itself) says nothing about which company it is.
+  const own = hostOfCompany({ name: "", url: row.website?.includes("://") ? row.website : `https://${row.website ?? ""}` });
+  for (const m of matchers) {
+    if (!m.strict) continue;
+    for (const c of list) {
+      if (matches(c, m)) continue;
+      if (own && hostOfCompany(c) === own) continue;
+      const name = typeof c.name === "string" ? c.name.trim() : "";
+      const keys = [squash(name), squash(name.split(".")[0]), squash(hostOfCompany(c)?.split(".")[0] ?? "")];
+      const same = [...m.names].some((n) => keys.some((k) => k === n || (n.length >= 6 && k.startsWith(n))));
+      if (!same) continue;
+      const d = typeof c.description === "string" ? c.description.replace(/\s+/g, " ").trim() : "";
+      const site = hostOfCompany(c);
+      out.push(`${name}${site && site !== name.toLowerCase() ? ` [${site}]` : ""}${d ? ` (${d.length > 80 ? `${d.slice(0, 80)}…` : d})` : ""}`);
+    }
+  }
+  return [...new Set(out)];
 }
 
 // ---------------------------------------------------------------------------

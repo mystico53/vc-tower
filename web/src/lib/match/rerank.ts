@@ -61,6 +61,8 @@ Rules:
 - A "stage fit: likely" line means a neighbouring stage is stored. Treat it as a probable fit that is not confirmed: take at most 10 points off the score the investor would get with a confirmed stage. It is never a contradiction and never a reason for a score under 45.
 - A "check fit: as the lead only" line means the stored minimum equals the top of the round. The investor can still do the round by leading it. Name it as the concern and take at most 10 points off; it is never a contradiction and never a reason for a score under 45. Only a minimum ABOVE the round caps the score.
 - "backs comparables" entries carry the stored description. If the description shows a different company that only shares the name, ignore that entry.
+- A "not comparables" line lists portfolio companies that share a comparable's name but are a different company. Never call them comparables, never name them in the reason and never raise the score for them.
+- A company counts as one of the startup's comparables only when the "backs comparables" line names it. A portfolio company whose name merely matches a comparable named by the startup is not evidence on its own.
 - Stage and check size are facts, not judgments. The "stage fit" and "check fit" lines are computed from stored data: use them exactly as given. Never infer a stage or a check size from the thesis text, from the firm's reputation or from memory, and never state one that those lines do not give. When a line says "unknown", it is unknown: do not write that the stage or check fits.
 - Stage specialists count. An investor dedicated to this exact stage who explicitly backs founders in the startup's situation (pre-traction, pre-revenue, solo or first-time founders, first check) is a good target even with a generalist thesis: 65-79 when stage and check clearly fit, higher only with sector evidence too.
 - Grade each investor on its own against the bands above. The other investors in the list must not change its score: the same record should get the same score whatever it is listed next to.
@@ -166,6 +168,8 @@ export type GradeContext = {
   portfolio?: Map<string, NonNullable<Row["portfolio_companies"]>>;
   // Entries read "Notion" or "Notion (stored description)".
   comparablesHeld?: Map<string, string[]>;
+  // Portfolio companies that only share a comparable's name.
+  lookalikes?: Map<string, string[]>;
 };
 
 function describeInvestor(i: number, row: Row, signals: FitSignals, ctx?: GradeContext): string {
@@ -188,6 +192,8 @@ function describeInvestor(i: number, row: Row, signals: FitSignals, ctx?: GradeC
   }
   const held = ctx?.comparablesHeld?.get(row.id) ?? [];
   if (held.length > 0) lines.push(`backs comparables: ${held.join("; ")}`);
+  const lookalikes = ctx?.lookalikes?.get(row.id) ?? [];
+  if (lookalikes.length > 0) lines.push(`not comparables (same name, different company): ${lookalikes.join("; ")}`);
   const thesis = clip(row.thesis, 400);
   if (thesis) lines.push(`thesis: ${thesis}`);
   const background = clip(row.background, thesis ? 300 : 500);

@@ -7,7 +7,7 @@ import type { DeckQuery } from "@/lib/match/deck-extract";
 import { assessFit, profileFromDeck } from "@/lib/match/fit";
 import { describeStartup, rerankCandidates } from "@/lib/match/rerank";
 import { capForCheckSize } from "@/lib/match/run-match";
-import { comparableMatchers, comparablesHeld, describeHeld, orderPortfolio } from "@/lib/match/portfolio-evidence";
+import { comparableLookalikes, comparableMatchers, comparablesHeld, describeHeld, orderPortfolio } from "@/lib/match/portfolio-evidence";
 import { toRunResult } from "@/lib/match/shortlist";
 import { estimateGradeCost } from "@/lib/match/costs";
 
@@ -59,6 +59,7 @@ export async function POST(req: Request) {
       profile,
       portfolio: new Map(rows.map((row) => [row.id, orderPortfolio(row, held.get(row.id) ?? [], null)])),
       comparablesHeld: new Map(rows.map((row) => [row.id, describeHeld(held.get(row.id) ?? [])])),
+      lookalikes: new Map(rows.map((row) => [row.id, comparableLookalikes(row, matchers)])),
     },
   );
   if (fits.size === 0) {
@@ -90,6 +91,8 @@ export async function POST(req: Request) {
         comparablesHeld: (held.get(old.rowId) ?? []).map((h) => h.label),
         lanes: old.lanes ?? [],
       });
+      // An averaged run keeps its per-run grades; "was" shows the old mean.
+      next.run_scores = old.run_scores ?? [];
       changed.push(next);
       return next;
     });

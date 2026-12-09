@@ -1,0 +1,152 @@
+[
+ {
+  "firm": "Neo",
+  "status": "keep",
+  "note": "Backs Cursor, Cognition, Replit and Warp. | Top-25 check: Pitch. Leads pre-seed and seed on SAFEs; Cursor, Cognition, Replit and Warp are stored with their sites. Their page loads but shows no text to a plain fetch, so this rests on stored data. Residency deal is $750K, above the round.",
+  "id": "vcsheet_neo"
+ },
+ {
+  "firm": "Quiet Capital",
+  "status": "reviewed",
+  "note": "Top-25 check: Pitch. Site (2026) says it backs founders \"from day zero\"; Coda, Cognition, Lovable and Cursor are on its portfolio page. Cheque from $100K is stored, not stated on the site.",
+  "id": "vcsheet_quiet-capital"
+ },
+ {
+  "firm": "Next Play Ventures",
+  "status": "keep",
+  "note": "Backs Notion, Figma, The Browser Company and Warp. | Top-25 check: Pitch. Site is current and lists Notion and Figma; stage wording (pre-seed, seed, Series A) comes from its own site. The Browser Company and Warp are stored but were not seen on the pages read.",
+  "id": "vcsheet_next-play-ventures"
+ },
+ {
+  "firm": "Abstract Ventures",
+  "status": "reviewed",
+  "note": "Top-25 check: Pitch. Site (2026) says seed and early stage, sector-agnostic; Lindy, Replit and Cognition are on its company list. $100K-$1M cheque is stored, not stated on the site.",
+  "id": "vcsheet_abstract-ventures"
+ },
+ {
+  "firm": "BoxGroup",
+  "status": "keep",
+  "note": "Backs Cursor and Warp. | Top-25 check: Pitch. Site says it invests \"at the earliest stage\" and names solo founders and developer tools; Cursor and Warp are on its portfolio page. $250K-$1M cheque fits.",
+  "id": "1407"
+ },
+ {
+  "firm": "AIX Ventures",
+  "status": "keep",
+  "note": "Backs Antispace, Lovable and Windsurf. | Top-25 check: Pitch. AI-only fund, site current (2026); Lovable and Windsurf are on its site. Pre-seed/seed and $100K-$1M are stored, not stated on the site.",
+  "id": "vcsheet_aix-ventures"
+ },
+ {
+  "firm": "Kearny Jackson",
+  "status": "keep",
+  "note": "Backs Notion and Figma; $200–400K cheques. | Top-25 check: Pitch. Site calls itself \"the first investor\", from day zero; Notion, Figma and Cognition are on it. $200-400K cheque is the best size match on the list.",
+  "id": "vcsheet_kearny-jackson"
+ },
+ {
+  "firm": "Wing Venture Capital",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Active (2026) and Almanac (docs for people and AI agents) is a real, close holding. But the site says \"from seed\" and states no cheque; Wing usually leads larger seed and Series A rounds.",
+  "id": "83"
+ },
+ {
+  "firm": "Operator Partners",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Site: invests from inception, own capital, but \"we don't lead rounds\", so it needs a lead first. Cognition and 11x are stored; the portfolio table did not load, so not confirmed. Site footer says 2025.",
+  "id": "vcsheet_operator-partners"
+ },
+ {
+  "firm": "Gradient Ventures",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Site calls it \"the seed fund for founders in AI\" and says it leads; pre-seed and cheque size are not stated, and a $220M fund leading rounds likely writes more than $500K. Only Mage (AI dev tool) is close. Grades ranged 80-93.",
+  "id": "2998"
+ },
+ {
+  "firm": "Chapter One Ventures",
+  "status": "keep",
+  "note": "Raycast and Superhuman are in the portfolio. | Top-25 check: Pitch. Best evidence in the top 25: Hallway (shared workspace for people and AI agents), Raycast and Superhuman are stored with their sites; LA-based. Site loads but shows no text to a plain fetch. Cheque data conflicts ($5-200K stored vs \"$500K-$2M\" in its own wording): ask.",
+  "id": "vcsheet_chapter-one-ventures"
+ },
+ {
+  "firm": "Act One Ventures",
+  "status": "keep",
+  "note": "LA, pre-seed; thesis names AI-native operating systems and agents. | Top-25 check: Pitch. Site (2026) says AI-native, early-stage, pre-seed and seed; AutoStep (desktop work tracking) is on its portfolio page. Average cheque is about $1M, so it would take the top of the round or more. Site says San Francisco.",
+  "id": "1693"
+ },
+ {
+  "firm": "AltaIR Capital",
+  "status": "keep",
+  "note": "Backs Miro and Anytype, the closest evidence on the list. | Top-25 check: Pitch. Miro and Anytype are on its portfolio page, the closest product evidence on the list; site current and names pre-seed. Cheque size is not stored and not stated.",
+  "id": "821"
+ },
+ {
+  "firm": "Bloomberg Beta",
+  "status": "keep",
+  "note": "Future-of-work thesis; backs Replit. | Top-25 check: Pitch. Future-of-work fund that \"strongly prefers to be the first money\"; its public manual was updated in November 2026. Replit is stored but not checked on the site. First cheque is probably $300K-$1M (not confirmed word for word).",
+  "id": "1260"
+ },
+ {
+  "firm": "Abstraction Capital",
+  "status": "reviewed",
+  "note": "Top-25 check: Pitch. Site: \"Preseed / Seed capital\" for developer tools, active 2026; $50-400K fits; Nozomio (context layer for agents) is on its portfolio page. Thesis is tools for developers, so lead with the coding-agent angle.",
+  "id": "170"
+ },
+ {
+  "firm": "Array Ventures",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Pre-seed, first $250K-$2M, active 2026. But the site now leads with infrastructure for defense, energy, physical AI and healthcare; Runable is on it, Workflowy and Meibel were not seen. Fit is thinner than the grade.",
+  "id": "vcsheet_array-ventures"
+ },
+ {
+  "firm": "CRV",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Backs Cursor (on its site), active. But the site says it leads seed and Series A, pre-seed is not named, and the stored minimum cheque is $500K, the whole round.",
+  "id": "249"
+ },
+ {
+  "firm": "Craft Ventures",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Site is current but states no stage or cheque; Replit is on it, Glean was not seen. Known as a large B2B SaaS fund; a $150-500K pre-seed cheque is not confirmed anywhere.",
+  "id": "vcsheet_craft-ventures"
+ },
+ {
+  "firm": "Active Capital",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Site (2026): pre-seed firm for technical founders, AI software and infrastructure, \"typically $500K first checks\", so it would be the whole round. No portfolio evidence: one company stored, none shown on the site.",
+  "id": "2938"
+ },
+ {
+  "firm": "M13",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Mosaic (proactive AI desktop) and Anything (AI app builder) are on its portfolio page and are close; has an LA office. But the site says \"we lead seed and Series A rounds\"; pre-seed is not named.",
+  "id": "vcsheet_m13"
+ },
+ {
+  "firm": "Essence VC",
+  "status": "reviewed",
+  "note": "Top-25 check: Maybe. Solo GP backing infra and developer tools before a product exists; Warp and Cline are stored. Site loads but shows no text to a plain fetch, so nothing was confirmed. Thesis is infrastructure, not workspace tools.",
+  "id": "vcsheet_essence-vc"
+ },
+ {
+  "firm": "Remote First Capital",
+  "status": "excluded",
+  "note": "Top-25 check: Drop. The site says it \"has rebranded to Prototype Capital\" and is only an archive. Prototype Capital (2026) writes $200-400K first cheques but focuses on frontier tech in Europe: automation, robotics, engineering. No longer a fit.",
+  "id": "vcsheet_remote-first-capital"
+ },
+ {
+  "firm": "base case capital",
+  "status": "keep",
+  "note": "Solo GP investing pre-company; backs Windsurf and Mastra. Stored stage is seed/Series A. | Top-25 check: Pitch. Site (2026): one-person firm \"investing at inception, when there is only a person\"; backs solo and pre-product founders. Windsurf is stored but was not seen in the site text. Stored stage says seed/Series A, the site says earlier.",
+  "id": "vcsheet_base-case-capital"
+ },
+ {
+  "firm": "Long Journey Ventures",
+  "status": "keep",
+  "note": "Backs Notion. | Top-25 check: Pitch. Site current (just launched Fund IV), early stage; Notion is on its portfolio page. $100K-$1M cheque is stored, not stated on the site.",
+  "id": "vcsheet_long-journey-ventures"
+ },
+ {
+  "firm": "Worklife",
+  "status": "keep",
+  "note": "Future of work; backs Voiceflow and Buildship. Small cheques. | Top-25 check: Maybe. Future-of-work fund with team tools in the portfolio (ChartHop, mmhmm, Bubbles), but the grader cited no company and none is an AI workspace. Small cheques ($50-150K), so a participant only; the site shows no recent dates.",
+  "id": "vcsheet_worklife"
+ }
+]

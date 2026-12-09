@@ -461,6 +461,9 @@ export const MatchRunResult = z.object({
   // stored portfolio, and the reasons the firm was sent to the grader.
   comparables_held: z.array(z.string()).default([]),
   lanes: z.array(z.string()).default([]),
+  // Averaged runs only: the firm's grade in each match run that graded it
+  // (fit_score is their mean). Empty on ordinary runs.
+  run_scores: z.array(z.number()).default([]),
 });
 export type MatchRunResult = z.infer<typeof MatchRunResult>;
 
@@ -537,6 +540,11 @@ export const MatchRun = z.object({
   // the ones the pitch names (see lib/match/portfolio-evidence.ts).
   comparables: z.array(z.string()).default([]),
   marks: z.record(z.string(), MatchRunMark).default({}),
+  // Set when the run is the average of several match runs on the same data:
+  // how many runs were folded in, and how many of them must have graded a
+  // firm for its mean grade to put it on the shortlist.
+  averaged_runs: z.number().nullable().default(null),
+  shortlist_min_runs: z.number().nullable().default(null),
 });
 export type MatchRun = z.infer<typeof MatchRun>;
 
